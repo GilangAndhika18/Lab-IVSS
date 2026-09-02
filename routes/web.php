@@ -1,28 +1,29 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Admin\MembersController; // Sesuaikan namespace controller Anda
+use App\Http\Controllers\Admin\ProfileController;
 use Illuminate\Support\Facades\Route;
 
+// 1. Landing Page / Halaman Utama
 Route::get('/', function () {
     return view('welcome');
 });
 
+// 2. Group Route Khusus Admin
 Route::middleware(['auth'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
 
-        // Dashboard Admin 
-        // Route::view('/dashboard', 'admin.dashboard') ->name('dashboard');
+        // Dashboard Khusus Admin (Menggunakan view 'admin.dashboard')
+        Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
 
+        // Route Resource Member
         Route::resource('members', MembersController::class);
 
     });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
+// 3. Route Fitur Profil (Bisa diakses User Biasa maupun Admin setelah Login)
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
