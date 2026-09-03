@@ -8,13 +8,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Position extends Model
 {
     protected $fillable = [
-        'name',
-        'type',
+        'name', // Kepala Lab, Peniliti, Mahasiswa Tingkat Akhir, dan Mahasiswa Aktif
+        'type', // dosen atau mahasiswa
         'description',
     ];
 
     public function members(): HasMany
     {
-        return $table->hasMany(Member::class);
+        return $this->hasMany(Member::class);
     }
 }

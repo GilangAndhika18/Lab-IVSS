@@ -12,9 +12,11 @@ return new class extends Migration
             $table->id();
             $table->foreignId('position_id')->constrained('positions')->cascadeOnDelete();
             $table->string('name');
-            $table->string('identifier')->unique(); // NIP/NIDN untuk dosen, NIM untuk mahasiswa
+            $table->string('identifier')->nullable(); // NIP/NIDN untuk dosen, NIM untuk mahasiswa
             $table->string('email')->unique();
             $table->string('avatar')->nullable();
+            $table->string('google_scholar_url')->nullable();
+            $table->string('sinta_url')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

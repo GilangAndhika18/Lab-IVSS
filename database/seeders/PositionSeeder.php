@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Positions;
+use App\Models\Position;
 use Illuminate\Database\Seeder;
 
 class PositionSeeder extends Seeder
@@ -33,7 +33,7 @@ class PositionSeeder extends Seeder
         ];
 
         foreach ($positions as $position) {
-            Positions::firstOrCreate(
+            Position::firstOrCreate(
                 ['name' => $position['name']],
                 $position
             );
