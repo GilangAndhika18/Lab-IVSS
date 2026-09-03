@@ -11,7 +11,7 @@ class Member extends Model
     protected $fillable = [
         'position_id',
         'name',
-        'identifier',
+        'identifier', // berupa NIP (dosen) atau NIM (mahasiswa)
         'email',
         'avatar',
         'is_active',
