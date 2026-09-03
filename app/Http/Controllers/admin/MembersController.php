@@ -23,7 +23,7 @@ class MembersController extends Controller
             ->when($search, function ($query, $search) {
                 return $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
-                      ->orWhere('identifier', 'like', "%{$search}%")
+                      ->orWhere('identifier', 'like', "%{$search}%") // Disesuaikan: identifier
                       ->orWhere('email', 'like', "%{$search}%");
                 });
             })
@@ -38,29 +38,31 @@ class MembersController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        $positions = Position::all();
+        $positions = Position::orderBy('name', 'asc')->get();
 
         return view('admin.members.index', compact('members', 'search', 'positions', 'positionId'));
     }
 
     public function create()
     {
-        $positions = Position::all();
+        $positions = Position::orderBy('name', 'asc')->get();
         return view('admin.members.create', compact('positions'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'position_id' => 'required|exists:positions,id',
-            'name'        => 'required|string|max:255',
-            'identifier'  => 'required|string|max:50|unique:members,identifier',
-            'email'       => 'required|email|max:255|unique:members,email',
-            'avatar'      => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'is_active'   => 'boolean',
+            'position_id'        => 'nullable|exists:positions,id',
+            'name'               => 'required|string|max:255',
+            'identifier'         => 'nullable|string|max:50', // Disesuaikan: identifier (NIP/NIM)
+            'email'              => 'nullable|email|max:255',
+            'avatar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'google_scholar_url' => 'nullable|url',
+            'sinta_url'          => 'nullable|url', // Disesuaikan: sinta_url dari model
+            'is_active'          => 'boolean',
         ]);
 
-        // Prioritas 1: Jika ada avatar hasil crop (Base64 dari Cropper.js)
+        // Prioritas 1: Jika ada avatar hasil crop (Base64)
         if ($request->filled('cropped_avatar')) {
             $validated['avatar'] = $this->uploadBase64Avatar($request->input('cropped_avatar'));
         } 
@@ -76,27 +78,39 @@ class MembersController extends Controller
         return redirect()->route('admin.members.index')->with('success', 'Data member berhasil ditambahkan.');
     }
 
+    /**
+     * Menampilkan detail informasi member beserta relasi publikasi terkait.
+     */
     public function show(Member $member)
     {
-        $member->load('position', 'publications');
+        $member->load([
+            'position',
+            'publications' => function ($query) {
+                $query->orderBy('publications.publication_year', 'desc')
+                      ->orderBy('publication_authors.author_order', 'asc');
+            }
+        ]);
+
         return view('admin.members.show', compact('member'));
     }
 
     public function edit(Member $member)
     {
-        $positions = Position::all();
+        $positions = Position::orderBy('name', 'asc')->get();
         return view('admin.members.edit', compact('member', 'positions'));
     }
 
     public function update(Request $request, Member $member)
     {
         $validated = $request->validate([
-            'position_id' => 'required|exists:positions,id',
-            'name'        => 'required|string|max:255',
-            'identifier'  => ['required', 'string', 'max:50', Rule::unique('members')->ignore($member->id)],
-            'email'       => ['required', 'email', 'max:255', Rule::unique('members')->ignore($member->id)],
-            'avatar'      => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'is_active'   => 'boolean',
+            'position_id'        => 'nullable|exists:positions,id',
+            'name'               => 'required|string|max:255',
+            'identifier'         => 'nullable|string|max:50', // Disesuaikan: identifier
+            'email'              => 'nullable|email|max:255',
+            'avatar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'google_scholar_url' => 'nullable|url',
+            'sinta_url'          => 'nullable|url', // Disesuaikan: sinta_url
+            'is_active'          => 'boolean',
         ]);
 
         // Prioritas 1: Update avatar hasil crop (Base64)

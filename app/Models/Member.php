@@ -14,6 +14,8 @@ class Member extends Model
         'identifier', // berupa NIP (dosen) atau NIM (mahasiswa)
         'email',
         'avatar',
+        'google_scholar_url',
+        'sinta_url',
         'is_active',
     ];
 
