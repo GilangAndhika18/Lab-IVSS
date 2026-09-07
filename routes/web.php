@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\MembersController; // Sesuaikan namespace controller Anda
+use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,7 @@ Route::middleware(['auth'])
 
         // Route Resource Member
         Route::resource('members', MembersController::class);
+        Route::resource('activities', ActivityController::class);
 
     });
 
