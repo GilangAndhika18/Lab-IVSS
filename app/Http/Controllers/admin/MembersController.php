@@ -7,7 +7,6 @@ use App\Models\Member;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 
 class MembersController extends Controller
@@ -23,7 +22,7 @@ class MembersController extends Controller
             ->when($search, function ($query, $search) {
                 return $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
-                      ->orWhere('identifier', 'like', "%{$search}%") // Disesuaikan: identifier
+                      ->orWhere('identifier', 'like', "%{$search}%")
                       ->orWhere('email', 'like', "%{$search}%");
                 });
             })
@@ -52,35 +51,30 @@ class MembersController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'position_id'        => 'nullable|exists:positions,id',
-            'name'               => 'required|string|max:255',
-            'identifier'         => 'nullable|string|max:50', // Disesuaikan: identifier (NIP/NIM)
-            'email'              => 'nullable|email|max:255',
-            'avatar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'google_scholar_url' => 'nullable|url',
-            'sinta_url'          => 'nullable|url', // Disesuaikan: sinta_url dari model
-            'is_active'          => 'boolean',
+        'name' => 'required|string|max:255',
+        'position_id' => 'required|exists:positions,id', // <-- Wajib diisi & harus ada di tabel positions
+        'identifier' => 'required|string|max:50',
+        'email' => 'required|email|max:255|unique:members,email',
+        'google_scholar_url' => 'nullable|url',
+        'sinta_url' => 'nullable|url',
+        'cropped_avatar' => 'nullable|string',
+        'is_active' => 'nullable|boolean',
         ]);
 
-        // Prioritas 1: Jika ada avatar hasil crop (Base64)
-        if ($request->filled('cropped_avatar')) {
-            $validated['avatar'] = $this->uploadBase64Avatar($request->input('cropped_avatar'));
-        } 
-        // Prioritas 2: Upload file biasa tanpa crop
-        elseif ($request->hasFile('avatar')) {
-            $validated['avatar'] = $request->file('avatar')->store('avatars', 'public');
+        // Tangani Upload Avatar (Base64 atau Normal File)
+        $avatarPath = $this->handleAvatarUpload($request);
+        if ($avatarPath) {
+            $validated['avatar'] = $avatarPath;
         }
 
-        $validated['is_active'] = $request->has('is_active');
+        // Konversi checkbox ke boolean murni
+        $validated['is_active'] = $request->boolean('is_active');
 
         Member::create($validated);
 
         return redirect()->route('admin.members.index')->with('success', 'Data member berhasil ditambahkan.');
     }
 
-    /**
-     * Menampilkan detail informasi member beserta relasi publikasi terkait.
-     */
     public function show(Member $member)
     {
         $member->load([
@@ -105,30 +99,23 @@ class MembersController extends Controller
         $validated = $request->validate([
             'position_id'        => 'nullable|exists:positions,id',
             'name'               => 'required|string|max:255',
-            'identifier'         => 'nullable|string|max:50', // Disesuaikan: identifier
+            'identifier'         => 'nullable|string|max:50',
             'email'              => 'nullable|email|max:255',
             'avatar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'google_scholar_url' => 'nullable|url',
-            'sinta_url'          => 'nullable|url', // Disesuaikan: sinta_url
-            'is_active'          => 'boolean',
+            'sinta_url'          => 'nullable|url',
+            'is_active'          => 'nullable|boolean',
         ]);
 
-        // Prioritas 1: Update avatar hasil crop (Base64)
-        if ($request->filled('cropped_avatar')) {
-            if ($member->avatar && Storage::disk('public')->exists($member->avatar)) {
-                Storage::disk('public')->delete($member->avatar);
-            }
-            $validated['avatar'] = $this->uploadBase64Avatar($request->input('cropped_avatar'));
-        } 
-        // Prioritas 2: Update avatar file biasa
-        elseif ($request->hasFile('avatar')) {
-            if ($member->avatar && Storage::disk('public')->exists($member->avatar)) {
-                Storage::disk('public')->delete($member->avatar);
-            }
-            $validated['avatar'] = $request->file('avatar')->store('avatars', 'public');
+        // Tangani Update Avatar & Hapus Gambar Lama Jika Ada Gambar Baru
+        $newAvatarPath = $this->handleAvatarUpload($request);
+        if ($newAvatarPath) {
+            $this->deleteAvatarFile($member->avatar);
+            $validated['avatar'] = $newAvatarPath;
         }
 
-        $validated['is_active'] = $request->has('is_active');
+        // Konversi checkbox ke boolean murni
+        $validated['is_active'] = $request->boolean('is_active');
 
         $member->update($validated);
 
@@ -137,33 +124,66 @@ class MembersController extends Controller
 
     public function destroy(Member $member)
     {
-        if ($member->avatar && Storage::disk('public')->exists($member->avatar)) {
-            Storage::disk('public')->delete($member->avatar);
-        }
-
+        $this->deleteAvatarFile($member->avatar);
         $member->delete();
 
         return redirect()->route('admin.members.index')->with('success', 'Data member berhasil dihapus.');
     }
 
     /**
+     * Helper privat untuk memproses upload avatar (Base64 Cropped / Regular File)
+     */
+    private function handleAvatarUpload(Request $request): ?string
+    {
+        // Prioritas 1: Gambar hasil crop (Base64)
+        if ($request->filled('cropped_avatar')) {
+            return $this->uploadBase64Avatar($request->input('cropped_avatar'));
+        }
+
+        // Prioritas 2: Upload file biasa tanpa crop
+        if ($request->hasFile('avatar')) {
+            return $request->file('avatar')->store('avatars', 'public');
+        }
+
+        return null;
+    }
+
+    /**
      * Helper privat untuk mengunggah gambar Base64 dari Cropper.js
      */
-    private function uploadBase64Avatar(string $base64Image): string
+    private function uploadBase64Avatar(string $base64Image): ?string
     {
-        preg_match('/data:image\/(?<extension>[\w]+);base64,/', $base64Image, $matches);
-        $extension = $matches['extension'] ?? 'jpg';
+        // Validasi format data URL
+        if (!preg_match('/^data:image\/(\w+);base64,/', $base64Image, $matches)) {
+            return null;
+        }
 
+        $extension = strtolower($matches[1]);
         if ($extension === 'jpeg') {
             $extension = 'jpg';
         }
 
-        @list(, $fileData) = explode(';', $base64Image);
-        @list(, $fileData) = explode(',', $fileData);
+        // Ambil payload base64 setelah tanda koma
+        $imageData = substr($base64Image, strpos($base64Image, ',') + 1);
+        $decodedData = base64_decode($imageData);
+
+        if ($decodedData === false) {
+            return null;
+        }
 
         $fileName = 'avatars/' . Str::random(20) . '.' . $extension;
-        Storage::disk('public')->put($fileName, base64_decode($fileData));
+        Storage::disk('public')->put($fileName, $decodedData);
 
         return $fileName;
+    }
+
+    /**
+     * Helper privat untuk menghapus file avatar dari storage public
+     */
+    private function deleteAvatarFile(?string $path): void
+    {
+        if ($path && Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }

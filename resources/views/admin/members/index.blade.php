@@ -86,7 +86,7 @@
                                         $nextOrder = ($currentSort === 'name' && $currentOrder === 'asc') ? 'desc' : 'asc';
                                     @endphp
                                     <a href="{{ route('admin.members.index', array_merge(request()->query(), ['sort_by' => 'name', 'sort_order' => $nextOrder])) }}" class="flex items-center gap-1 hover:text-gray-900 group">
-                                        Member / NIP NIM
+                                        Member
                                         @if($currentSort === 'name')
                                             <span class="text-indigo-600 font-bold">{{ $currentOrder === 'desc' ? '↓' : '↑' }}</span>
                                         @else
