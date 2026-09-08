@@ -11,7 +11,7 @@
             {{-- Card Utama: Profil Member --}}
             <div class="p-6 bg-white border border-gray-100 shadow-sm sm:rounded-lg">
                 
-                {{-- Header Inside Card: Tombol Navigasi Kembali --}}
+                {{-- Header Inside Card: Tombol Navigasi Kembali & Badging --}}
                 <div class="flex items-center justify-between pb-4 mb-6 border-b border-gray-100">
                     <a href="{{ route('admin.members.index') }}" class="inline-flex items-center text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors">
                         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -20,7 +20,7 @@
                         Kembali ke Daftar Member
                     </a>
                     
-                    {{-- Badging Status di Atas --}}
+                    {{-- Badging Status --}}
                     <div>
                         @if ($member->is_active)
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
@@ -38,7 +38,7 @@
 
                 <div class="flex flex-col items-center sm:flex-row sm:items-start space-y-4 sm:space-y-0 sm:space-x-6 pb-6 border-b border-gray-100">
                     
-                    {{-- Avatar dengan Fallback UI Avatars --}}
+                    {{-- Avatar --}}
                     <div class="shrink-0">
                         @if ($member->avatar)
                             <img class="object-cover w-28 h-28 rounded-full border-2 border-indigo-500 shadow-sm" src="{{ asset('storage/' . $member->avatar) }}" alt="{{ $member->name }}">
@@ -67,18 +67,19 @@
                     <h4 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Tautan Akademik</h4>
                     <div class="flex flex-wrap gap-3">
                         @if ($member->google_scholar_url)
-                            <a href="{{ $member->google_scholar_url }}" target="_blank" class="inline-flex items-center px-3 py-1.5 bg-blue-50 border border-blue-200 hover:bg-blue-100 text-blue-700 rounded-md text-xs font-medium transition-colors">
+                            <a href="{{ $member->google_scholar_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 bg-blue-50 border border-blue-200 hover:bg-blue-100 text-blue-700 rounded-md text-xs font-medium transition-colors">
                                 <svg class="w-4 h-4 mr-1.5" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 24a12 12 0 1112-12 12.013 12.013 0 01-12 12zm0-22a10 10 0 1010 10A10.011 10.011 0 0012 2z"/>
+                                    <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 11a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/>
                                 </svg>
                                 Google Scholar
                             </a>
                         @endif
 
                         @if ($member->sinta_url)
-                            <a href="{{ $member->sinta_url }}" target="_blank" class="inline-flex items-center px-3 py-1.5 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 rounded-md text-xs font-medium transition-colors">
-                                <svg class="w-4 h-4 mr-1.5" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 18a8 8 0 118-8 8 8 0 01-8 8z"/>
+                            <a href="{{ $member->sinta_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 rounded-md text-xs font-medium transition-colors">
+                                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
                                 </svg>
                                 SINTA Profile
                             </a>
@@ -91,7 +92,7 @@
                 </div>
 
                 {{-- Tombol Aksi di Bagian Bawah --}}
-                <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+                <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
                     <a href="{{ route('admin.members.edit', $member) }}" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md shadow-sm transition-colors">
                         Edit Data Member
                     </a>
@@ -115,9 +116,12 @@
                                     <div class="space-y-1">
                                         <p class="font-medium text-sm text-gray-900">{{ $pub->title }}</p>
                                         <div class="flex items-center gap-3 text-xs text-gray-500">
-                                            <span>Urutan Penulis: <strong class="text-gray-700">Ke-{{ $pub->pivot->author_order }}</strong></span>
+                                            @if(isset($pub->pivot->author_order))
+                                                <span>Urutan Penulis: <strong class="text-gray-700">Ke-{{ $pub->pivot->author_order }}</strong></span>
+                                            @endif
+                                            
                                             @if(isset($pub->publication_year))
-                                                <span>&bull;</span>
+                                                @if(isset($pub->pivot->author_order)) <span>&bull;</span> @endif
                                                 <span>Tahun: {{ $pub->publication_year }}</span>
                                             @endif
                                         </div>
