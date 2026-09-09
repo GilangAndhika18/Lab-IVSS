@@ -3,12 +3,19 @@
 use App\Http\Controllers\Admin\MembersController; // Sesuaikan namespace controller Anda
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Models\Activity;
 use Illuminate\Support\Facades\Route;
 
 // 1. Landing Page / Halaman Utama
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/kegiatan', function () {
+    return view('kegiatan', [
+        'activities' => Activity::query()->latest('event_date')->get(),
+    ]);
+})->name('kegiatan');
 
 // 2. Group Route Khusus Admin
 Route::middleware(['auth'])
