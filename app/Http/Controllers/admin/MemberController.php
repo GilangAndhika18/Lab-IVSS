@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
-class MembersController extends Controller
+class MemberController extends Controller
 {
     public function index(Request $request)
     {

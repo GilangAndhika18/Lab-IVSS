@@ -1,8 +1,9 @@
 <?php
 
-use App\Http\Controllers\Admin\MembersController; // Sesuaikan namespace controller Anda
+use App\Http\Controllers\Admin\MemberController; // Sesuaikan namespace controller Anda
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Public\PublicMemberController;
 use App\Models\Activity;
 use Illuminate\Support\Facades\Route;
 
@@ -10,6 +11,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Page Member
+Route::get('/members', [PublicMemberController::class, 'index'])->name('member');
+Route::get('/members/{member}', [PublicMemberController::class, 'show'])->name('member.show');
 
 Route::get('/kegiatan', function () {
     return view('kegiatan', [
@@ -27,7 +32,7 @@ Route::middleware(['auth'])
         Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
 
         // Route Resource Member
-        Route::resource('members', MembersController::class);
+        Route::resource('members', MemberController::class);
         Route::resource('activities', ActivityController::class);
 
     });

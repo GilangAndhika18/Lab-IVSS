@@ -50,7 +50,7 @@
                         Profil
                     </a>
 
-                    <a href="#" 
+                    <a href="{{ route('member') }}" 
                        class="{{ request()->is('member*') || request()->routeIs('member*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Member
                     </a>
