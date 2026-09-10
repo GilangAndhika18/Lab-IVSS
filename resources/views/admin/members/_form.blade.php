@@ -97,12 +97,14 @@
         </div>
 
         <div class="flex-1">
+            {{-- REMOVED name="avatar" agar gambar mentah tidak mem-bypass cropper --}}
             <input type="file" id="avatar-input" accept="image/png, image/jpeg, image/jpg, image/webp" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer">
-            <p class="mt-1 text-xs text-gray-500">Format: JPG, PNG, WEBP. Gambar akan dipotong menjadi rasio 1:1.</p>
+            <p class="mt-1 text-xs text-gray-500">Format: JPG, PNG, WEBP.</p>
             @error('cropped_avatar') <span class="text-red-500 text-xs block mt-1">{{ $message }}</span> @enderror
         </div>
     </div>
 
+    {{-- Input hidden inilah yang akan menampung data gambar hasil crop --}}
     <input type="hidden" name="cropped_avatar" id="cropped-avatar-input" value="{{ old('cropped_avatar') }}">
 </div>
 

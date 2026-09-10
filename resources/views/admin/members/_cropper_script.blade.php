@@ -3,7 +3,7 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        let cropper;
+        let cropper = null;
         const avatarInput = document.getElementById('avatar-input');
         const cropperModal = document.getElementById('cropper-modal');
         const cropperImage = document.getElementById('cropper-image');
@@ -21,6 +21,8 @@
                 cropper.destroy();
                 cropper = null;
             }
+            // Reset input agar bisa pilih file yang sama jika batal
+            avatarInput.value = '';
         }
 
         avatarInput.addEventListener('change', function (e) {
@@ -28,40 +30,75 @@
             if (files && files.length > 0) {
                 const reader = new FileReader();
                 reader.onload = function (event) {
+                    // Hancurkan instance lama jika ada
+                    if (cropper) {
+                        cropper.destroy();
+                        cropper = null;
+                    }
+
                     cropperImage.src = event.target.result;
                     cropperModal.classList.remove('hidden');
 
-                    if (cropper) {
-                        cropper.destroy();
-                    }
-
-                    cropper = new Cropper(cropperImage, {
-                        aspectRatio: 1,
-                        viewMode: 1,
-                        dragMode: 'move',
-                        autoCropArea: 0.85,
-                        responsive: true,
-                    });
+                    // PENTING: Gunakan onload pada image untuk memastikan dimensi gambar sudah siap sebelum Cropper di-build
+                    cropperImage.onload = function () {
+                        if (cropper) {
+                            cropper.destroy();
+                        }
+                        cropper = new Cropper(cropperImage, {
+                            aspectRatio: 1,
+                            viewMode: 1,
+                            dragMode: 'move',
+                            autoCropArea: 0.85,
+                            responsive: true,
+                            checkOrientation: false,
+                        });
+                    };
                 };
                 reader.readAsDataURL(files[0]);
             }
         });
 
-        if (rotateLeft) rotateLeft.addEventListener('click', () => cropper && cropper.rotate(-90));
-        if (rotateRight) rotateRight.addEventListener('click', () => cropper && cropper.rotate(90));
+        if (rotateLeft) {
+            rotateLeft.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (cropper) cropper.rotate(-90);
+            });
+        }
+        
+        if (rotateRight) {
+            rotateRight.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (cropper) cropper.rotate(90);
+            });
+        }
 
-        btnApplyCrop.addEventListener('click', function () {
+        btnApplyCrop.addEventListener('click', function (e) {
+            e.preventDefault();
             if (cropper) {
-                const canvas = cropper.getCroppedCanvas({ width: 400, height: 400 });
-                const base64Image = canvas.toDataURL('image/jpeg', 0.85);
+                const canvas = cropper.getCroppedCanvas({ 
+                    width: 400, 
+                    height: 400,
+                    imageSmoothingEnabled: true,
+                    imageSmoothingQuality: 'high',
+                });
 
-                avatarPreview.src = base64Image;
-                croppedAvatarInput.value = base64Image;
+                if (canvas) {
+                    const base64Image = canvas.toDataURL('image/jpeg', 0.85);
+                    avatarPreview.src = base64Image;
+                    croppedAvatarInput.value = base64Image;
+                }
                 closeModal();
             }
         });
 
-        btnCancelCrop.addEventListener('click', () => { closeModal(); avatarInput.value = ''; });
-        btnCloseModal.addEventListener('click', () => { closeModal(); avatarInput.value = ''; });
+        btnCancelCrop.addEventListener('click', function (e) {
+            e.preventDefault();
+            closeModal();
+        });
+
+        btnCloseModal.addEventListener('click', function (e) {
+            e.preventDefault();
+            closeModal();
+        });
     });
 </script>

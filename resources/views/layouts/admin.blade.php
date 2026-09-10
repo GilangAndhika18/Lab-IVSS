@@ -198,5 +198,7 @@
                 hideLoader();
             });
         </script>
+
+        @stack('scripts')
     </body>
 </html>

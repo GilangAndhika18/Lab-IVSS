@@ -26,7 +26,7 @@
                         <a href="#" class="bg-black hover:bg-gray-800 text-white text-xs font-bold px-6 py-3.5 transition-colors">
                             Profil Laboratorium
                         </a>
-                        <a href="#" class="border border-gray-300 hover:bg-gray-100 text-gray-800 text-xs font-bold px-6 py-3.5 transition-colors">
+                        <a href="{{ route('kegiatan') }}" class="border border-gray-300 hover:bg-gray-100 text-gray-800 text-xs font-bold px-6 py-3.5 transition-colors">
                             Lihat Kegiatan
                         </a>
                     </div>

@@ -67,7 +67,7 @@
                     @if (Route::has('login'))
                         @auth
                             {{-- Jika User Sudah Login --}}
-                            <a href="{{ route('dashboard') }}" class="bg-black hover:bg-gray-800 text-white px-5 py-2.5 transition-colors">
+                            <a href="{{ route('admin.dashboard') }}" class="bg-black hover:bg-gray-800 text-white px-5 py-2.5 transition-colors">
                                 Dashboard
                             </a>
                         @else

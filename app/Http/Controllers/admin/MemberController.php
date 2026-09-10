@@ -51,14 +51,14 @@ class MemberController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'position_id' => 'required|exists:positions,id', // <-- Wajib diisi & harus ada di tabel positions
-        'identifier' => 'required|string|max:50',
-        'email' => 'required|email|max:255|unique:members,email',
-        'google_scholar_url' => 'nullable|url',
-        'sinta_url' => 'nullable|url',
-        'cropped_avatar' => 'nullable|string',
-        'is_active' => 'nullable|boolean',
+            'name'               => 'required|string|max:255',
+            'position_id'        => 'required|exists:positions,id',
+            'identifier'         => 'required|string|max:50',
+            'email'              => 'required|email|max:255|unique:members,email',
+            'google_scholar_url' => 'nullable|url',
+            'sinta_url'          => 'nullable|url',
+            'cropped_avatar'     => 'nullable|string',
+            'is_active'          => 'nullable|boolean',
         ]);
 
         // Tangani Upload Avatar (Base64 atau Normal File)
@@ -66,6 +66,9 @@ class MemberController extends Controller
         if ($avatarPath) {
             $validated['avatar'] = $avatarPath;
         }
+
+        // Hapus cropped_avatar dari array $validated agar tidak dicoba diinsert ke kolom database yang tak ada
+        unset($validated['cropped_avatar']);
 
         // Konversi checkbox ke boolean murni
         $validated['is_active'] = $request->boolean('is_active');
@@ -97,13 +100,14 @@ class MemberController extends Controller
     public function update(Request $request, Member $member)
     {
         $validated = $request->validate([
-            'position_id'        => 'nullable|exists:positions,id',
             'name'               => 'required|string|max:255',
-            'identifier'         => 'nullable|string|max:50',
-            'email'              => 'nullable|email|max:255',
-            'avatar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'position_id'        => 'required|exists:positions,id',
+            'identifier'         => 'required|string|max:50',
+            'email'              => 'required|email|max:255|unique:members,email,' . $member->id,
             'google_scholar_url' => 'nullable|url',
             'sinta_url'          => 'nullable|url',
+            'avatar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'cropped_avatar'     => 'nullable|string', // <-- DITAMBAHKAN agar tidak hilang saat update
             'is_active'          => 'nullable|boolean',
         ]);
 
@@ -113,6 +117,9 @@ class MemberController extends Controller
             $this->deleteAvatarFile($member->avatar);
             $validated['avatar'] = $newAvatarPath;
         }
+
+        // Hapus cropped_avatar dari array $validated
+        unset($validated['cropped_avatar']);
 
         // Konversi checkbox ke boolean murni
         $validated['is_active'] = $request->boolean('is_active');
