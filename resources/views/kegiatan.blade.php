@@ -12,17 +12,6 @@
         </div>
     </section>
 
-    <section class="kegiatan-shell intro-section">
-        <div class="eyebrow"><span></span>RUANG LINGKUP KEGIATAN</div>
-        <div class="intro-grid">
-            <h2>Dari penelitian menuju<br>penerapan.</h2>
-            <div class="intro-copy">
-                <p>Aktivitas laboratorium mencakup pengembangan teknologi pada bidang intelligent vision dan smart systems.</p>
-                <p>Kegiatan tersebut menjadi ruang bagi dosen dan mahasiswa untuk melakukan penelitian, mengembangkan kemampuan, serta menghasilkan solusi yang dapat diterapkan pada kebutuhan industri dan masyarakat.</p>
-            </div>
-        </div>
-    </section>
-
     <section class="activity-section">
         <div class="kegiatan-shell">
             <div class="eyebrow"><span></span>BIDANG KEGIATAN</div>
@@ -45,35 +34,6 @@
                         <span class="activity-arrow">&rarr;</span>
                     </a>
                 @endforeach
-            </div>
-        </div>
-    </section>
-
-    <section class="kegiatan-shell technology-section">
-        <div class="technology-visual" aria-hidden="true">
-            <div class="visual-grid"></div>
-            <div class="visual-label">IVSS / 02</div>
-            <div class="visual-mark">VISI<br><strong>CERDAS</strong></div>
-        </div>
-        <div class="technology-copy">
-            <div class="eyebrow"><span></span>TEKNOLOGI</div>
-            <h2>Menghubungkan<br>teknologi dengan<br>kebutuhan nyata.</h2>
-            <p>Pengembangan teknologi di laboratorium diarahkan untuk menghasilkan penelitian, prototipe, dan solusi inovatif yang dapat memberikan manfaat bagi kebutuhan akademik, industri, maupun masyarakat.</p>
-            <div class="tag-list">
-                <span>Computer Vision</span><span>Artificial Intelligence</span><span>Machine Learning</span><span>Internet of Things</span><span>Smart Systems</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="collaboration-section">
-        <div class="kegiatan-shell collaboration-grid">
-            <div>
-                <div class="eyebrow"><span></span>KOLABORASI</div>
-                <h2>Membangun<br>hubungan antara<br>akademik dan industri.</h2>
-            </div>
-            <div class="collaboration-copy">
-                <p>Kolaborasi menjadi salah satu bagian penting dalam pengembangan teknologi. Laboratorium mendorong keterlibatan akademik dan industri dalam menghasilkan solusi yang aplikatif dan berkelanjutan.</p>
-                <a href="mailto:ivss@polinema.ac.id">Hubungi laboratorium <span>&rarr;</span></a>
             </div>
         </div>
     </section>
