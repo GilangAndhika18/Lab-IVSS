@@ -3,8 +3,8 @@
 use App\Http\Controllers\Admin\MemberController; // Sesuaikan namespace controller Anda
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Public\PublicActivityController;
 use App\Http\Controllers\Public\PublicMemberController;
-use App\Models\Activity;
 use Illuminate\Support\Facades\Route;
 
 // 1. Landing Page / Halaman Utama
@@ -16,11 +16,7 @@ Route::get('/', function () {
 Route::get('/members', [PublicMemberController::class, 'index'])->name('member');
 Route::get('/members/{member}', [PublicMemberController::class, 'show'])->name('member.show');
 
-Route::get('/kegiatan', function () {
-    return view('kegiatan', [
-        'activities' => Activity::query()->latest('event_date')->get(),
-    ]);
-})->name('kegiatan');
+Route::get('/kegiatan', [PublicActivityController::class, 'index'])->name('kegiatan');
 
 // 2. Group Route Khusus Admin
 Route::middleware(['auth'])
