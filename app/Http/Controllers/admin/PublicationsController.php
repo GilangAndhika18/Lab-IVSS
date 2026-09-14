@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
-class PublicationController extends Controller
+class PublicationsController extends Controller
 {
     public function index(Request $request)
     {
@@ -64,6 +64,15 @@ class PublicationController extends Controller
 
         return view('admin.publications.edit', compact('publication', 'members'));
     }
+
+
+public function show(Publication $publication)
+{
+    $publication->load('authors');
+
+    return view('admin.publications.show', compact('publication'));
+}
+
 
     public function update(Request $request, Publication $publication)
     {

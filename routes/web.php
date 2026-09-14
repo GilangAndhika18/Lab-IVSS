@@ -4,8 +4,11 @@ use App\Http\Controllers\Admin\MemberController; // Sesuaikan namespace controll
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Public\PublicActivityController;
+use App\Http\Controllers\Admin\PublicationsController;
 use App\Http\Controllers\Public\PublicMemberController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Public\PublicPublicationController;
+
 
 // 1. Landing Page / Halaman Utama
 Route::get('/', function () {
@@ -18,6 +21,14 @@ Route::get('/members/{member}', [PublicMemberController::class, 'show'])->name('
 
 Route::get('/kegiatan', [PublicActivityController::class, 'index'])->name('kegiatan');
 
+
+Route::get('/publikasi', [PublicPublicationController::class, 'index'])
+    ->name('publikasi');
+
+Route::get('/publikasi/{publication}', [PublicPublicationController::class, 'show'])
+    ->name('publikasi.show');
+
+
 // 2. Group Route Khusus Admin
 Route::middleware(['auth'])
     ->prefix('admin')
@@ -29,7 +40,9 @@ Route::middleware(['auth'])
 
         // Route Resource Member
         Route::resource('members', MemberController::class);
-        Route::resource('activities', ActivityController::class);
+        Route::resource('activities', ActivityController::class); 
+        Route::resource('publications', PublicationsController::class);
+
 
     });
 

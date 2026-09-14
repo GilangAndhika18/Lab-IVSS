@@ -55,7 +55,7 @@
                         Member
                     </a>
 
-                    <a href="#" 
+                    <a href="{{ route('publikasi') }}" 
                        class="{{ request()->is('publikasi*') || request()->routeIs('publikasi*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Publikasi
                     </a>
