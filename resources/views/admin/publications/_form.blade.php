@@ -82,12 +82,12 @@
             <span class="text-xs text-red-500 mt-1 block font-medium">{{ $message }}</span>
         @enderror
     </div>
-
     {{-- Penulis --}}
     <div class="border-t border-gray-100 pt-4">
         <label for="authors" class="block text-sm font-medium text-gray-700">
             Penulis <span class="text-red-500">*</span>
         </label>
+
         <p class="mt-1 text-xs text-gray-500">
             Pilih satu atau lebih member yang menjadi penulis publikasi.
         </p>
@@ -101,26 +101,40 @@
             );
         @endphp
 
-        <select id="authors" name="authors[]" multiple required
-            class="mt-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm @error('authors') border-red-500 @enderror"
-            size="6">
+        <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             @foreach($members as $member)
-                <option value="{{ $member->id }}"
-                    @selected(in_array($member->id, $selectedAuthors))>
-                    {{ $member->name }}
-                </option>
-            @endforeach
-        </select>
+                <label
+                    class="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 bg-white p-3 transition hover:border-indigo-400 hover:bg-indigo-50"
+                >
+                    <input
+                        type="checkbox"
+                        name="authors[]"
+                        value="{{ $member->id }}"
+                        class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        @checked(in_array($member->id, $selectedAuthors))
+                    >
 
-        <p class="mt-1 text-xs text-gray-500">
-            Gunakan Ctrl + klik untuk memilih beberapa penulis. Urutan pilihan akan menjadi urutan penulis.
+                    <span class="text-sm leading-5 text-gray-700">
+                        {{ $member->name }}
+                    </span>
+                </label>
+            @endforeach
+        </div>
+
+        <p class="mt-2 text-xs text-gray-500">
+            Centang satu atau lebih member yang menjadi penulis publikasi.
         </p>
 
         @error('authors')
-            <span class="text-xs text-red-500 mt-1 block font-medium">{{ $message }}</span>
+            <span class="mt-1 block text-xs font-medium text-red-500">
+                {{ $message }}
+            </span>
         @enderror
+
         @error('authors.*')
-            <span class="text-xs text-red-500 mt-1 block font-medium">{{ $message }}</span>
+            <span class="mt-1 block text-xs font-medium text-red-500">
+                {{ $message }}
+            </span>
         @enderror
     </div>
 </div>
