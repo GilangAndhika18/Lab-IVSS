@@ -16,8 +16,8 @@ services:
       DB_DATABASE: ivss
       DB_USERNAME: ivss
       DB_PASSWORD: ivss_password
-      SESSION_DRIVER: database
-      CACHE_STORE: database
+      SESSION_DRIVER: file
+      CACHE_STORE: file
       QUEUE_CONNECTION: database
     volumes:
       - .:/var/www/html
@@ -27,7 +27,7 @@ services:
       mysql:
         condition: service_healthy
     command: >-
-      sh -c "if [ -z \"$APP_KEY\" ]; then php artisan key:generate --force; fi && composer install --no-interaction --prefer-dist && php artisan config:clear && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=8000"
+      sh -c "if [ -z \"$APP_KEY\" ]; then php artisan key:generate --force; fi && composer install --no-interaction --prefer-dist && php artisan config:clear && php artisan config:cache && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=8000"
 
   vite:
     image: node:22-alpine
