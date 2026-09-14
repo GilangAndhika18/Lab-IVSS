@@ -19,7 +19,7 @@
                 </div>
                 <!-- Angka Watermark Total Member -->
                 <div class="hidden lg:block text-8xl font-black text-gray-200/70 select-none">
-                    {{ str($members->total())->padLeft(2, '0') }}
+                    04
                 </div>
             </div>
         </div>
