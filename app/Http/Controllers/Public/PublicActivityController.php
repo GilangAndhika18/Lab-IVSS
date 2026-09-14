@@ -13,6 +13,6 @@ class PublicActivityController extends Controller
             ->latest('event_date')
             ->get();
 
-        return view('kegiatan', compact('activities'));
+        return view('activity.index', compact('activities'));
     }
 }
