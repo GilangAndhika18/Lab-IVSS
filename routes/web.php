@@ -28,6 +28,8 @@ Route::get('/publikasi', [PublicPublicationController::class, 'index'])
 Route::get('/publikasi/{publication}', [PublicPublicationController::class, 'show'])
     ->name('publikasi.show');
 
+Route::view('/profileLab', 'profile_lab.index')->name('profileLab');
+
 
 // 2. Group Route Khusus Admin
 Route::middleware(['auth'])

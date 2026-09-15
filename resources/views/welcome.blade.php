@@ -23,7 +23,7 @@
                     </p>
 
                     <div class="flex flex-wrap gap-4">
-                        <a href="#" class="bg-black hover:bg-gray-800 text-white text-xs font-bold px-6 py-3.5 transition-colors">
+                        <a href="{{ route('profileLab') }}" class="bg-black hover:bg-gray-800 text-white text-xs font-bold px-6 py-3.5 transition-colors">
                             Profil Laboratorium
                         </a>
                         <a href="{{ route('kegiatan') }}" class="border border-gray-300 hover:bg-gray-100 text-gray-800 text-xs font-bold px-6 py-3.5 transition-colors">
@@ -104,7 +104,7 @@
                         Laboratorium menjadi tempat bagi dosen dan mahasiswa untuk melakukan penelitian, pengembangan, serta pembelajaran pada bidang teknologi pengolahan citra dan sistem cerdas.
                     </p>
                     <div class="pt-2">
-                        <a href="#" class="inline-flex items-center text-xs font-bold text-gray-900 hover:text-[#A38300] transition-colors gap-2">
+                        <a href="{{ route('profileLab') }}" class="inline-flex items-center text-xs font-bold text-gray-900 hover:text-[#A38300] transition-colors gap-2">
                             Selengkapnya tentang laboratorium <span>&rarr;</span>
                         </a>
                     </div>
@@ -121,7 +121,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Card 1 -->
-                <div class="bg-white p-8 sm:p-10 border-t-4 border-[#E5B800] shadow-sm relative group hover:shadow-md transition-shadow">
+                <div class="bg-gray-50/60 border-t-2 border-gray-300 p-8 space-y-4 transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-lg hover:border-[#E5B800]">
                     <span class="text-xs font-bold text-gray-400 block mb-6">01</span>
                     <h3 class="text-2xl font-black text-gray-900 mb-4">Intelligent Vision</h3>
                     <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6">
@@ -130,7 +130,7 @@
                 </div>
 
                 <!-- Card 2 -->
-                <div class="bg-white p-8 sm:p-10 border-t-4 border-[#E5B800] shadow-sm relative group hover:shadow-md transition-shadow">
+                <div class="bg-gray-50/60 border-t-2 border-gray-300 p-8 space-y-4 transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-lg hover:border-[#E5B800]">
                     <span class="text-xs font-bold text-gray-400 block mb-6">02</span>
                     <h3 class="text-2xl font-black text-gray-900 mb-4">Smart Systems</h3>
                     <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6">
