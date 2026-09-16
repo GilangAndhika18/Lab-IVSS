@@ -58,11 +58,4 @@
             @endforelse
         </div>
     </section>
-
-    <section class="border-t border-[#e9e9e6] bg-[#fbfbf9] py-[38px]">
-        <div class="mx-auto flex w-[calc(100%-64px)] max-w-[1180px] items-center justify-between border-l-[3px] border-[#e8bc00] px-[38px] py-[25px] max-[700px]:w-[calc(100%-36px)] max-[700px]:items-start max-[700px]:flex-col max-[700px]:gap-[25px] max-[700px]:px-5 max-[700px]:py-[22px]">
-            <div><div class="flex items-center text-[9px] font-extrabold leading-none tracking-[.16em] text-[#998000]"><span class="mr-[10px] inline-block h-[2px] w-[17px] bg-[#e8bc00]"></span>VISI CERDAS &amp; SISTEM CERDAS</div><h2 class="mt-[14px] text-[25px] font-normal leading-[1.05] tracking-[-.05em] text-[#252525] max-[700px]:text-[22px]">Ingin mengetahui lebih jauh tentang<br>laboratorium?</h2></div>
-            <a href="/" class="inline-flex items-center gap-[15px] bg-[#252525] px-5 py-[14px] text-[9px] font-bold text-white">Lihat Profil <span>&rarr;</span></a>
-        </div>
-    </section>
 </x-app-layout>

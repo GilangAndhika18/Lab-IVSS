@@ -123,33 +123,4 @@
             @endif
         </div>
     </section>
-
-    {{-- CTA SECTION --}}
-    <section class="bg-[#f9f9f6] py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div>
-                    <div class="flex items-center space-x-2 mb-3">
-                        <span class="w-8 h-[2px] bg-[#E5B800]"></span>
-                        <span class="text-[#A38300] text-[11px] uppercase font-bold tracking-widest">
-                            VISI CERDAS &amp; SISTEM CERDAS
-                        </span>
-                    </div>
-
-                    <h2 class="text-2xl sm:text-3xl font-black text-gray-900">
-                        Temukan penelitian dan<br>
-                        kontribusi laboratorium.
-                    </h2>
-                </div>
-
-                <a
-                    href="/"
-                    class="inline-flex items-center justify-center gap-3 bg-gray-900 text-white px-5 py-3 text-sm font-semibold rounded-sm hover:bg-[#A38300] transition"
-                >
-                    Kembali ke Home
-                    <span>&rarr;</span>
-                </a>
-            </div>
-        </div>
-    </section>
 </x-app-layout>
