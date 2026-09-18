@@ -21,55 +21,40 @@
         </div>
     </section>
 
-    <section class="bg-white py-16 border-b border-gray-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center space-x-2 mb-4">
-                <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
-                <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">BIDANG KEGIATAN</span>
-            </div>
-            <div class="border-t border-gray-100 mt-8">
-                @php
-                    $pillars = [
-                        ['title' => 'Penelitian', 'description' => 'Kegiatan penelitian pada bidang computer vision, artificial intelligence, machine learning, dan teknologi sistem cerdas.'],
-                        ['title' => 'Pengembangan Sistem Cerdas', 'description' => 'Pengembangan sistem terintegrasi yang memanfaatkan kecerdasan buatan, pengolahan data, computer vision, dan teknologi Internet of Things.'],
-                        ['title' => 'Pembelajaran dan Pelatihan', 'description' => 'Penyediaan ruang pembelajaran dan pelatihan bagi dosen dan mahasiswa dalam pengembangan teknologi penglihatan komputer dan sistem cerdas.'],
-                        ['title' => 'Kolaborasi', 'description' => 'Mendorong kerja sama akademik dan industri untuk menerapkan teknologi intelligent vision dan smart systems pada permasalahan nyata.'],
-                    ];
-                @endphp
-                @foreach($pillars as $index => $pillar)
-                    <a href="#kegiatan-terbaru" class="grid min-h-[138px] grid-cols-[68px_minmax(0,1fr)_26px] items-start border-b border-gray-100 px-5 py-[27px] transition-[background-color,padding-left] duration-200 hover:bg-[#f9f9f6] hover:pl-7 max-[700px]:grid-cols-[42px_minmax(0,1fr)_18px] max-[700px]:px-0 max-[700px]:py-[23px]">
-                        <span class="text-[10px] font-bold text-gray-400">0{{ $index + 1 }}</span>
-                        <span>
-                            <strong class="block text-lg sm:text-xl font-bold leading-[1.15] text-gray-900">{{ $pillar['title'] }}</strong>
-                            <span class="mt-[10px] block max-w-[650px] text-xs leading-[1.7] text-gray-600">{{ $pillar['description'] }}</span>
-                        </span>
-                        <span class="text-[17px] text-[#959591]">&rarr;</span>
-                    </a>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
     <section id="kegiatan-terbaru" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        <div>
-            <div class="flex items-center space-x-2 mb-4"><span class="w-8 h-[2px] bg-[#4D3D00]"></span><span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">KEGIATAN TERBARU</span></div>
-            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">Ruang tumbuh<br>dan berkarya.</h2>
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <div class="flex items-center space-x-2 mb-3">
+                    <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
+                    <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">KEGIATAN TERBARU</span>
+                </div>
+                <h2 class="text-3xl font-black text-gray-900">Ruang tumbuh dan berkarya.</h2>
+            </div>
+            <p class="text-xs text-gray-500 max-w-md leading-relaxed">
+                Berbagai kegiatan penelitian, pengembangan teknologi, pembelajaran, dan kolaborasi yang berlangsung di Laboratorium Visi Cerdas dan Sistem Cerdas.
+            </p>
         </div>
-        <div class="md:col-span-7 border-t border-gray-100">
+
+        <div class="divide-y divide-gray-100 border-t border-b border-gray-100">
             @forelse($activities->take(3) as $activity)
-                <article class="grid grid-cols-[80px_minmax(0,1fr)_20px] gap-5 border-b border-gray-100 py-6">
-                    <div class="text-[10px] font-bold text-gray-400">{{ $activity->event_date?->format('d.m.Y') }}</div>
-                    <div><h3 class="m-0 text-base sm:text-lg font-bold text-gray-900">{{ $activity->title }}</h3><p class="mt-2 text-xs leading-[1.6] text-gray-600">{{ Str::limit($activity->description, 150) }}</p></div>
-                    <span class="text-[#989894]">&rarr;</span>
+                <article class="group hover:bg-[#f9f9f6] p-4 transition-all duration-200 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-6 flex-1 min-w-0">
+                        <div class="w-16 h-20 bg-gray-100 flex-shrink-0 overflow-hidden rounded-sm flex items-center justify-center text-center px-2">
+                            <span class="text-[10px] font-bold text-gray-400 leading-tight">{{ $activity->event_date?->format('d.m.Y') ?? '--' }}</span>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold text-[#A38300] uppercase tracking-widest block mb-0.5">KEGIATAN LABORATORIUM</span>
+                            <h3 class="text-base sm:text-lg font-bold text-gray-900 group-hover:text-[#A38300] transition">{{ $activity->title }}</h3>
+                            <p class="mt-1 text-xs text-gray-500 leading-relaxed">{{ Str::limit($activity->description, 150) }}</p>
+                        </div>
+                    </div>
+                    <span class="text-gray-300 group-hover:text-[#A38300] font-light text-xl transition">&rarr;</span>
                 </article>
             @empty
-                <article class="grid grid-cols-[80px_minmax(0,1fr)_20px] gap-5 border-b border-gray-100 py-6">
-                    <div class="text-[10px] font-bold text-gray-400">--</div>
-                    <div><h3 class="m-0 text-base sm:text-lg font-bold text-gray-900">Penelitian dan kegiatan laboratorium</h3><p class="mt-2 text-xs leading-[1.6] text-gray-600">Informasi kegiatan terbaru akan ditampilkan di sini.</p></div>
-                </article>
+                <div class="py-12 text-center text-gray-500 text-sm bg-[#f9f9f6] rounded-sm">
+                    Belum ada kegiatan laboratorium.
+                </div>
             @endforelse
-        </div>
         </div>
     </section>
 </x-app-layout>
