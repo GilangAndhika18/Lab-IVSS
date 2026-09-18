@@ -117,16 +117,6 @@
 
                     {{-- Link Akademik --}}
                     <div class="pt-4 flex flex-wrap gap-3 text-xs font-bold">
-                        @if($headOfLab->google_scholar_url)
-                            <a href="{{ $headOfLab->google_scholar_url }}" target="_blank" rel="noopener" class="text-gray-900 hover:text-[#A38300] hover:border-[#A38300] inline-flex items-center gap-1 border border-gray-200 px-3 py-1.5 rounded-sm bg-gray-50 transition">
-                                Scholar <span>&nearr;</span>
-                            </a>
-                        @endif
-                        @if($headOfLab->sinta_url)
-                            <a href="{{ $headOfLab->sinta_url }}" target="_blank" rel="noopener" class="text-gray-900 hover:text-[#A38300] hover:border-[#A38300] inline-flex items-center gap-1 border border-gray-200 px-3 py-1.5 rounded-sm bg-gray-50 transition">
-                                SINTA <span>&nearr;</span>
-                            </a>
-                        @endif
                         <a href="{{ route('member.show', $headOfLab->id) }}" class="inline-flex items-center gap-1 border border-[#A38300] px-3 py-1.5 rounded-sm bg-[#A38300] text-white hover:bg-[#856a00] transition">
                             Lihat Profil <span>&rarr;</span>
                         </a>
@@ -183,18 +173,12 @@
                             </div>
                         </a>
 
-                        <!-- Link & Aksi Terpisah -->
-                        <div class="flex items-center gap-4">
-                            <div class="hidden sm:flex items-center gap-3 text-xs font-semibold text-gray-600">
-                                @if($member->google_scholar_url)
-                                    <a href="{{ $member->google_scholar_url }}" target="_blank" rel="noopener" class="hover:text-[#A38300] transition">Scholar ↗</a>
-                                @endif
-                                @if($member->sinta_url)
-                                    <a href="{{ $member->sinta_url }}" target="_blank" rel="noopener" class="hover:text-[#A38300] transition">SINTA ↗</a>
-                                @endif
-                            </div>
-                            <a href="{{ route('member.show', $member->id) }}" class="text-gray-300 group-hover:text-[#A38300] font-light text-xl transition">
-                                &rarr;
+                        <!-- Aksi -->
+                        <div class="flex items-center justify-end sm:justify-center">
+                            <a href="{{ route('member.show', $member->id) }}" class="w-9 h-9 rounded-full bg-gray-100 group-hover:bg-[#A38300] text-gray-500 group-hover:text-white flex items-center justify-center transition-all duration-300 transform group-hover:translate-x-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
                             </a>
                         </div>
                     </div>

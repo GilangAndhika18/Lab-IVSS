@@ -15,4 +15,11 @@ class PublicActivityController extends Controller
 
         return view('activity.index', compact('activities'));
     }
+
+    public function show($slug)
+    {
+        $activity = Activity::where('slug', $slug)->firstOrFail();
+
+        return view('activity.show', compact('activity'));
+    }
 }
