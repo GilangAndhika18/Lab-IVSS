@@ -1,14 +1,14 @@
 <x-app-layout>
     <x-slot name="title">Anggota & Tim Peneliti - Laboratorium IVSS</x-slot>
 
-    {{-- HERO SECTION --}}
-    <section class="bg-white pt-16 pb-20 border-b border-gray-100 relative overflow-hidden">
+    {{-- 1. HERO SECTION --}}
+    <section class="bg-[#f9f9f6] pt-16 pb-20 border-b border-gray-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-start">
                 <div class="max-w-2xl">
                     <div class="flex items-center space-x-2 mb-4">
-                        <span class="w-8 h-[2px] bg-[#E5B800]"></span>
-                        <span class="text-[#A38300] text-[11px] uppercase font-bold tracking-widest">STRUKTUR LABORATORIUM</span>
+                        <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
+                        <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">STRUKTUR LABORATORIUM</span>
                     </div>
                     <h1 class="text-4xl sm:text-5xl font-black text-gray-900 leading-tight mb-6">
                         Orang-orang di balik <span class="text-[#A38300]">riset kami.</span>
@@ -17,10 +17,49 @@
                         Tim Laboratorium Visi Cerdas dan Sistem Cerdas yang terlibat dalam kegiatan penelitian, pengembangan, dan pembelajaran di Jurusan Teknologi Informasi Politeknik Negeri Malang.
                     </p>
                 </div>
-                <!-- Angka Watermark Total Member -->
+                <!-- Angka Watermark  -->
                 <div class="hidden lg:block text-8xl font-black text-gray-200/70 select-none">
                     04
                 </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 2. RINGKASAN & STATISTIK --}}
+    <section class="bg-white py-10 border-b border-gray-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gray-100 items-center">
+                
+                <!-- Item 1: Total Anggota -->
+                <div class="p-4 flex flex-col justify-center items-center h-full">
+                    <p class="text-3xl font-black text-gray-900 leading-none">{{ $members->total() }}</p>
+                    <p class="text-[11px] text-gray-500 uppercase tracking-wider font-semibold mt-2">Total Anggota Lab</p>
+                </div>
+
+                <!-- Item 2: Bidang Fokus Riset Utama -->
+                <div class="p-4 flex flex-col justify-center items-center h-full">
+                    <p class="text-xl sm:text-2xl font-black text-[#A38300] leading-snug">
+                        Intelligent Vision
+                    </p>
+                    <p class="text-[11px] text-gray-500 uppercase tracking-wider font-semibold mt-1.5">Fokus Utama</p>
+                </div>
+
+                <!-- Item 3: Bidang Fokus Riset Kedua -->
+                <div class="p-4 flex flex-col justify-center items-center h-full">
+                    <p class="text-xl sm:text-2xl font-black text-gray-900 leading-snug">
+                        Smart Systems
+                    </p>
+                    <p class="text-[11px] text-gray-500 uppercase tracking-wider font-semibold mt-1.5">Fokus Pengembangan</p>
+                </div>
+
+                <!-- Item 4: Logo Polinema & Afiliasi -->
+                <div class="p-4 flex flex-col justify-center items-center h-full">
+                    <div class="h-9 flex items-center justify-center">
+                        <img src="{{ asset('images/Jti_polinema.webp') }}" alt="Logo JTI Polinema" class="h-8 w-auto">
+                    </div>
+                    <p class="text-[11px] text-gray-500 uppercase tracking-wider font-semibold mt-2">JTI POLINEMA</p>
+                </div>
+
             </div>
         </div>
     </section>
@@ -35,13 +74,13 @@
         $otherMembers = $headOfLab ? $members->where('id', '!=', $headOfLab->id) : $members;
     @endphp
 
-    {{-- SECTION: KEPALA LABORATORIUM --}}
+    {{-- 3. SECTION: KEPALA LABORATORIUM --}}
     @if($headOfLab)
-    <section class="bg-[#f9f9f6] py-12 border-b border-gray-200/60">
+    <section class="bg-[#f9f9f6] py-16 border-b border-gray-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center space-x-2 mb-6">
-                <span class="w-8 h-[2px] bg-[#E5B800]"></span>
-                <span class="text-[#A38300] text-[11px] uppercase font-bold tracking-widest">KEPALA LABORATORIUM</span>
+                <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
+                <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">KEPALA LABORATORIUM</span>
             </div>
 
             <div class="bg-white border border-gray-200/80 p-8 sm:p-10 rounded-sm shadow-sm flex flex-col md:flex-row gap-8 items-center">
@@ -77,18 +116,18 @@
                     @endif
 
                     {{-- Link Akademik --}}
-                    <div class="pt-4 flex flex-wrap gap-3 text-xs font-bold text-gray-900">
+                    <div class="pt-4 flex flex-wrap gap-3 text-xs font-bold">
                         @if($headOfLab->google_scholar_url)
-                            <a href="{{ $headOfLab->google_scholar_url }}" target="_blank" rel="noopener" class="hover:text-[#A38300] inline-flex items-center gap-1 border border-gray-200 px-3 py-1.5 rounded-sm bg-gray-50 transition">
+                            <a href="{{ $headOfLab->google_scholar_url }}" target="_blank" rel="noopener" class="text-gray-900 hover:text-[#A38300] hover:border-[#A38300] inline-flex items-center gap-1 border border-gray-200 px-3 py-1.5 rounded-sm bg-gray-50 transition">
                                 Scholar <span>&nearr;</span>
                             </a>
                         @endif
                         @if($headOfLab->sinta_url)
-                            <a href="{{ $headOfLab->sinta_url }}" target="_blank" rel="noopener" class="hover:text-[#A38300] inline-flex items-center gap-1 border border-gray-200 px-3 py-1.5 rounded-sm bg-gray-50 transition">
+                            <a href="{{ $headOfLab->sinta_url }}" target="_blank" rel="noopener" class="text-gray-900 hover:text-[#A38300] hover:border-[#A38300] inline-flex items-center gap-1 border border-gray-200 px-3 py-1.5 rounded-sm bg-gray-50 transition">
                                 SINTA <span>&nearr;</span>
                             </a>
                         @endif
-                        <a href="{{ route('member.show', $headOfLab->id) }}" class="inline-flex items-center gap-1 border border-[#A38300] px-3 py-1.5 rounded-sm bg-[#A38300] text-white hover:bg-yellow-700 transition">
+                        <a href="{{ route('member.show', $headOfLab->id) }}" class="inline-flex items-center gap-1 border border-[#A38300] px-3 py-1.5 rounded-sm bg-[#A38300] text-white hover:bg-[#856a00] transition">
                             Lihat Profil <span>&rarr;</span>
                         </a>
                     </div>
@@ -98,14 +137,14 @@
     </section>
     @endif
 
-    {{-- SECTION: ANGGOTA & TIM PENELITI (LIST HORIZONTAL COMPACT) --}}
-    <section class="bg-white py-16 border-b border-gray-100">
+    {{-- 4. SECTION: ANGGOTA & TIM PENELITI --}}
+    <section class="bg-white py-16 border-b border-gray-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
                     <div class="flex items-center space-x-2 mb-3">
-                        <span class="w-8 h-[2px] bg-[#E5B800]"></span>
-                        <span class="text-[#A38300] text-[11px] uppercase font-bold tracking-widest">ANGGOTA & STAF LAB</span>
+                        <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
+                        <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">ANGGOTA & STAF LAB</span>
                     </div>
                     <h2 class="text-3xl font-black text-gray-900">Tim penelitian laboratorium.</h2>
                 </div>
@@ -115,10 +154,10 @@
             </div>
 
             <!-- List Member Horizontal -->
-            <div class="space-y-4">
+            <div class="divide-y divide-gray-100 border-t border-b border-gray-100">
                 @forelse ($otherMembers as $member)
-                    <a href="{{ route('member.show', $member->id) }}" class="group bg-white border-b border-gray-100 hover:border-gray-300 p-4 transition-all duration-200 flex items-center justify-between gap-4 block">
-                        <div class="flex items-center gap-6">
+                    <div class="group hover:bg-[#f9f9f6] p-4 transition-all duration-200 flex items-center justify-between gap-4">
+                        <a href="{{ route('member.show', $member->id) }}" class="flex items-center gap-6 flex-1">
                             <!-- Avatar Kecil -->
                             <div class="w-16 h-20 bg-gray-100 flex-shrink-0 overflow-hidden rounded-sm relative">
                                 @if($member->avatar)
@@ -142,21 +181,23 @@
                                     <p class="text-xs text-gray-400 font-mono">NIP/NIM. {{ $member->identifier }}</p>
                                 @endif
                             </div>
-                        </div>
+                        </a>
 
-                        <!-- Link & Aksi -->
+                        <!-- Link & Aksi Terpisah -->
                         <div class="flex items-center gap-4">
                             <div class="hidden sm:flex items-center gap-3 text-xs font-semibold text-gray-600">
                                 @if($member->google_scholar_url)
-                                    <span class="hover:text-[#A38300]">Scholar</span>
+                                    <a href="{{ $member->google_scholar_url }}" target="_blank" rel="noopener" class="hover:text-[#A38300] transition">Scholar ↗</a>
                                 @endif
                                 @if($member->sinta_url)
-                                    <span class="hover:text-[#A38300]">SINTA</span>
+                                    <a href="{{ $member->sinta_url }}" target="_blank" rel="noopener" class="hover:text-[#A38300] transition">SINTA ↗</a>
                                 @endif
                             </div>
-                            <span class="text-gray-300 group-hover:text-gray-900 font-light text-xl transition">&rarr;</span>
+                            <a href="{{ route('member.show', $member->id) }}" class="text-gray-300 group-hover:text-[#A38300] font-light text-xl transition">
+                                &rarr;
+                            </a>
                         </div>
-                    </a>
+                    </div>
                 @empty
                     <div class="py-12 text-center text-gray-500 text-sm bg-[#f9f9f6] rounded-sm">
                         Belum ada data member laboratorium.

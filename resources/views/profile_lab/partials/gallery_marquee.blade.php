@@ -1,6 +1,9 @@
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="space-y-2 mb-6">
-        <span class="text-[10px] font-bold tracking-widest text-gray-400 uppercase block">GALERI LABORATORIUM</span>
+    <div class="mb-6">
+        <div class="flex items-center space-x-2 mb-2">
+            <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
+            <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">GALERI LABORATORIUM</span>
+        </div>
         <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 leading-tight">
             Suasana & Fasilitas Laboratorium
         </h2>

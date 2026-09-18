@@ -1,7 +1,10 @@
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div class="md:col-span-5 space-y-2">
-            <span class="text-[10px] font-bold tracking-widest text-gray-400 uppercase block">TENTANG LABORATORIUM</span>
+            <div class="flex items-center space-x-2 mb-4">
+                <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
+                <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">TENTANG LABORATORIUM</span>
+            </div>
             <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">
                 Ruang riset untuk teknologi cerdas.
             </h2>
