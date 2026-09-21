@@ -13,6 +13,13 @@ class PublicActivityController extends Controller
             ->latest('event_date')
             ->get();
 
-        return view('kegiatan', compact('activities'));
+        return view('activity.index', compact('activities'));
+    }
+
+    public function show($slug)
+    {
+        $activity = Activity::where('slug', $slug)->firstOrFail();
+
+        return view('activity.show', compact('activity'));
     }
 }

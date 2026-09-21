@@ -20,6 +20,7 @@ Route::get('/members', [PublicMemberController::class, 'index'])->name('member')
 Route::get('/members/{member}', [PublicMemberController::class, 'show'])->name('member.show');
 
 Route::get('/kegiatan', [PublicActivityController::class, 'index'])->name('kegiatan');
+Route::get('/activities/{slug}', [PublicActivityController::class, 'show'])->name('kegiatan.show');
 
 
 Route::get('/publikasi', [PublicPublicationController::class, 'index'])
@@ -27,6 +28,8 @@ Route::get('/publikasi', [PublicPublicationController::class, 'index'])
 
 Route::get('/publikasi/{publication}', [PublicPublicationController::class, 'show'])
     ->name('publikasi.show');
+
+Route::view('/profileLab', 'profile_lab.index')->name('profileLab');
 
 
 // 2. Group Route Khusus Admin

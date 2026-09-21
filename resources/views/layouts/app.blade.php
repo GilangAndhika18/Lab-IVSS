@@ -45,7 +45,7 @@
                         Kegiatan
                     </a>
 
-                    <a href="#" 
+                    <a href="{{ route('profileLab') }}" 
                        class="{{ request()->is('profil*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Profil
                     </a>

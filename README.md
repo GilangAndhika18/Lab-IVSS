@@ -21,6 +21,37 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Running with Docker
+
+Make sure Docker Desktop is running, then start the Laravel, Vite, and MySQL services:
+
+```powershell
+docker compose up --build
+```
+
+Open the application at <http://localhost:8000>. Vite runs at <http://localhost:5173> and provides hot reload for frontend changes. MySQL is exposed to the host at port `3307` and remains available to Laravel internally at `mysql:3306`. The first startup copies the application key from `.env` or generates one when it is missing, then runs the database migrations.
+
+Useful commands:
+
+```powershell
+# Run in the background
+docker compose up -d --build
+
+# View application logs
+docker compose logs -f app
+
+# Run an Artisan command
+docker compose exec app php artisan migrate:status
+
+# Stop the services
+docker compose down
+
+# Stop the services and delete the MySQL data volume
+docker compose down -v
+```
+
+The default Docker database credentials are configured in `docker-compose.yml`. Do not use those credentials in production.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.

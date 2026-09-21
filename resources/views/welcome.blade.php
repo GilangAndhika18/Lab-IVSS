@@ -2,20 +2,19 @@
     <x-slot name="title">Beranda - Laboratorium Visi Cerdas dan Sistem Cerdas</x-slot>
 
     {{-- SECTION 1: HERO SECTION --}}
-    <section class="bg-[#f9f9f6] pt-16 pb-24 border-b border-gray-200/60">
+    <section class="bg-[#f9f9f6] pt-16 pb-20 border-b border-gray-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 
                 <!-- Left Text Content -->
                 <div class="lg:col-span-6">
-                    <div class="flex items-center space-x-2 mb-6">
-                        <span class="w-8 h-[2px] bg-[#E5B800]"></span>
-                        <span class="text-[#A38300] text-[11px] uppercase font-bold tracking-widest">LABORATORIUM DI JURUSAN TEKNOLOGI INFORMASI</span>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
+                        <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">LABORATORIUM DI JURUSAN TEKNOLOGI INFORMASI</span>
                     </div>
 
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 leading-tight mb-6 tracking-tight">
-                        Laboratorium Visi Cerdas<br>
-                        <span class="text-[#A38300]">dan Sistem Cerdas</span>
+                    <h1 class="text-4xl sm:text-5xl font-black text-gray-900 leading-tight mb-6">
+                        Laboratorium <span class="text-[#A38300]">Visi Cerdas</span><br class="hidden sm:block"> dan <span class="text-[#A38300]">Sistem Cerdas</span>
                     </h1>
 
                     <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-8 max-w-xl">
@@ -23,7 +22,7 @@
                     </p>
 
                     <div class="flex flex-wrap gap-4">
-                        <a href="#" class="bg-black hover:bg-gray-800 text-white text-xs font-bold px-6 py-3.5 transition-colors">
+                        <a href="{{ route('profileLab') }}" class="bg-black hover:bg-gray-800 text-white text-xs font-bold px-6 py-3.5 transition-colors">
                             Profil Laboratorium
                         </a>
                         <a href="{{ route('kegiatan') }}" class="border border-gray-300 hover:bg-gray-100 text-gray-800 text-xs font-bold px-6 py-3.5 transition-colors">
@@ -34,7 +33,7 @@
 
                 <!-- Right Hero Banner (AUTOPLAY CAROUSEL WITH PAUSE ON HOVER) -->
                 <div class="lg:col-span-6 relative">
-                    <div id="hero-carousel" class="w-full h-[360px] sm:h-[420px] rounded-sm relative overflow-hidden bg-gray-900 shadow-lg group">
+                    <div id="hero-carousel" class="w-full h-[360px] sm:h-[420px] rounded-sm relative overflow-hidden bg-gray-900 shadow-sm group">
                         
                         <!-- Slide Items -->
                         <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-100">
@@ -85,13 +84,16 @@
     </section>
 
     {{-- SECTION 2: TENTANG LABORATORIUM --}}
-    <section class="bg-white py-24 border-b border-gray-100">
+    <section class="bg-white py-16 border-b border-gray-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 
                 <div class="lg:col-span-5">
-                    <span class="text-[11px] font-bold text-[#A38300] uppercase tracking-widest block mb-4">01 — TENTANG LABORATORIUM</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
+                        <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">TENTANG LABORATORIUM</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">
                         Mengembangkan teknologi untuk kebutuhan nyata.
                     </h2>
                 </div>
@@ -104,7 +106,7 @@
                         Laboratorium menjadi tempat bagi dosen dan mahasiswa untuk melakukan penelitian, pengembangan, serta pembelajaran pada bidang teknologi pengolahan citra dan sistem cerdas.
                     </p>
                     <div class="pt-2">
-                        <a href="#" class="inline-flex items-center text-xs font-bold text-gray-900 hover:text-[#A38300] transition-colors gap-2">
+                        <a href="{{ route('profileLab') }}" class="inline-flex items-center text-xs font-bold text-gray-900 hover:text-[#A38300] transition-colors gap-2">
                             Selengkapnya tentang laboratorium <span>&rarr;</span>
                         </a>
                     </div>
@@ -115,13 +117,16 @@
     </section>
 
     {{-- SECTION 3: FOKUS PENGEMBANGAN --}}
-    <section class="bg-[#f9f9f6] py-24 border-b border-gray-200/60">
+    <section class="bg-[#f9f9f6] py-16 border-b border-gray-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <span class="text-[11px] font-bold text-[#A38300] uppercase tracking-widest block mb-12">02 — FOKUS PENGEMBANGAN</span>
+            <div class="flex items-center space-x-2 mb-8">
+                <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
+                <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">FOKUS PENGEMBANGAN</span>
+            </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Card 1 -->
-                <div class="bg-white p-8 sm:p-10 border-t-4 border-[#E5B800] shadow-sm relative group hover:shadow-md transition-shadow">
+                <div class="bg-gray-50/60 border-t-2 border-gray-300 p-8 space-y-4 transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-lg hover:border-[#E5B800]">
                     <span class="text-xs font-bold text-gray-400 block mb-6">01</span>
                     <h3 class="text-2xl font-black text-gray-900 mb-4">Intelligent Vision</h3>
                     <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6">
@@ -130,7 +135,7 @@
                 </div>
 
                 <!-- Card 2 -->
-                <div class="bg-white p-8 sm:p-10 border-t-4 border-[#E5B800] shadow-sm relative group hover:shadow-md transition-shadow">
+                <div class="bg-gray-50/60 border-t-2 border-gray-300 p-8 space-y-4 transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-lg hover:border-[#E5B800]">
                     <span class="text-xs font-bold text-gray-400 block mb-6">02</span>
                     <h3 class="text-2xl font-black text-gray-900 mb-4">Smart Systems</h3>
                     <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6">
