@@ -3,108 +3,132 @@
         {{ $publication->title }} - Publikasi IVSS
     </x-slot>
 
-    {{-- HERO SECTION --}}
-    <section class="bg-white pt-16 pb-20 border-b border-gray-100 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-start">
-                <div class="max-w-2xl">
-                    <div class="flex items-center space-x-2 mb-4">
-                        <span class="w-8 h-[2px] bg-[#E5B800]"></span>
-                        <span class="text-[#A38300] text-[11px] uppercase font-bold tracking-widest">
-                            DETAIL PUBLIKASI
-                        </span>
-                    </div>
+    {{-- KEMBALI --}}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        <a
+            href="{{ route('publikasi') }}"
+            class="inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition"
+        >
+            &larr; Kembali ke daftar publikasi
+        </a>
+    </div>
 
-                    <h1 class="text-4xl sm:text-5xl font-black text-gray-900 leading-tight mb-6">
-                        Hasil<br>
-                        <span class="text-[#A38300]">penelitian</span><br>
-                        laboratorium.
-                    </h1>
+    {{-- INFORMASI UTAMA PUBLIKASI --}}
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
 
-                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
-                        Informasi lengkap mengenai publikasi ilmiah yang dihasilkan
-                        oleh Laboratorium Visi Cerdas dan Sistem Cerdas.
-                    </p>
+        <div class="bg-white border border-gray-200/80 rounded-2xl shadow-sm p-8 sm:p-10">
+
+            {{-- INFORMASI PUBLIKASI --}}
+            <div>
+
+                {{-- LABEL --}}
+                <div class="mb-4">
+                    <span class="text-xs font-bold text-[#A38300] uppercase tracking-widest">
+                        PUBLIKASI LABORATORIUM
+                    </span>
                 </div>
 
-                <div class="hidden lg:block text-8xl font-black text-gray-200/70 select-none">
-                    03
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- DETAIL PUBLIKASI --}}
-    <section class="bg-[#f9f9f6] py-16">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <a
-                href="{{ route('publikasi') }}"
-                class="inline-flex items-center text-sm font-semibold text-gray-500 hover:text-gray-900 transition mb-6"
-            >
-                &larr; Kembali ke Publikasi
-            </a>
-
-            <article class="bg-white border border-gray-200 rounded-sm p-6 sm:p-10 shadow-sm">
-                <h1 class="text-2xl sm:text-3xl font-black text-gray-900 leading-tight">
+                {{-- JUDUL --}}
+                <h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight">
                     {{ $publication->title }}
                 </h1>
 
-                <p class="text-sm text-gray-500 mt-4">
-                    {{ $publication->journal_name }}
-                    ·
-                    {{ $publication->publication_year }}
-                </p>
+                {{-- METADATA --}}
+                <div class="flex flex-wrap gap-3 mt-7">
 
-                @if($publication->authors->isNotEmpty())
-                    <div class="mt-8">
-                        <h2 class="text-lg font-bold text-gray-900 mb-2">
-                            Penulis
-                        </h2>
-
-                        <p class="text-sm text-gray-600 leading-relaxed">
-                            {{ $publication->authors->pluck('name')->join(', ') }}
-                        </p>
-                    </div>
-                @endif
-
-                @if($publication->abstract)
-                    <div class="mt-8">
-                        <h2 class="text-lg font-bold text-gray-900 mb-2">
-                            Abstrak
-                        </h2>
-
-                        <p class="text-sm text-gray-600 leading-relaxed whitespace-pre-line">
-                            {{ $publication->abstract }}
-                        </p>
-                    </div>
-                @endif
-
-                @if($publication->doi)
-                    <div class="mt-8">
-                        <h2 class="text-lg font-bold text-gray-900 mb-2">
-                            DOI
-                        </h2>
-
-                        <p class="text-sm text-gray-600 break-all">
-                            {{ $publication->doi }}
-                        </p>
-                    </div>
-                @endif
-
-                @if($publication->paper_url)
-                    <div class="mt-8">
-                        <a
-                            href="{{ $publication->paper_url }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-3 bg-gray-900 text-white px-5 py-3 text-sm font-semibold rounded-sm hover:bg-[#A38300] transition"
+                    @if($publication->publication_year)
+                        <span
+                            class="inline-flex items-center px-4 py-2 bg-gray-50 border border-gray-200 rounded-md text-sm text-gray-700"
                         >
-                            Buka Paper
-                            <span>&rarr;</span>
-                        </a>
-                    </div>
-                @endif
-            </article>
+                            📅 {{ $publication->publication_year }}
+                        </span>
+                    @endif
+
+                    @if($publication->journal_name)
+                        <span
+                            class="inline-flex items-center px-4 py-2 bg-[#fffdf2] border border-[#E5B800] rounded-md text-sm text-[#8a6d00]"
+                        >
+                            📖 {{ $publication->journal_name }}
+                        </span>
+                    @endif
+
+                </div>
+
+            </div>
+
         </div>
+
     </section>
+
+
+    {{-- DETAIL PUBLIKASI --}}
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+
+        <div class="mb-6">
+            <h2 class="text-3xl font-black text-gray-900">
+                Detail Publikasi
+            </h2>
+        </div>
+
+        <div class="border-b border-gray-200 mb-8"></div>
+
+
+        {{-- CARD DETAIL --}}
+        <article class="bg-white border border-gray-200/80 rounded-2xl shadow-sm p-8 sm:p-10">
+
+            {{-- PENULIS --}}
+            @if($publication->authors->isNotEmpty())
+                <div class="mb-8">
+
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">
+                        Penulis
+                    </h3>
+
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                        {{ $publication->authors->pluck('name')->join(', ') }}
+                    </p>
+
+                </div>
+            @endif
+
+
+            {{-- ABSTRAK --}}
+            @if($publication->abstract)
+                <div class="mb-8">
+
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">
+                        Abstrak
+                    </h3>
+
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed whitespace-pre-line">
+                        {{ $publication->abstract }}
+                    </p>
+
+                </div>
+            @endif
+
+
+      
+
+            {{-- LINK PAPER --}}
+            @if($publication->paper_url)
+                <div class="pt-2">
+
+                    <a
+                        href="{{ $publication->paper_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-5 py-3 bg-gray-900 text-white text-sm font-semibold rounded-md hover:bg-[#A38300] transition"
+                    >
+                        Buka Paper
+                        <span>&rarr;</span>
+                    </a>
+
+                </div>
+            @endif
+
+        </article>
+
+    </section>
+
 </x-app-layout>
