@@ -108,21 +108,7 @@
             @endif
 
 
-            {{-- DOI --}}
-            @if($publication->doi)
-                <div class="mb-8">
-
-                    <h3 class="text-lg font-bold text-gray-900 mb-3">
-                        DOI
-                    </h3>
-
-                    <p class="text-sm text-gray-600 break-all">
-                        {{ $publication->doi }}
-                    </p>
-
-                </div>
-            @endif
-
+      
 
             {{-- LINK PAPER --}}
             @if($publication->paper_url)
