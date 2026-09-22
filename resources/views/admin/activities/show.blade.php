@@ -51,8 +51,15 @@
                     {{-- Tombol Aksi --}}
                     <div class="mt-8 pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
                         <a href="{{ route('admin.activities.edit', $activity) }}" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-md text-sm shadow-sm transition-colors">
-                            Edit Aktivitas
+                            Edit
                         </a>
+                        <form action="{{ route('admin.activities.destroy', $activity) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus aktivitas ini?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-md text-sm shadow-sm transition-colors">
+                                Hapus
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>

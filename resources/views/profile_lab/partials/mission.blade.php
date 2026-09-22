@@ -12,7 +12,7 @@
         <div class="md:col-span-8 space-y-3">
             <!-- Item 1 -->
             <div class="group border-b border-gray-100 p-4 rounded-sm transition-all duration-300 ease-in-out hover:bg-[#f9f9f6] hover:translate-x-2 flex items-start gap-4 cursor-default">
-                <span class="text-[#A38300] text-sm font-bold mt-1 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">✦</span>
+                <span class="text-[#A38300] text-sm font-bold mt-1 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">1</span>
                 <div>
                     <h4 class="text-base font-bold text-gray-900 group-hover:text-[#A38300] transition-colors duration-200">Penelitian dan inovasi</h4>
                     <p class="text-xs text-gray-500 mt-1 leading-relaxed">
@@ -22,7 +22,7 @@
             </div>
             <!-- Item 2 -->
             <div class="group border-b border-gray-100 p-4 rounded-sm transition-all duration-300 ease-in-out hover:bg-[#f9f9f6] hover:translate-x-2 flex items-start gap-4 cursor-default">
-                <span class="text-[#A38300] text-sm font-bold mt-1 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">✦</span>
+                <span class="text-[#A38300] text-sm font-bold mt-1 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">2</span>
                 <div>
                     <h4 class="text-base font-bold text-gray-900 group-hover:text-[#A38300] transition-colors duration-200">Fasilitas riset dan pelatihan</h4>
                     <p class="text-xs text-gray-500 mt-1 leading-relaxed">
@@ -32,7 +32,7 @@
             </div>
             <!-- Item 3 -->
             <div class="group border-b border-gray-100 p-4 rounded-sm transition-all duration-300 ease-in-out hover:bg-[#f9f9f6] hover:translate-x-2 flex items-start gap-4 cursor-default">
-                <span class="text-[#A38300] text-sm font-bold mt-1 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">✦</span>
+                <span class="text-[#A38300] text-sm font-bold mt-1 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">3</span>
                 <div>
                     <h4 class="text-base font-bold text-gray-900 group-hover:text-[#A38300] transition-colors duration-200">Kolaborasi akademik dan industri</h4>
                     <p class="text-xs text-gray-500 mt-1 leading-relaxed">
@@ -42,7 +42,7 @@
             </div>
             <!-- Item 4 -->
             <div class="group border-b border-gray-100 p-4 rounded-sm transition-all duration-300 ease-in-out hover:bg-[#f9f9f6] hover:translate-x-2 flex items-start gap-4 cursor-default">
-                <span class="text-[#A38300] text-sm font-bold mt-1 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">✦</span>
+                <span class="text-[#A38300] text-sm font-bold mt-1 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">4</span>
                 <div>
                     <h4 class="text-base font-bold text-gray-900 group-hover:text-[#A38300] transition-colors duration-200">Publikasi dan produk inovatif</h4>
                     <p class="text-xs text-gray-500 mt-1 leading-relaxed">
@@ -52,7 +52,7 @@
             </div>
             <!-- Item 5 -->
             <div class="group p-4 rounded-sm transition-all duration-300 ease-in-out hover:bg-[#f9f9f6] hover:translate-x-2 flex items-start gap-4 cursor-default">
-                <span class="text-[#A38300] text-sm font-bold mt-1 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">✦</span>
+                <span class="text-[#A38300] text-sm font-bold mt-1 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">5</span>
                 <div>
                     <h4 class="text-base font-bold text-gray-900 group-hover:text-[#A38300] transition-colors duration-200">Ekosistem pembelajaran adaptif</h4>
                     <p class="text-xs text-gray-500 mt-1 leading-relaxed">
