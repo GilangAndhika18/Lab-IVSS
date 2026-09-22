@@ -42,8 +42,8 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                 <div>
                     <div class="flex items-center space-x-2 mb-3">
-                        <span class="w-8 h-[2px] bg-[#E5B800]"></span>
-                        <span class="text-[#A38300] text-[11px] uppercase font-bold tracking-widest">
+                        <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
+                        <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">
                             DAFTAR PUBLIKASI
                         </span>
                     </div>

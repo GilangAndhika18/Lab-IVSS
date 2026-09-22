@@ -40,7 +40,7 @@
                         Home
                     </a>
                     
-                          <a href="{{ route('kegiatan') }}" 
+                    <a href="{{ route('kegiatan') }}" 
                        class="{{ request()->is('kegiatan*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Kegiatan
                     </a>
@@ -58,6 +58,11 @@
                     <a href="{{ route('publikasi') }}" 
                        class="{{ request()->is('publikasi*') || request()->routeIs('publikasi*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Publikasi
+                    </a>
+
+                    <a href="{{ route('gallery') }}" 
+                       class="{{ request()->is('gallery*') || request()->routeIs('gallery*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                        Gallery
                     </a>
 
                 </div>
@@ -85,11 +90,6 @@
                         @endauth
                     @endif
                 </div>
-                <!-- <div class="hidden md:flex items-center">
-                    <a href="#" class="bg-black hover:bg-gray-800 text-white text-xs font-bold px-5 py-2.5 transition-colors">
-                        Hubungi Kami
-                    </a>
-                </div> -->
             </div>
         </div>
     </nav>
@@ -98,19 +98,6 @@
     <main class="flex-grow">
         {{ $slot }}
     </main>
-
-    {{-- BANNER CTA SEBELUM FOOTER --}}
-    <!-- <section class="bg-[#E5B800] text-black py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-                <span class="text-[10px] font-bold uppercase tracking-widest block text-black/80 mb-2">LABORATORIUM VISI CERDAS DAN SISTEM CERDAS</span>
-                <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900">Kenali lebih dekat kegiatan dan penelitian kami.</h3>
-            </div>
-            <a href="/profileLab" class="bg-black text-white hover:bg-gray-800 text-xs font-bold px-6 py-3.5 transition-colors shrink-0 flex items-center gap-2">
-                Akses Profil <span>&rarr;</span>
-            </a>
-        </div>
-    </section> -->
 
     {{-- FOOTER --}}
     <footer class="bg-gray-100 border-t border-gray-200 text-gray-600 text-xs py-16">

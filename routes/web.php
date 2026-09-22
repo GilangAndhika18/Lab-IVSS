@@ -3,11 +3,12 @@
 use App\Http\Controllers\Admin\MemberController; // Sesuaikan namespace controller Anda
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\ProfileController;
-use App\Http\Controllers\Public\PublicActivityController;
+use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\PublicationsController;
+use App\Http\Controllers\Public\PublicActivityController;
 use App\Http\Controllers\Public\PublicMemberController;
 use App\Http\Controllers\Public\PublicPublicationController;
-use App\Http\Controllers\Admin\GalleryController;
+use App\Http\Controllers\Public\PublicGalleryController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -30,6 +31,7 @@ Route::get('/publikasi', [PublicPublicationController::class, 'index'])
 Route::get('/publikasi/{publication}', [PublicPublicationController::class, 'show'])
     ->name('publikasi.show');
 
+Route::get('/galleries', [PublicGalleryController::class, 'index'])->name('gallery');
 Route::view('/profileLab', 'profile_lab.index')->name('profileLab');
 
 // 2. Group Route Khusus Admin

@@ -18,4 +18,9 @@ class Activity extends Model
     protected $casts = [
         'event_date' => 'date',
     ];
+
+    public function galleries()
+    {
+        return $this->hasMany(Gallery::class);
+    }
 }
