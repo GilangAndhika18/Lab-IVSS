@@ -73,34 +73,31 @@
                     <h2 class="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">Koleksi Galeri Kami.</h2>
                 </div>
                 {{-- Search Form (Clean without background container) --}}
-                <form action="{{ route('gallery') }}" method="GET" class="w-full lg:max-w-md">
-                    <div class="flex items-center gap-2">
-                        {{-- Search Input --}}
-                        <div class="relative flex-1">
-                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                                </svg>
-                            </div>
-                            <input type="text" 
-                                name="search" 
-                                value="{{ request('search') }}" 
-                                maxlength="60"
-                                placeholder="Cari foto berdasarkan judul..."
-                                class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-colors">
-                        </div>
-                        {{-- Action Buttons --}}
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button type="submit" class="px-5 py-2.5 bg-black hover:bg-gray-800 text-white text-xs sm:text-sm font-bold rounded-lg transition-colors duration-200">
-                                Cari
-                            </button>
-                            @if(request()->filled('search'))
-                                <a href="{{ route('gallery') }}" class="px-3.5 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs sm:text-sm font-semibold rounded-lg transition-colors duration-200">
-                                    Reset
-                                </a>
-                            @endif
-                        </div>
-                    </div>
+                <form action="{{ route('gallery') }}" method="GET" class="flex w-full md:w-auto gap-2">
+                    <input 
+                        type="text" 
+                        name="search" 
+                        value="{{ request('search') }}" 
+                        maxlength="60"
+                        placeholder="Cari foto..." 
+                        class="w-full md:w-64 px-4 py-3 text-sm border border-gray-200 rounded-sm focus:outline-none focus:ring-1 focus:ring-[#A38300]"
+                    >
+
+                    <button 
+                        type="submit" 
+                        class="px-5 py-3 bg-gray-900 text-white text-sm font-semibold rounded-sm hover:bg-[#A38300] transition"
+                    >
+                        Cari
+                    </button>
+
+                    @if(request()->filled('search'))
+                        <a 
+                            href="{{ route('gallery') }}" 
+                            class="px-5 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 text-sm font-semibold rounded-sm transition flex items-center justify-center"
+                        >
+                            Reset
+                        </a>
+                    @endif
                 </form>
             </div>
 
