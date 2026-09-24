@@ -1,4 +1,3 @@
-
 <x-admin-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -67,9 +66,11 @@
                             <tr class="border-b bg-gray-50 text-xs font-semibold text-gray-600 uppercase tracking-wider">
                                 <th class="p-3 w-12 text-center">No</th>
                                 <th class="p-3">Judul Publikasi</th>
-                                <th class="p-3">Jurnal</th>
+                                <th class="p-3">Tipe Publikasi</th>
+                                <th class="p-3">Penerbit</th>
                                 <th class="p-3">Tahun</th>
                                 <th class="p-3">Penulis</th>
+                                <th class="p-3">Link</th>
                                 <th class="p-3 text-right">Aksi</th>
                             </tr>
                         </thead>
@@ -88,7 +89,11 @@
                                     </td>
 
                                     <td class="p-3 text-xs text-gray-600">
-                                        {{ $publication->journal_name }}
+                                        {{ $publication->publication_type }}
+                                    </td>
+
+                                    <td class="p-3 text-xs text-gray-600">
+                                        {{ $publication->publisher }}
                                     </td>
 
                                     <td class="p-3 text-xs text-gray-600">
@@ -101,6 +106,36 @@
                                         @empty
                                             <span class="text-gray-400">-</span>
                                         @endforelse
+                                    </td>
+
+                                    {{-- Kolom Link Paper --}}
+                                    <td class="p-3 text-center">
+                                        @php
+                                            // Menentukan URL target (mengutamakan publication_url/paper_url, lalu fallback ke DOI)
+                                            $targetUrl = $publication->publication_url ?? $publication->paper_url ?? null;
+                                            
+                                            if (!$targetUrl && !empty($publication->doi)) {
+                                                // Jika DOI sudah menyertakan http/https, gunakan langsung; jika tidak, format dengan prefix doi.org
+                                                $targetUrl = str_starts_with($publication->doi, 'http') 
+                                                    ? $publication->doi 
+                                                    : 'https://doi.org/' . $publication->doi;
+                                            }
+                                        @endphp
+
+                                        @if($targetUrl)
+                                            <a href="{{ $targetUrl }}" 
+                                                target="_blank" 
+                                                rel="noopener noreferrer" 
+                                                class="inline-flex items-center gap-1 text-xs text-indigo-600 hover:text-indigo-800 font-medium hover:underline"
+                                                title="{{ $publication->publication_url || $publication->paper_url ? 'Buka Link Paper' : 'Buka DOI' }}">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                                </svg>
+                                                Buka
+                                            </a>
+                                        @else
+                                            <span class="text-xs text-gray-400">-</span>
+                                        @endif
                                     </td>
 
                                     <td class="p-3 text-right space-x-2 whitespace-nowrap">

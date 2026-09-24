@@ -42,10 +42,11 @@ class PublicationsController extends Controller
         DB::transaction(function () use ($validated) {
             $publication = Publication::create([
                 'title' => $validated['title'],
-                'journal_name' => $validated['journal_name'],
+                'publication_type' => $validated['publication_type'],
+                'publisher' => $validated['publisher'],
                 'publication_year' => $validated['publication_year'],
                 'doi' => $validated['doi'] ?? null,
-                'paper_url' => $validated['paper_url'] ?? null,
+                'publication_url' => $validated['publication_url'] ?? null,
                 'abstract' => $validated['abstract'] ?? null,
             ]);
 
@@ -65,14 +66,12 @@ class PublicationsController extends Controller
         return view('admin.publications.edit', compact('publication', 'members'));
     }
 
-
 public function show(Publication $publication)
 {
     $publication->load('authors');
 
     return view('admin.publications.show', compact('publication'));
 }
-
 
     public function update(Request $request, Publication $publication)
     {
@@ -81,10 +80,11 @@ public function show(Publication $publication)
         DB::transaction(function () use ($publication, $validated) {
             $publication->update([
                 'title' => $validated['title'],
-                'journal_name' => $validated['journal_name'],
+                'publication_type' => $validated['publication_type'],
+                'publisher' => $validated['publisher'],
                 'publication_year' => $validated['publication_year'],
                 'doi' => $validated['doi'] ?? null,
-                'paper_url' => $validated['paper_url'] ?? null,
+                'publication_url' => $validated['publication_url'] ?? null,
                 'abstract' => $validated['abstract'] ?? null,
             ]);
 
@@ -105,26 +105,21 @@ public function show(Publication $publication)
             ->with('success', 'Publikasi berhasil dihapus.');
     }
 
-    /**
-     * Validasi input request untuk store & update.
-     */
     private function validatePublication(Request $request): array
     {
         return $request->validate([
             'title' => ['required', 'string', 'max:255'],
-            'journal_name' => ['required', 'string', 'max:255'],
+            'publication_type' => ['required', 'string', 'max:225'],
+            'publisher' => ['required', 'string', 'max:255'],
             'publication_year' => ['required', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
             'doi' => ['nullable', 'string', 'max:255'],
-            'paper_url' => ['nullable', 'url', 'max:255'],
+            'publication_url' => ['nullable', 'url', 'max:255'],
             'abstract' => ['nullable', 'string'],
             'authors' => ['required', 'array', 'min:1'],
             'authors.*' => ['required', 'integer', 'distinct', Rule::exists('members', 'id')],
         ]);
     }
 
-    /**
-     * Sinkronisasi authors beserta author_order berdasarkan urutan array yang dikirim.
-     */
     private function syncAuthors(Publication $publication, array $authorIds): void
     {
         $syncData = [];

@@ -1,4 +1,3 @@
-
 @csrf
 
 <div class="space-y-6">
@@ -15,20 +14,42 @@
         @enderror
     </div>
 
-    {{-- Nama Jurnal & Tahun --}}
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {{-- Jenis Jurnal, Nama Jurnal & Tahun --}}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {{-- Jenis Jurnal --}}
         <div>
-            <label for="journal_name" class="block text-sm font-medium text-gray-700">
-                Nama Jurnal <span class="text-red-500">*</span>
+            <label for="publication_type" class="block text-sm font-medium text-gray-700">
+                Jenis Publikasi <span class="text-red-500">*</span>
             </label>
-            <input type="text" id="journal_name" name="journal_name"
-                value="{{ old('journal_name', $publication->journal_name ?? '') }}" required
-                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm @error('journal_name') border-red-500 @enderror">
-            @error('journal_name')
+            <select id="publication_type" name="publication_type" required
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm @error('publication_type') border-red-500 @enderror">
+                <option value="" disabled {{ old('publication_type', $publication->publication_type ?? '') == '' ? 'selected' : '' }}>Pilih Jenis Publikasi</option>
+                <option value="Buku" {{ old('publication_type', $publication->publication_type ?? '') == 'Buku' ? 'selected' : '' }}>Buku</option>
+                <option value="Jurnal Nasional" {{ old('publication_type', $publication->publication_type ?? '') == 'Jurnal Nasional' ? 'selected' : '' }}>Jurnal Nasional</option>
+                <option value="Jurnal Internasional" {{ old('publication_type', $publication->publication_type ?? '') == 'Jurnal Internasional' ? 'selected' : '' }}>Jurnal Internasional</option>
+                <option value="Prosiding Konferensi" {{ old('publication_type', $publication->publication_type ?? '') == 'Prosiding Konferensi' ? 'selected' : '' }}>Prosiding Konferensi</option>
+                <option value="Skripsi" {{ old('publication_type', $publication->publication_type ?? '') == 'Skripsi' ? 'selected' : '' }}>Skripsi</option>
+                <option value="Tesis" {{ old('publication_type', $publication->publication_type ?? '') == 'Tesis' ? 'selected' : '' }}>Tesis</option>
+            </select>
+            @error('publication_type')
                 <span class="text-xs text-red-500 mt-1 block font-medium">{{ $message }}</span>
             @enderror
         </div>
 
+        {{-- Nama Publikasi --}}
+        <div>
+            <label for="publisher" class="block text-sm font-medium text-gray-700">
+                Nama Publikasi <span class="text-red-500">*</span>
+            </label>
+            <input type="text" id="publisher" name="publisher"
+                value="{{ old('publisher', $publication->publisher ?? '') }}" required
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm @error('publisher') border-red-500 @enderror">
+            @error('publisher')
+                <span class="text-xs text-red-500 mt-1 block font-medium">{{ $message }}</span>
+            @enderror
+        </div>
+
+        {{-- Tahun Terbit --}}
         <div>
             <label for="publication_year" class="block text-sm font-medium text-gray-700">
                 Tahun Terbit <span class="text-red-500">*</span>
@@ -57,16 +78,16 @@
         @enderror
     </div>
 
-    {{-- Link Paper --}}
+    {{-- Link Publikasi --}}
     <div>
-        <label for="paper_url" class="block text-sm font-medium text-gray-700">
+        <label for="publication_url" class="block text-sm font-medium text-gray-700">
             Link Paper
         </label>
-        <input type="url" id="paper_url" name="paper_url"
-            value="{{ old('paper_url', $publication->paper_url ?? '') }}"
+        <input type="url" id="publication_url" name="publication_url"
+            value="{{ old('publication_url', $publication->publication_url ?? '') }}"
             placeholder="https://..."
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm @error('paper_url') border-red-500 @enderror">
-        @error('paper_url')
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm @error('publication_url') border-red-500 @enderror">
+        @error('publication_url')
             <span class="text-xs text-red-500 mt-1 block font-medium">{{ $message }}</span>
         @enderror
     </div>
@@ -82,6 +103,7 @@
             <span class="text-xs text-red-500 mt-1 block font-medium">{{ $message }}</span>
         @enderror
     </div>
+
     {{-- Penulis --}}
     <div class="border-t border-gray-100 pt-4">
         <label for="authors" class="block text-sm font-medium text-gray-700">
@@ -120,10 +142,6 @@
                 </label>
             @endforeach
         </div>
-
-        <p class="mt-2 text-xs text-gray-500">
-            Centang satu atau lebih member yang menjadi penulis publikasi.
-        </p>
 
         @error('authors')
             <span class="mt-1 block text-xs font-medium text-red-500">

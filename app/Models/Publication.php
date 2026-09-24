@@ -9,10 +9,11 @@ class Publication extends Model
 {
     protected $fillable = [
         'title',
-        'journal_name',
+        'publication_type',
+        'publisher',
         'publication_year',
         'doi',
-        'paper_url',
+        'publication_url',
         'abstract',
     ];
 

@@ -11,10 +11,11 @@ return new class extends Migration
         Schema::create('publications', function (Blueprint $table) {
             $table->id();
             $table->text('title');
-            $table->string('journal_name');
+            $table->string('publication_type');
+            $table->string('publisher');
             $table->year('publication_year');
             $table->string('doi')->nullable();
-            $table->string('paper_url')->nullable();
+            $table->string('publication_url')->nullable();
             $table->text('abstract')->nullable();
             $table->timestamps();
         });
