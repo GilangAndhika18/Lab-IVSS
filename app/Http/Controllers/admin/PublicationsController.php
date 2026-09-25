@@ -18,7 +18,7 @@ class PublicationsController extends Controller
             ->when($request->filled('search'), function ($query) use ($request) {
                 $query->where(function ($q) use ($request) {
                     $q->where('title', 'like', '%' . $request->search . '%')
-                      ->orWhere('journal_name', 'like', '%' . $request->search . '%');
+                      ->orWhere('publisher', 'like', '%' . $request->search . '%');
                 });
             })
             ->orderByDesc('publication_year')
@@ -47,7 +47,6 @@ class PublicationsController extends Controller
                 'publication_year' => $validated['publication_year'],
                 'doi' => $validated['doi'] ?? null,
                 'publication_url' => $validated['publication_url'] ?? null,
-                'abstract' => $validated['abstract'] ?? null,
             ]);
 
             $this->syncAuthors($publication, $validated['authors']);
@@ -85,7 +84,6 @@ public function show(Publication $publication)
                 'publication_year' => $validated['publication_year'],
                 'doi' => $validated['doi'] ?? null,
                 'publication_url' => $validated['publication_url'] ?? null,
-                'abstract' => $validated['abstract'] ?? null,
             ]);
 
             $this->syncAuthors($publication, $validated['authors']);
@@ -114,7 +112,6 @@ public function show(Publication $publication)
             'publication_year' => ['required', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
             'doi' => ['nullable', 'string', 'max:255'],
             'publication_url' => ['nullable', 'url', 'max:255'],
-            'abstract' => ['nullable', 'string'],
             'authors' => ['required', 'array', 'min:1'],
             'authors.*' => ['required', 'integer', 'distinct', Rule::exists('members', 'id')],
         ]);

@@ -84,8 +84,8 @@
             </div>
 
             <div class="bg-white border border-gray-200/80 p-8 sm:p-10 rounded-sm shadow-sm flex flex-col md:flex-row gap-8 items-center">
-                <!-- Foto Kepala Lab -->
-                <div class="w-full md:w-80 h-96 bg-gray-100 flex-shrink-0 overflow-hidden relative rounded-sm">
+                <!-- Foto Kepala Lab (Kecil) -->
+                <div class="w-full md:w-48 h-60 bg-gray-100 flex-shrink-0 overflow-hidden relative rounded-lg shadow-sm">
                     @if($headOfLab->avatar)
                         <img src="{{ asset('storage/' . $headOfLab->avatar) }}" alt="{{ $headOfLab->name }}" class="w-full h-full object-cover">
                     @else
@@ -149,7 +149,7 @@
                     <div class="group hover:bg-[#f9f9f6] p-4 transition-all duration-200 flex items-center justify-between gap-4">
                         <a href="{{ route('member.show', $member->id) }}" class="flex items-center gap-6 flex-1">
                             <!-- Avatar Kecil -->
-                            <div class="w-16 h-20 bg-gray-100 flex-shrink-0 overflow-hidden rounded-sm relative">
+                            <div class="w-24 h-[120px] bg-gray-100 flex-shrink-0 overflow-hidden relative rounded-lg shadow-sm">
                                 @if($member->avatar)
                                     <img src="{{ asset('storage/' . $member->avatar) }}" alt="{{ $member->name }}" class="w-full h-full object-cover">
                                 @else

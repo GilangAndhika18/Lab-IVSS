@@ -16,7 +16,6 @@ return new class extends Migration
             $table->year('publication_year');
             $table->string('doi')->nullable();
             $table->string('publication_url')->nullable();
-            $table->text('abstract')->nullable();
             $table->timestamps();
         });
     }

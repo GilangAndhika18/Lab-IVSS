@@ -9,9 +9,11 @@
         <!-- Header Profile Card -->
         <div class="bg-white border border-gray-100 rounded-2xl p-6 md:p-8 shadow-sm">
             <div class="flex flex-col md:flex-row items-start gap-8">
+                
+                <!-- Foto Profil dengan Rasio 4:5 (Portrait / Pasfoto) -->
                 <img src="{{ $member->avatar ? asset('storage/' . $member->avatar) : 'https://ui-avatars.com/api/?name='.urlencode($member->name) }}" 
-                     alt="{{ $member->name }}" 
-                     class="w-32 h-32 md:w-40 md:h-40 rounded-xl object-cover bg-gray-100 flex-shrink-0 border">
+                    alt="{{ $member->name }}" 
+                    class="w-32 h-[160px] md:w-36 md:h-[180px] rounded-xl object-cover bg-gray-100 flex-shrink-0 border">
                 
                 <div class="space-y-4 flex-1">
                     <div>
@@ -48,24 +50,55 @@
         <!-- Publikasi Member -->
         <div class="space-y-6">
             <div class="border-b border-gray-100 pb-4">
-                <h2 class="text-2xl font-bold text-gray-900">Daftar Publikasi & Penelitian</h2>
+                <h2 class="text-2xl font-bold text-gray-900">Daftar Publikasi</h2>
             </div>
 
-            <div class="divide-y divide-gray-100">
+            <div class="divide-y divide-gray-100 border border-gray-100 rounded-xl bg-white overflow-hidden shadow-sm">
                 @forelse($member->publications as $publication)
-                    <div class="py-4 space-y-1">
-                        <span class="text-[10px] font-bold text-gray-400 uppercase">
-                            Penulis ke-{{ $publication->pivot->author_order ?? '-' }}
-                        </span>
-                        <h3 class="text-base font-semibold text-gray-900">
-                            {{ $publication->title ?? $publication->nama_publikasi }}
-                        </h3>
-                        @if(isset($publication->year))
-                            <p class="text-xs text-gray-500">Tahun Publikasi: {{ $publication->year }}</p>
-                        @endif
+                    @php
+                        // Penentuan URL publikasi (sama seperti logika $linkUrl)
+                        $linkUrl = $publication->publication_url ?? ($publication->doi ? 'https://doi.org/' . $publication->doi : '#');
+                    @endphp
+
+                    <div class="p-6 md:p-8 hover:bg-[#fcfcf9] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        
+                        <!-- Sisi Kiri: Tahun & Urutan Penulis -->
+                        <div class="md:w-28 shrink-0">
+                            <span class="text-[10px] text-gray-400 uppercase font-semibold block">Tahun</span>
+                            <span class="text-xl font-black text-gray-900 block">{{ $publication->publication_year ?? '-' }}</span>
+                        </div>
+
+                        <!-- Tengah: Kategori, Judul, Penulis & Publisher -->
+                        <div class="flex-1 space-y-2">
+                            <span class="text-[12px] font-bold text-[#4D3D00] uppercase tracking-wider block">
+                                {{ $publication->publication_type ?? ($publication->category ?? 'SISTEM INFORMASI') }}
+                            </span>
+                            
+                            <h3 class="text-base sm:text-lg font-extrabold text-gray-900 leading-snug">
+                                <a href="{{ $linkUrl }}" @if($linkUrl !== '#') target="_blank" @endif class="hover:text-[#A38300] transition-colors">
+                                    {{ $publication->title }}
+                                </a>
+                            </h3>
+
+                            <div class="pt-1 text-[11px] text-gray-500">
+                                @if($publication->authors && $publication->authors->count() > 0)
+                                    <span>Penulis: {{ $publication->authors->pluck('name')->implode(', ') }}</span>
+                                @endif
+                                @if($publication->publisher)
+                                    <span class="ml-2 italic">— {{ $publication->publisher }}</span>
+                                @endif
+                            </div>
+                        </div>
+
+                        <!-- Sisi Kanan: Tombol Akses -->
+                        <div class="shrink-0 md:text-right pt-2 md:pt-0">
+                            <a href="{{ $linkUrl }}" @if($linkUrl !== '#') target="_blank" @endif class="text-xs font-bold text-gray-900 hover:text-[#A38300] inline-flex items-center gap-1 group">
+                                Baca <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                            </a>
+                        </div>
                     </div>
                 @empty
-                    <p class="text-sm text-gray-400 py-6">Belum ada data publikasi terhubung untuk anggota ini.</p>
+                    <p class="text-sm text-gray-400 py-6 text-center">Belum ada data publikasi terhubung untuk anggota ini.</p>
                 @endforelse
             </div>
         </div>

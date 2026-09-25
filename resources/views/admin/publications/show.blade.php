@@ -62,16 +62,6 @@
                         </div>
                     @endif
 
-                    {{-- Abstrak --}}
-                    @if($publication->abstract)
-                        <div class="mt-5">
-                            <h4 class="text-sm font-semibold text-gray-800 mb-2">Abstrak</h4>
-                            <div class="prose max-w-none text-gray-700 leading-relaxed text-sm">
-                                {!! nl2br(e($publication->abstract)) !!}
-                            </div>
-                        </div>
-                    @endif
-
                     {{-- Link Paper --}}
                     @if($publication->paper_url)
                         <div class="mt-5">

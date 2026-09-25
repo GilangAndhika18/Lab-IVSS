@@ -92,18 +92,6 @@
         @enderror
     </div>
 
-    {{-- Abstrak --}}
-    <div>
-        <label for="abstract" class="block text-sm font-medium text-gray-700">
-            Abstrak
-        </label>
-        <textarea id="abstract" name="abstract" rows="6"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm @error('abstract') border-red-500 @enderror">{{ old('abstract', $publication->abstract ?? '') }}</textarea>
-        @error('abstract')
-            <span class="text-xs text-red-500 mt-1 block font-medium">{{ $message }}</span>
-        @enderror
-    </div>
-
     {{-- Penulis --}}
     <div class="border-t border-gray-100 pt-4">
         <label for="authors" class="block text-sm font-medium text-gray-700">

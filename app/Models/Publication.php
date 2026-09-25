@@ -14,7 +14,6 @@ class Publication extends Model
         'publication_year',
         'doi',
         'publication_url',
-        'abstract',
     ];
 
     public function authors(): BelongsToMany

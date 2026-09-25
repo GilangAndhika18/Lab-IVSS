@@ -14,7 +14,7 @@ class PublicPublicationController extends Controller
             ->when($request->filled('search'), function ($query) use ($request) {
                 $query->where(function ($q) use ($request) {
                     $q->where('title', 'like', '%' . $request->search . '%')
-                      ->orWhere('journal_name', 'like', '%' . $request->search . '%');
+                      ->orWhere('publisher', 'like', '%' . $request->search . '%');
                 });
             })
             ->orderByDesc('publication_year')
