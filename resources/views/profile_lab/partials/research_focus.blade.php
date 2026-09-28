@@ -15,7 +15,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Card 1 -->
             <div class="bg-white border-t-2 border-gray-200 p-8 space-y-4 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-md hover:border-[#A38300]">
-                <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest">01</span>
+                <span class="text-[10px] font-bold text-[#4D3D00] uppercase tracking-widest">01</span>
                 <h3 class="text-lg font-bold text-gray-900">Intelligent Vision</h3>
                 <p class="text-xs text-gray-500 leading-relaxed">
                     Pengembangan teknologi pengolahan citra digital, komputer visi, dan rekognisi objek presisi tinggi.
@@ -23,7 +23,7 @@
             </div>
             <!-- Card 2 -->
             <div class="bg-white border-t-2 border-gray-200 p-8 space-y-4 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-md hover:border-[#A38300]">
-                <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest">02</span>
+                <span class="text-[10px] font-bold text-[#4D3D00] uppercase tracking-widest">02</span>
                 <h3 class="text-lg font-bold text-gray-900">Smart Systems</h3>
                 <p class="text-xs text-gray-500 leading-relaxed">
                     Pengembangan sistem terintegrasi yang memanfaatkan kecerdasan buatan dan IoT untuk berbagai sektor.

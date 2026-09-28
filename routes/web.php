@@ -14,9 +14,7 @@ use Illuminate\Support\Facades\Route;
 
 
 // 1. Landing Page / Halaman Utama
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PublicPublicationController::class, 'home'])->name('home');
 
 Route::get('/members', [PublicMemberController::class, 'index'])->name('member');
 Route::get('/members/{member}', [PublicMemberController::class, 'show'])->name('member.show');

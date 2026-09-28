@@ -18,16 +18,20 @@ class PublicPublicationController extends Controller
                 });
             })
             ->orderByDesc('publication_year')
-            ->paginate(10)
+            ->paginate(5)
             ->withQueryString();
 
         return view('publications.index', compact('publications'));
     }
 
-    public function show(Publication $publication)
+    public function home()
     {
-        $publication->load('authors');
+        $latestPublications = Publication::with('authors')
+            ->orderByDesc('publication_year')
+            ->orderByDesc('created_at') // Urutkan juga berdasarkan tanggal input jika tahun sama
+            ->take(4)
+            ->get();
 
-        return view('publications.show', compact('publication'));
+        return view('home_page.index', compact('latestPublications'));
     }
 }
