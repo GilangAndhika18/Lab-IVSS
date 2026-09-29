@@ -30,7 +30,7 @@ Route::get('/publikasi/{publication}', [PublicPublicationController::class, 'sho
     ->name('publikasi.show');
 
 Route::get('/galleries', [PublicGalleryController::class, 'index'])->name('gallery');
-Route::view('/profileLab', 'profile_lab.index')->name('profileLab');
+Route::get('/profileLab', [PublicGalleryController::class, 'profile'])->name('profileLab');
 
 // 2. Group Route Khusus Admin
 Route::middleware(['auth'])
