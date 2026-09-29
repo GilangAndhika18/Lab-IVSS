@@ -8,38 +8,27 @@
             Suasana & Fasilitas Laboratorium
         </h2>
     </div>
-    <!-- Outer Marquee Container -->
-    <div id="gallery-marquee-container" class="relative overflow-hidden group cursor-pointer py-2">
-        <div id="gallery-track" class="flex gap-4 w-max">
-            <!-- Set Foto Original -->
-            <div class="w-72 h-48 md:w-80 md:h-52 shrink-0 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80" alt="Ruang Lab 1" class="w-full h-full object-cover">
-            </div>
-            <div class="w-72 h-48 md:w-80 md:h-52 shrink-0 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Ruang Lab 2" class="w-full h-full object-cover">
-            </div>
-            <div class="w-72 h-48 md:w-80 md:h-52 shrink-0 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" alt="Ruang Lab 3" class="w-full h-full object-cover">
-            </div>
-            <div class="w-72 h-48 md:w-80 md:h-52 shrink-0 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Ruang Lab 4" class="w-full h-full object-cover">
-            </div>
+    @if ($galleries->isNotEmpty())
+        <div id="gallery-marquee-container" class="relative overflow-hidden group cursor-pointer py-2">
+            <div id="gallery-track" class="flex gap-4 w-max">
+                @foreach ($galleries as $gallery)
+                    <div class="w-72 h-48 md:w-80 md:h-52 shrink-0 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
+                        <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ $gallery->title ?? 'Foto galeri laboratorium' }}" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                @endforeach
 
-            <!-- Duplicate Set (Untuk looping seamless) -->
-            <div class="w-72 h-48 md:w-80 md:h-52 shrink-0 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80" alt="Ruang Lab 1" class="w-full h-full object-cover">
-            </div>
-            <div class="w-72 h-48 md:w-80 md:h-52 shrink-0 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Ruang Lab 2" class="w-full h-full object-cover">
-            </div>
-            <div class="w-72 h-48 md:w-80 md:h-52 shrink-0 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" alt="Ruang Lab 3" class="w-full h-full object-cover">
-            </div>
-            <div class="w-72 h-48 md:w-80 md:h-52 shrink-0 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Ruang Lab 4" class="w-full h-full object-cover">
+                @foreach ($galleries as $gallery)
+                    <div class="w-72 h-48 md:w-80 md:h-52 shrink-0 rounded-2xl overflow-hidden border border-gray-200 shadow-sm" aria-hidden="true">
+                        <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                @endforeach
             </div>
         </div>
-    </div>
+    @else
+        <p class="border border-gray-200 bg-[#f9f9f6] px-5 py-8 text-sm text-gray-500">
+            Foto galeri laboratorium akan ditampilkan di sini.
+        </p>
+    @endif
 </section>
 
 <!-- Script Infinite Loop Presisi -->
@@ -47,6 +36,10 @@
     window.addEventListener("load", function () {
         const container = document.getElementById("gallery-marquee-container");
         const track = document.getElementById("gallery-track");
+
+        if (!container || !track) {
+            return;
+        }
         
         let position = 0;
         let isHovered = false;

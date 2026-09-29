@@ -15,6 +15,14 @@
         ];
     @endphp
 
+    <div class="mb-8">
+        <div class="flex items-center space-x-2 mb-4">
+            <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
+            <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">FASILITAS LABORATORIUM</span>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">Sarana pendukung riset dan pembelajaran.</h2>
+    </div>
+
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         @foreach ($facilities as $facility)
             <article class="min-h-[170px] rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition-shadow duration-200 hover:shadow-md">
