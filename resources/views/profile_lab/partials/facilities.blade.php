@@ -1,64 +1,29 @@
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center space-x-2 mb-4">
-        <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
-        <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">FASILITAS LABORATORIUM</span>
-    </div>
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
-        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">
-            Fasilitas yang mendukung<br>kegiatan riset.
-        </h2>
-        <p class="text-xs text-gray-500 max-w-sm">
-            Fasilitas yang dapat dimanfaatkan untuk eksperimen riset mahasiswa dan dosen IVSS Lab.
-        </p>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-        <!-- Fasilitas 1 -->
-        <div class="bg-white border-t-2 border-gray-200 p-6 space-y-3 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-md hover:border-[#A38300]">
-            <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest">01</span>
-            <h4 class="text-sm font-bold text-gray-900">EzeAI VPU Coral D</h4>
-            <p class="text-xs text-gray-500 leading-relaxed">
-                Perangkat keras akserelasi kecerdasan buatan untuk pemrosesan citra secara real-time.
-            </p>
-        </div>
-        <!-- Fasilitas 2 -->
-        <div class="bg-white border-t-2 border-gray-200 p-6 space-y-3 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-md hover:border-[#A38300]">
-            <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest">02</span>
-            <h4 class="text-sm font-bold text-gray-900">Intel RealSense D435</h4>
-            <p class="text-xs text-gray-500 leading-relaxed">
-                Kamera yang mampu menangkap kedalaman 3D dan pemrosesan visual resolusi tinggi.
-            </p>
-        </div>
-        <!-- Fasilitas 3 -->
-        <div class="bg-white border-t-2 border-gray-200 p-6 space-y-3 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-md hover:border-[#A38300]">
-            <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest">03</span>
-            <h4 class="text-sm font-bold text-gray-900">Oawea 108*3a</h4>
-            <p class="text-xs text-gray-500 leading-relaxed">
-                Modul pemrosesan data cerdas untuk akselerasi jaringan syaraf tiruan.
-            </p>
-        </div>
-        <!-- Fasilitas 4 -->
-        <div class="bg-white border-t-2 border-gray-200 p-6 space-y-3 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-md hover:border-[#A38300]">
-            <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest">04</span>
-            <h4 class="text-sm font-bold text-gray-900">Camera DSLR</h4>
-            <p class="text-xs text-gray-500 leading-relaxed">
-                Kamera resolusi tinggi untuk kebutuhan perekaman data visual resolusi tinggi.
-            </p>
-        </div>
-        <!-- Fasilitas 5 -->
-        <div class="bg-white border-t-2 border-gray-200 p-6 space-y-3 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-md hover:border-[#A38300]">
-            <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest">05</span>
-            <h4 class="text-sm font-bold text-gray-900">Komputer Desktop</h4>
-            <p class="text-xs text-gray-500 leading-relaxed">
-                Perangkat standar berperforma tinggi untuk pengolahan data dan penelitian.
-            </p>
-        </div>
-        <!-- Fasilitas 6 -->
-        <div class="bg-white border-t-2 border-gray-200 p-6 space-y-3 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-md hover:border-[#A38300]">
-            <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest">06</span>
-            <h4 class="text-sm font-bold text-gray-900">Pencahayaan Lensa</h4>
-            <p class="text-xs text-gray-500 leading-relaxed">
-                Pencahayaan khusus untuk pengambilan citra presisi tinggi.
-            </p>
-        </div>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Fasilitas laboratorium">
+    @php
+        $facilities = [
+            ['icon' => 'camera.svg', 'name' => 'OpenMVCamH7', 'description' => 'Perangkat kamera mikrokontroler (Microcontroller Vision) atau modul yang berfokus pada Computer Vision dan Machine Learning untuk sistem embedded.'],
+            ['icon' => 'box-fill.svg', 'name' => 'Box Pengambilan Data', 'description' => 'Kotak atau wadah khusus yang digunakan untuk mengisolasi atau mengontrol lingkungan saat pengumpulan data riset.'],
+            ['icon' => 'lamp.svg', 'name' => 'Peralatan Lampu', 'description' => 'Perangkat pencahayaan untuk memastikan kondisi pengambilan data visual yang optimal dan konsisten.'],
+            ['icon' => 'camera.svg', 'name' => 'Camera 260fps', 'description' => 'Kamera berkecepatan tinggi yang mampu menangkap gerakan cepat (260 frames per second), digunakan untuk analisis gerak mendetail.'],
+            ['icon' => 'camera.svg', 'name' => 'Intel RealSense™ D415 Camera', 'description' => 'Kamera khusus yang mampu menangkap data kedalaman (3D) dan visual, penting untuk riset di bidang Computer Vision/Sistem Cerdas.'],
+            ['icon' => 'camera.svg', 'name' => 'Camera DSLR', 'description' => 'Kamera berkualitas tinggi untuk kebutuhan pengambilan data visual beresolusi tinggi dalam penelitian.'],
+            ['icon' => 'pc-display.svg', 'name' => 'Komputer Desktop', 'description' => 'Perangkat komputer standar yang digunakan sebagai stasiun kerja untuk pemrosesan data, pengujian, dan riset.'],
+            ['icon' => 'droplet.svg', 'name' => 'Air Mineral', 'description' => 'Air minum untuk menjaga hidrasi dan kenyamanan pengguna fasilitas.'],
+            ['icon' => 'prayer-rug.png', 'name' => 'Area Mushola', 'description' => 'Fasilitas khusus untuk kegiatan ibadah/solat.'],
+            ['icon' => 'snowflake.png', 'name' => 'AC', 'description' => 'Pendingin ruangan untuk menjaga suhu ruang agar tetap nyaman selama proses belajar dan menjaga keandalan peralatan.'],
+            ['icon' => 'furniture.png', 'name' => 'Meja & Kursi', 'description' => 'Perabot dasar untuk menunjang kenyamanan belajar, praktikum, dan riset.'],
+        ];
+    @endphp
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        @foreach ($facilities as $facility)
+            <article class="min-h-[170px] rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition-shadow duration-200 hover:shadow-md">
+                <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-amber-200/80 bg-amber-50/70">
+                    <img class="h-5 w-5 object-contain" src="{{ asset('images/' . $facility['icon']) }}" alt="" aria-hidden="true" style="filter: brightness(0) saturate(100%) invert(61%) sepia(97%) saturate(1500%) hue-rotate(4deg) brightness(101%) contrast(103%);">
+                </div>
+                <h3 class="mb-1 text-sm font-bold leading-snug text-gray-950">{{ $facility['name'] }}</h3>
+                <p class="text-xs leading-[1.45] text-gray-600">{{ $facility['description'] }}</p>
+            </article>
+        @endforeach
     </div>
 </section>
