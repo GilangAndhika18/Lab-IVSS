@@ -9,6 +9,16 @@ use Illuminate\Http\Request;
 
 class PublicGalleryController extends Controller
 {
+    public function profile()
+    {
+        $galleries = Gallery::query()
+            ->latest()
+            ->take(8)
+            ->get();
+
+        return view('profile_lab.index', compact('galleries'));
+    }
+
     public function index(Request $request)
     {
         $galleries = Gallery::query()
