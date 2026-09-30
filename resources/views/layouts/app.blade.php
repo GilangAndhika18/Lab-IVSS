@@ -18,9 +18,11 @@
 <body class="bg-white text-gray-900 antialiased flex flex-col min-h-screen">
 
     {{-- NAVBAR --}}
-    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <nav x-data="{ open: false }" @resize.window="if (window.innerWidth >= 1024) open = false"
+        class="bg-white border-b border-gray-100 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
+
                 <!-- Logo -->
                 <a href="/" class="flex items-center space-x-3">
                     <div class="flex items-center space-x-2">
@@ -33,55 +35,45 @@
                     </div>
                 </a>
 
-                <!-- Navigation Links Dinamis -->
-                <div class="hidden md:flex items-center space-x-8 text-xs font-semibold tracking-wide text-gray-700">
-                    <a href="/" 
-                       class="{{ request()->is('/') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                <!-- Navigation Links (Desktop) -->
+                <div class="hidden lg:flex items-center space-x-8 text-xs font-semibold tracking-wide text-gray-700">
+                    <a href="/"
+                    class="{{ request()->is('/') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Home
                     </a>
-                    
-                    <a href="{{ route('kegiatan') }}" 
-                       class="{{ request()->is('kegiatan*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                    <a href="{{ route('kegiatan') }}"
+                    class="{{ request()->is('kegiatan*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Kegiatan
                     </a>
-
-                    <a href="{{ route('profileLab') }}" 
-                       class="{{ request()->is('profil*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                    <a href="{{ route('profileLab') }}"
+                    class="{{ request()->is('profil*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Profil
                     </a>
-
-                    <a href="{{ route('member') }}" 
-                       class="{{ request()->is('member*') || request()->routeIs('member*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                    <a href="{{ route('member') }}"
+                    class="{{ request()->is('member*') || request()->routeIs('member*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Member
                     </a>
-
-                    <a href="{{ route('publikasi') }}" 
-                       class="{{ request()->is('publikasi*') || request()->routeIs('publikasi*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                    <a href="{{ route('publikasi') }}"
+                    class="{{ request()->is('publikasi*') || request()->routeIs('publikasi*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Publikasi
                     </a>
-
-                    <a href="{{ route('gallery') }}" 
-                       class="{{ request()->is('gallery*') || request()->routeIs('gallery*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
+                    <a href="{{ route('gallery') }}"
+                    class="{{ request()->is('gallery*') || request()->routeIs('gallery*') ? 'text-gray-900 border-b-2 border-[#E5B800] pb-1 font-bold' : 'hover:text-gray-900 transition-colors' }}">
                         Gallery
                     </a>
-
                 </div>
 
-                <!-- Action Button -->
-                 <div class="flex items-center space-x-3 text-xs font-bold">
+                <!-- Action Button (Desktop) -->
+                <div class="hidden lg:flex items-center space-x-3 text-xs font-bold">
                     @if (Route::has('login'))
                         @auth
-                            {{-- Jika User Sudah Login --}}
                             <a href="{{ route('admin.dashboard') }}" class="bg-black hover:bg-gray-800 text-white px-5 py-2.5 transition-colors">
                                 Dashboard
                             </a>
                         @else
-                            {{-- Tombol Login --}}
                             <a href="{{ route('login') }}" class="text-gray-700 hover:text-black px-4 py-2.5 transition-colors">
                                 Masuk
                             </a>
-
-                            {{-- Tombol Register (opsional jika pendaftaran dibuka) --}}
                             @if (Route::has('register'))
                                 <a href="{{ route('register') }}" class="bg-black hover:bg-gray-800 text-white px-5 py-2.5 transition-colors">
                                     Daftar
@@ -90,6 +82,68 @@
                         @endauth
                     @endif
                 </div>
+
+                <!-- Hamburger Button (Mobile) -->
+                <button @click="open = !open" type="button"
+                        class="lg:hidden inline-flex items-center justify-center p-2 text-gray-700 hover:text-black hover:bg-gray-100 rounded-md focus:outline-none"
+                        :aria-expanded="open" aria-label="Buka menu">
+                    <svg x-show="!open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg x-show="open" x-cloak class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="open" x-cloak x-transition class="lg:hidden border-t border-gray-100 bg-white">
+            <div class="px-4 py-3 space-y-1 text-sm font-semibold text-gray-700">
+                <a href="/"
+                class="block px-3 py-2 rounded-md {{ request()->is('/') ? 'bg-yellow-50 text-gray-900 border-l-4 border-[#E5B800] font-bold' : 'hover:bg-gray-50' }}">
+                    Home
+                </a>
+                <a href="{{ route('kegiatan') }}"
+                class="block px-3 py-2 rounded-md {{ request()->is('kegiatan*') ? 'bg-yellow-50 text-gray-900 border-l-4 border-[#E5B800] font-bold' : 'hover:bg-gray-50' }}">
+                    Kegiatan
+                </a>
+                <a href="{{ route('profileLab') }}"
+                class="block px-3 py-2 rounded-md {{ request()->is('profil*') ? 'bg-yellow-50 text-gray-900 border-l-4 border-[#E5B800] font-bold' : 'hover:bg-gray-50' }}">
+                    Profil
+                </a>
+                <a href="{{ route('member') }}"
+                class="block px-3 py-2 rounded-md {{ request()->is('member*') || request()->routeIs('member*') ? 'bg-yellow-50 text-gray-900 border-l-4 border-[#E5B800] font-bold' : 'hover:bg-gray-50' }}">
+                    Member
+                </a>
+                <a href="{{ route('publikasi') }}"
+                class="block px-3 py-2 rounded-md {{ request()->is('publikasi*') || request()->routeIs('publikasi*') ? 'bg-yellow-50 text-gray-900 border-l-4 border-[#E5B800] font-bold' : 'hover:bg-gray-50' }}">
+                    Publikasi
+                </a>
+                <a href="{{ route('gallery') }}"
+                class="block px-3 py-2 rounded-md {{ request()->is('gallery*') || request()->routeIs('gallery*') ? 'bg-yellow-50 text-gray-900 border-l-4 border-[#E5B800] font-bold' : 'hover:bg-gray-50' }}">
+                    Gallery
+                </a>
+            </div>
+
+            <!-- Tombol aksi (Mobile) -->
+            <div class="px-4 pb-4 pt-2 border-t border-gray-100 flex flex-col space-y-2 text-sm font-bold">
+                @if (Route::has('login'))
+                    @auth
+                        <a href="{{ route('admin.dashboard') }}" class="block text-center bg-black hover:bg-gray-800 text-white px-5 py-2.5 transition-colors">
+                            Dashboard
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" class="block text-center border border-gray-300 text-gray-700 hover:text-black px-5 py-2.5 transition-colors">
+                            Masuk
+                        </a>
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}" class="block text-center bg-black hover:bg-gray-800 text-white px-5 py-2.5 transition-colors">
+                                Daftar
+                            </a>
+                        @endif
+                    @endauth
+                @endif
             </div>
         </div>
     </nav>
