@@ -26,8 +26,9 @@
 
                     <div class="flex flex-wrap gap-3 pt-2">
                         @if($member->email)
-                            <a href="mailto:{{ $member->email }}" class="inline-flex items-center px-3 py-1.5 bg-gray-50 text-gray-700 rounded-md text-xs font-medium border border-gray-200 hover:bg-gray-100 transition">
-                                ✉ {{ $member->email }}
+                            <a href="mailto:{{ $member->email }}" class="inline-flex items-center gap-2 px-3 py-1.5 bg-gray-50 text-gray-700 rounded-md text-xs font-medium border border-gray-200 hover:bg-gray-100 transition">
+                                <img src="{{ asset('images/gmail.png') }}" alt="" class="w-4 h-4 flex-shrink-0">
+                                <span class="break-all">{{ $member->email }}</span>
                             </a>
                         @endif
 

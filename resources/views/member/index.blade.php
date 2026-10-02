@@ -83,25 +83,25 @@
                 <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">KEPALA LABORATORIUM</span>
             </div>
 
-            <div class="bg-white border border-gray-200/80 p-8 sm:p-10 rounded-sm shadow-sm flex flex-col md:flex-row gap-8 items-center">
-                <!-- Foto Kepala Lab (Kecil) -->
-                <div class="w-full md:w-48 h-60 bg-gray-100 flex-shrink-0 overflow-hidden relative rounded-lg shadow-sm">
+            <div class="bg-white border border-gray-200/80 p-6 sm:p-10 rounded-sm shadow-sm flex flex-col md:flex-row gap-6 md:gap-8 items-center text-center md:text-left">
+                <!-- Foto Kepala Lab -->
+                <div class="w-40 sm:w-44 md:w-48 aspect-[4/5] mx-auto md:mx-0 bg-gray-100 flex-shrink-0 overflow-hidden relative rounded-lg shadow-sm">
                     @if($headOfLab->avatar)
-                        <img src="{{ asset('storage/' . $headOfLab->avatar) }}" alt="{{ $headOfLab->name }}" class="w-full h-full object-cover">
+                        <img src="{{ asset('storage/' . $headOfLab->avatar) }}" alt="{{ $headOfLab->name }}" class="w-full h-full object-cover object-top">
                     @else
                         <div class="w-full h-full flex items-center justify-center text-gray-400 text-xs font-semibold">No Photo</div>
                     @endif
                 </div>
 
                 <!-- Info Kepala Lab -->
-                <div class="flex-1 space-y-4">
-                    <div class="flex flex-wrap items-center gap-2">
+                <div class="flex-1 space-y-4 w-full">
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
                         <span class="text-[10px] font-bold text-[#A38300] uppercase tracking-widest block">
                             {{ $headOfLab->position->name ?? 'KEPALA LABORATORIUM' }}
                         </span>
                     </div>
 
-                    <h2 class="text-3xl font-extrabold text-gray-900 leading-tight">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-tight">
                         {{ $headOfLab->name }}
                     </h2>
 
@@ -110,13 +110,13 @@
                     @endif
 
                     @if($headOfLab->email)
-                        <p class="text-gray-600 text-sm leading-relaxed pt-1">
+                        <p class="text-gray-600 text-sm leading-relaxed pt-1 break-all">
                             ✉ {{ $headOfLab->email }}
                         </p>
                     @endif
 
                     {{-- Link Akademik --}}
-                    <div class="pt-4 flex flex-wrap gap-3 text-xs font-bold">
+                    <div class="pt-4 flex flex-wrap justify-center md:justify-start gap-3 text-xs font-bold">
                         <a href="{{ route('member.show', $headOfLab->id) }}" class="inline-flex items-center gap-1 border border-[#A38300] px-3 py-1.5 rounded-sm bg-[#A38300] text-white hover:bg-[#856a00] transition">
                             Lihat Profil <span>&rarr;</span>
                         </a>
