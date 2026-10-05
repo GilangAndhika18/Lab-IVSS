@@ -39,8 +39,8 @@
     {{-- DAFTAR PUBLIKASI --}}
     <section class="bg-white py-16 border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-                <div>
+            <div class="flex flex-col items-stretch sm:flex-row sm:items-center justify-between mb-12 gap-4 sm:gap-6">
+                <div class="min-w-0 flex-1">
                     <div class="flex items-center space-x-2 mb-3">
                         <span class="w-8 h-[2px] bg-[#4D3D00]"></span>
                         <span class="text-[#4D3D00] text-[11px] uppercase font-bold tracking-widest">
@@ -48,7 +48,7 @@
                         </span>
                     </div>
 
-                    <h2 class="text-3xl font-black text-gray-900">
+                    <h2 class="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight">
                         Pengetahuan yang dibagikan.
                     </h2>
                 </div>
@@ -56,21 +56,23 @@
                 <form
                     action="{{ route('publikasi') }}"
                     method="GET"
-                    class="flex w-full md:w-auto gap-2"
+                    class="flex w-full gap-1 sm:w-auto sm:shrink-0 sm:gap-2"
                 >
                     <input
                         type="text"
                         name="search"
                         value="{{ request('search') }}"
                         placeholder="Cari publikasi..."
-                        class="w-full md:w-64 px-4 py-3 text-sm border border-gray-200 rounded-sm focus:outline-none focus:ring-1 focus:ring-[#A38300]"
+                        class="min-w-0 flex-1 px-2 sm:px-4 py-3 text-sm border border-gray-200 rounded-sm focus:outline-none focus:ring-1 focus:ring-[#A38300] sm:w-64 sm:flex-none"
                     >
 
                     <button
                         type="submit"
-                        class="px-5 py-3 bg-gray-900 text-white text-sm font-semibold rounded-sm hover:bg-[#A38300] transition"
+                        aria-label="Cari"
+                        title="Cari"
+                        class="inline-flex h-12 w-12 shrink-0 items-center justify-center bg-gray-900 text-white rounded-sm hover:bg-[#A38300] transition"
                     >
-                        Cari
+                        <img src="{{ asset('images/search.svg') }}" alt="" aria-hidden="true" class="h-5 w-5 brightness-0 invert">
                     </button>
                 </form>
             </div>
