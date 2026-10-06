@@ -27,11 +27,6 @@
                         teknologi, serta kontribusi akademik di bidang visi cerdas dan sistem cerdas.
                     </p>
                 </div>
-
-                {{-- Angka Watermark --}}
-                <div class="hidden lg:block text-8xl font-black text-gray-200/70 select-none">
-                    05
-                </div>
             </div>
         </div>
     </section>

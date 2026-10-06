@@ -55,7 +55,6 @@
                             Kumpulan dokumentasi visual dari seluruh riset, acara, workshop, dan aktivitas harian di Laboratorium Visi Cerdas dan Sistem Cerdas.
                         </p>
                     </div>
-                    <div class="hidden lg:block text-8xl font-black text-gray-200/70 select-none">06</div>
                 </div>
             </div>
         </section>

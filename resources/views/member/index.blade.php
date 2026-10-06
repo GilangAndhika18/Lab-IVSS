@@ -17,10 +17,6 @@
                         Tim Laboratorium Visi Cerdas dan Sistem Cerdas yang terlibat dalam kegiatan penelitian, pengembangan, dan pembelajaran di Jurusan Teknologi Informasi Politeknik Negeri Malang.
                     </p>
                 </div>
-                <!-- Angka Watermark  -->
-                <div class="hidden lg:block text-8xl font-black text-gray-200/70 select-none">
-                    04
-                </div>
             </div>
         </div>
     </section>

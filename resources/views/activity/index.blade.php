@@ -16,7 +16,6 @@
                         Kegiatan laboratorium diarahkan pada penelitian, pengembangan teknologi, pembelajaran, serta penerapan sistem cerdas untuk kebutuhan nyata.
                     </p>
                 </div>
-                <div class="hidden lg:block text-8xl font-black text-gray-200/70 select-none">02</div>
             </div>
         </div>
     </section>

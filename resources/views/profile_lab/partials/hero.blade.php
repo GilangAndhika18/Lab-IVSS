@@ -13,8 +13,6 @@
                     Pusat riset dan pengembangan di Jurusan Teknologi Informasi Politeknik Negeri Malang yang berfokus pada <span class="font-semibold text-gray-700">intelligent vision</span> dan <span class="font-semibold text-gray-700">smart system</span>.
                 </p>
             </div>
-            <div class="hidden lg:block text-8xl font-black text-gray-200/70 select-none">
-                03
         </div>
     </div>
 </section>
