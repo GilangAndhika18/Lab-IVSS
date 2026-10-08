@@ -1,9 +1,12 @@
 export function initHeroCarousel() {
     const carousel = document.getElementById("hero-carousel");
-    if (!carousel) return; // Guard clause jika elemen tidak ada di halaman
+    if (!carousel) return;
 
     const slides = carousel.querySelectorAll(".hero-slide");
     const dots = carousel.querySelectorAll(".hero-dot");
+
+    if (slides.length <= 1) return;
+
     let currentIndex = 0;
     let timer = null;
 
