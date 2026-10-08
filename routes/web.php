@@ -9,12 +9,13 @@ use App\Http\Controllers\Public\PublicActivityController;
 use App\Http\Controllers\Public\PublicMemberController;
 use App\Http\Controllers\Public\PublicPublicationController;
 use App\Http\Controllers\Public\PublicGalleryController;
+use App\Http\Controllers\Public\HomePageController;
 use Illuminate\Support\Facades\Route;
 
 
 
 // 1. Landing Page / Halaman Utama
-Route::get('/', [PublicPublicationController::class, 'home'])->name('home');
+Route::get('/', [HomePageController::class, 'index'])->name('home');
 
 Route::get('/members', [PublicMemberController::class, 'index'])->name('member');
 Route::get('/members/{member}', [PublicMemberController::class, 'show'])->name('member.show');
