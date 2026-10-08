@@ -24,14 +24,4 @@ class PublicPublicationController extends Controller
         return view('publications.index', compact('publications'));
     }
 
-    public function home()
-    {
-        $latestPublications = Publication::with('authors')
-            ->orderByDesc('publication_year')
-            ->orderByDesc('created_at') // Urutkan juga berdasarkan tanggal input jika tahun sama
-            ->take(4)
-            ->get();
-
-        return view('home_page.index', compact('latestPublications'));
-    }
 }
