@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Models\Publication;
 use App\Models\Gallery;
+use App\Models\Member;
+use App\Models\Publication;
 
 class HomePageController extends Controller
 {
@@ -21,9 +22,14 @@ class HomePageController extends Controller
             ->take(4)
             ->get();
 
+        $researcherCount = Member::where('is_active', true)->count();
+        $publicationCount = Publication::count();
+
         return view('home_page.index', compact(
             'galleries',
-            'latestPublications'
+            'latestPublications',
+            'researcherCount',
+            'publicationCount'
         ));
     }
 }
