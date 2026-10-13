@@ -26,8 +26,18 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - php
+        - -r
+        - "exit((int) (file_get_contents('http://127.0.0.1:8000/up') === false));"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
     command: >-
-      sh -c "if [ -z \"$APP_KEY\" ]; then php artisan key:generate --force; fi && composer install --no-interaction --prefer-dist && php artisan config:clear && php artisan config:cache && php artisan migrate --force && php artisan db:seed --force && php artisan serve --host=0.0.0.0 --port=8000"
+      sh -c "if [ ! -f .env ]; then cp .env.example .env; fi && if ! grep -q '^APP_KEY=.' .env; then php artisan key:generate --force; fi && composer install --no-interaction --prefer-dist && php artisan storage:link --force && php artisan config:clear && php artisan config:cache && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=8000"
 
   vite:
     image: node:22-alpine
