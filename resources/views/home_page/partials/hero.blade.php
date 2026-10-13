@@ -61,9 +61,6 @@
                                     <p class="text-sm font-bold">
                                         Belum ada foto galeri.
                                     </p>
-                                    <p class="text-xs text-gray-300 mt-1">
-                                        Silakan tambahkan foto melalui halaman admin.
-                                    </p>
                                 </div>
                             </div>
                         </div>
