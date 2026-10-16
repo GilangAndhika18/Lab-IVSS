@@ -62,6 +62,29 @@
                     </div>
                 </div>
 
+                {{-- Skills / Keahlian --}}
+                <div class="pt-4 border-b border-gray-100 pb-4">
+                    <h4 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
+                        Skills / Keahlian
+                    </h4>
+
+                    @if ($member->skills)
+                        <div class="flex flex-wrap gap-2">
+                            @foreach (explode(',', $member->skills) as $skill)
+                                @if (trim($skill) !== '')
+                                    <span class="inline-flex items-center px-3 py-1 text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-full">
+                                        {{ trim($skill) }}
+                                    </span>
+                                @endif
+                            @endforeach
+                        </div>
+                    @else
+                        <span class="text-sm text-gray-400 italic">
+                            Belum ada keahlian yang ditambahkan.
+                        </span>
+                    @endif
+                </div>
+
                 {{-- Tautan Akademik --}}
                 <div class="pt-4">
                     <h4 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Tautan Akademik</h4>

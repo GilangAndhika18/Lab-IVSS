@@ -55,6 +55,32 @@
             <span class="text-xs text-red-500 mt-1 block font-medium">{{ $message }}</span> 
         @enderror
     </div>
+    
+    {{-- Skills / Keahlian --}}
+    <div class="md:col-span-2">
+        <label for="skills" class="block text-sm font-medium text-gray-700">
+            Skills / Keahlian <span class="text-red-500">*</span>
+        </label>
+
+        <textarea
+            name="skills"
+            id="skills"
+            rows="3"
+            required
+            placeholder="Contoh: Web Development, Machine Learning, Data Analysis"
+            class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-sm @error('skills') border-red-500 @enderror"
+        >{{ old('skills', $member->skills ?? '') }}</textarea>
+
+        <p class="mt-1 text-xs text-gray-500">
+            Masukkan keahlian yang dimiliki, pisahkan dengan koma.
+        </p>
+
+        @error('skills')
+            <span class="text-xs text-red-500 mt-1 block font-medium">
+                {{ $message }}
+            </span>
+        @enderror
+    </div>
 
     {{-- Google Scholar URL --}}
     <div>
