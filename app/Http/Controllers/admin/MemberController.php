@@ -85,6 +85,7 @@ class MemberController extends Controller
                 'position_id' => $validated['position_id'],
                 'identifier' => $validated['identifier'],
                 'email' => $validated['email'],
+                'skills' => $validated['skills'],
                 'google_scholar_url' => $validated['google_scholar_url'] ?? null,
                 'sinta_url' => $validated['sinta_url'] ?? null,
                 'avatar' => $validated['avatar'] ?? null,
@@ -144,6 +145,7 @@ class MemberController extends Controller
                 'position_id' => $validated['position_id'],
                 'identifier' => $validated['identifier'],
                 'email' => $validated['email'],
+                'skills' => $validated['skills'],
                 'google_scholar_url' => $validated['google_scholar_url'] ?? null,
                 'sinta_url' => $validated['sinta_url'] ?? null,
                 'avatar' => $validated['avatar'] ?? $member->avatar,
@@ -195,6 +197,12 @@ class MemberController extends Controller
                 'max:255',
                 Rule::unique('members', 'email')
                     ->ignore($member?->id),
+            ],
+
+            'skills' => [
+                'required',
+                'string',
+                'max:255',
             ],
 
             'google_scholar_url' => [
