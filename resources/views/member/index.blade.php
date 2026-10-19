@@ -107,7 +107,7 @@
 
                     @if($headOfLab->email)
                         <p class="text-gray-600 text-sm leading-relaxed pt-1 break-all">
-                            ✉ {{ $headOfLab->email }}
+                            {{ $headOfLab->email }}
                         </p>
                     @endif
 

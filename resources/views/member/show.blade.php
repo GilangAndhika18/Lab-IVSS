@@ -33,13 +33,20 @@
                         @endif
 
                         @if($member->google_scholar_url)
-                            <a href="{{ $member->google_scholar_url }}" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 bg-blue-50 text-blue-700 rounded-md text-xs font-medium border border-blue-100 hover:bg-blue-100 transition">
+                            <a href="{{ $member->google_scholar_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50 text-blue-700 rounded-md text-xs font-medium border border-blue-100 hover:bg-blue-100 transition">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 11a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/>
+                                </svg>
                                 Google Scholar &nearr;
                             </a>
                         @endif
 
                         @if($member->sinta_url)
-                            <a href="{{ $member->sinta_url }}" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 bg-amber-50 text-amber-800 rounded-md text-xs font-medium border border-amber-200 hover:bg-amber-100 transition">
+                            <a href="{{ $member->sinta_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 bg-amber-50 text-amber-800 rounded-md text-xs font-medium border border-amber-200 hover:bg-amber-100 transition">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                                </svg>
                                 SINTA Profile &nearr;
                             </a>
                         @endif
