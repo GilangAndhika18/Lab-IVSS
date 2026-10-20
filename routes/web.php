@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\PublicationsController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Public\PublicActivityController;
 use App\Http\Controllers\Public\PublicMemberController;
 use App\Http\Controllers\Public\PublicPublicationController;
@@ -40,7 +41,7 @@ Route::middleware(['auth'])
     ->group(function () {
 
         // Dashboard Khusus Admin (Menggunakan view 'admin.dashboard')
-        Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
         // Route Resource Member
         Route::resource('members', MemberController::class);

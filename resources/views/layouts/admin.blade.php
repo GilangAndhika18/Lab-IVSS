@@ -23,12 +23,7 @@
                     <!-- Brand Header -->
                     <div class="h-16 flex items-center px-6 bg-slate-950 border-b border-slate-800">
                         <div class="flex items-center gap-3">
-                            <div class="p-2 bg-indigo-600 rounded-lg text-white">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                </svg>
-                            </div>
-                            <span class="font-bold text-white text-lg tracking-wide">Admin Panel</span>
+                            <span class="font-bold text-white text-lg tracking-wide">Admin IVSS</span>
                         </div>
                     </div>
 
