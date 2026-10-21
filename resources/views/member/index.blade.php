@@ -109,7 +109,7 @@
                         <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
                             @foreach(explode(',', $headOfLab->skills) as $skill)
                                 @if(trim($skill) !== '')
-                                    <span class="inline-flex items-center px-4 py-2 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg">
+                                    <span class="inline-flex items-center px-4 py-2 text-sm font-medium text-[#1900BB] bg-blue-50 border border-[#1900BB]/30 rounded-lg">
                                         {{ trim($skill) }}
                                     </span>
                                 @endif
@@ -183,7 +183,7 @@
                                     <div class="flex flex-wrap gap-2 mt-2">
                                         @foreach(explode(',', $member->skills) as $skill)
                                             @if(trim($skill) !== '')
-                                                <span class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg">
+                                                <span class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-[#1900BB] bg-blue-50 border border-[#1900BB]/30 rounded-lg">
                                                     {{ trim($skill) }}
                                                 </span>
                                             @endif
