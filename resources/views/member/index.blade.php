@@ -106,10 +106,10 @@
                     @endif
 
                     @if($headOfLab->skills)
-                        <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
+                        <div class="flex flex-wrap justify-center md:justify-start gap-1.5 pt-1">
                             @foreach(explode(',', $headOfLab->skills) as $skill)
                                 @if(trim($skill) !== '')
-                                    <span class="inline-flex items-center px-4 py-2 text-sm font-medium text-[#1900BB] bg-blue-50 border border-[#1900BB]/30 rounded-lg">
+                                    <span class="inline-flex items-center px-2 py-0.5 text-[10px] font-medium text-[#1900BB] bg-blue-50 border border-[#1900BB]/30 rounded-md">
                                         {{ trim($skill) }}
                                     </span>
                                 @endif
@@ -117,11 +117,6 @@
                         </div>
                     @endif
 
-                    @if($headOfLab->email)
-                        <p class="text-gray-600 text-sm leading-relaxed pt-1 break-all">
-                            {{ $headOfLab->email }}
-                        </p>
-                    @endif
 
                     {{-- Link Akademik --}}
                     <div class="pt-4 flex flex-wrap justify-center md:justify-start gap-3 text-xs font-bold">
@@ -180,10 +175,10 @@
                                 @endif
 
                                 @if($member->skills)
-                                    <div class="flex flex-wrap gap-2 mt-2">
+                                    <div class="flex flex-wrap gap-1.5 mt-2">
                                         @foreach(explode(',', $member->skills) as $skill)
                                             @if(trim($skill) !== '')
-                                                <span class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-[#1900BB] bg-blue-50 border border-[#1900BB]/30 rounded-lg">
+                                                <span class="inline-flex items-center px-2 py-0.5 text-[10px] font-medium text-[#1900BB] bg-blue-50 border border-[#1900BB]/30 rounded-md">
                                                     {{ trim($skill) }}
                                                 </span>
                                             @endif
