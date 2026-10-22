@@ -24,6 +24,18 @@
                         <p class="text-xs font-mono text-gray-400 mt-1">NIP / NIM: {{ $member->identifier ?? '-' }}</p>
                     </div>
 
+                    @if($member->skills)
+                        <div class="flex flex-wrap gap-2">
+                            @foreach(explode(',', $member->skills) as $skill)
+                                @if(trim($skill) !== '')
+                                    <span class="inline-flex items-center px-4 py-2 text-sm font-medium text-[#1900BB] bg-blue-50 border border-[#1900BB]/30 rounded-lg">
+                                        {{ trim($skill) }}
+                                    </span>
+                                @endif
+                            @endforeach
+                        </div>
+                    @endif
+
                     <div class="flex flex-wrap gap-3 pt-2">
                         @if($member->email)
                             <a href="mailto:{{ $member->email }}" class="inline-flex items-center gap-2 px-3 py-1.5 bg-gray-50 text-gray-700 rounded-md text-xs font-medium border border-gray-200 hover:bg-gray-100 transition">

@@ -105,11 +105,18 @@
                         <p class="text-xs text-gray-400 font-medium font-mono">NIP/NIM. {{ $headOfLab->identifier }}</p>
                     @endif
 
-                    @if($headOfLab->email)
-                        <p class="text-gray-600 text-sm leading-relaxed pt-1 break-all">
-                            {{ $headOfLab->email }}
-                        </p>
+                    @if($headOfLab->skills)
+                        <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
+                            @foreach(explode(',', $headOfLab->skills) as $skill)
+                                @if(trim($skill) !== '')
+                                    <span class="inline-flex items-center px-3 py-2 text-sm font-medium text-[#1900BB] bg-blue-50 border border-[#1900BB]/30 rounded-lg">
+                                        {{ trim($skill) }}
+                                    </span>
+                                @endif
+                            @endforeach
+                        </div>
                     @endif
+
 
                     {{-- Link Akademik --}}
                     <div class="pt-4 flex flex-wrap justify-center md:justify-start gap-3 text-xs font-bold">
@@ -165,6 +172,18 @@
 
                                 @if($member->identifier)
                                     <p class="text-xs text-gray-400 font-mono">NIP/NIM. {{ $member->identifier }}</p>
+                                @endif
+
+                                @if($member->skills)
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        @foreach(explode(',', $member->skills) as $skill)
+                                            @if(trim($skill) !== '')
+                                                <span class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-[#1900BB] bg-blue-50 border border-[#1900BB]/30 rounded-lg">
+                                                    {{ trim($skill) }}
+                                                </span>
+                                            @endif
+                                        @endforeach
+                                    </div>
                                 @endif
                             </div>
                         </a>
