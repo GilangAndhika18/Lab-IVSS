@@ -109,7 +109,7 @@
                         <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
                             @foreach(explode(',', $headOfLab->skills) as $skill)
                                 @if(trim($skill) !== '')
-                                    <span class="inline-flex items-center px-1 py-1 text-sm font-medium text-[#1900BB] bg-blue-50 border border-[#1900BB]/30 rounded-lg">
+                                    <span class="inline-flex items-center px-3 py-2 text-sm font-medium text-[#1900BB] bg-blue-50 border border-[#1900BB]/30 rounded-lg">
                                         {{ trim($skill) }}
                                     </span>
                                 @endif
