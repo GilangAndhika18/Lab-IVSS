@@ -21,6 +21,8 @@ export function initPageLoader() {
     document.addEventListener("click", function (e) {
         const link = e.target.closest("a");
 
+        if (!link || link.classList.contains("btn-logout")) return;
+
         if (
             link &&
             link.href &&
@@ -34,7 +36,9 @@ export function initPageLoader() {
         }
     });
 
-    document.addEventListener("submit", function () {
+    document.addEventListener("submit", function (e) {
+        const form = e.target;
+        if (form.querySelector(".btn-logout")) return;
         showLoader();
     });
 
