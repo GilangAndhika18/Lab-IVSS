@@ -130,12 +130,14 @@
                                 </x-dropdown-link>
 
                                 <!-- Authentication / Logout -->
-                                <form method="POST" action="{{ route('logout') }}">
+                                <form method="POST" 
+                                    action="{{ route('logout') }}"
+                                    data-redirect="{{ route('home') }}">
                                     @csrf
 
-                                    <x-dropdown-link :href="route('logout')"
-                                            onclick="event.preventDefault();
-                                                        this.closest('form').submit();">
+                                    <x-dropdown-link 
+                                        :href="route('logout')"
+                                        class="btn-logout">
                                         {{ __('Log Out') }}
                                     </x-dropdown-link>
                                 </form>
