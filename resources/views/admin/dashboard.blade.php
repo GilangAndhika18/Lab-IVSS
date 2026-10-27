@@ -16,7 +16,7 @@
             [
                 'label' => 'Jumlah Publikasi',
                 'value' => $totalPublications,
-                'icon'  => 'images/file-earmark-text.svg',
+                'icon'  => 'images/journals.svg',
                 'bg'    => 'bg-sky-400',
             ],
             [
@@ -59,11 +59,22 @@
 
         <ul class="divide-y divide-gray-100">
             @forelse ($latestPublications as $publication)
+                @php
+                    $publicationIcon = match ($publication->publication_type) {
+                        'Buku' => 'book.svg',
+                        'Jurnal Nasional' => 'journal.svg',
+                        'Jurnal Internasional' => 'journal.svg',
+                        'Prosiding Konferensi' => 'easel3.svg',
+                        'Skripsi' => 'mortarboard-fill.svg',
+                        'Tesis' => 'file-earmark-text.svg',
+                        default => 'journals.svg',
+                    };
+                @endphp
                 <li class="flex items-start gap-4 px-5 py-4">
                     <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-400">
-                        <img src="{{ asset('images/file-earmark-text.svg') }}"
-                             alt="Publikasi"
-                             class="h-5 w-5 object-contain brightness-0 invert">
+                        <img src="{{ asset('images/' . $publicationIcon) }}"
+                            alt="{{ $publication->publication_type ?? 'Publikasi' }}"
+                            class="h-5 w-5 object-contain brightness-0 invert">
                     </div>
 
                     <div class="min-w-0 flex-1">
@@ -81,8 +92,11 @@
                                     {{ $publication->publication_type }}
                                 </span>
                             @endif
+
                             @if ($publication->publisher)
-                                <span class="text-gray-500">{{ $publication->publisher }}</span>
+                                <span class="text-gray-500">
+                                    {{ $publication->publisher }}
+                                </span>
                             @endif
                         </div>
                     </div>
