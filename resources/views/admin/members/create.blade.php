@@ -8,7 +8,7 @@
     <div class="py-12">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-                <form action="{{ route('admin.members.store') }}" method="POST" enctype="multipart/form-data">
+                <form id="member-form" action="{{ route('admin.members.store') }}" method="POST" enctype="multipart/form-data" data-ajax>
                     @include('admin.members._form')
                 </form>
             </div>

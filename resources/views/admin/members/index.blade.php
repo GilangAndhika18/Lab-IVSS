@@ -148,10 +148,22 @@
                                     <td class="p-3 text-right space-x-2">
                                         <a href="{{ route('admin.members.show', $member) }}" class="text-gray-600 hover:text-gray-900 font-medium text-xs hover:underline">Detail</a>
                                         <a href="{{ route('admin.members.edit', $member) }}" class="text-indigo-600 hover:text-indigo-900 font-medium text-xs hover:underline">Edit</a>
-                                        <form action="{{ route('admin.members.destroy', $member) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus member {{ $member->name }}?')">
+                                        <form
+                                            action="{{ route('admin.members.destroy', $member) }}"
+                                            method="POST"
+                                            class="inline"
+                                            data-member-delete
+                                            data-ajax
+                                        >
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-900 font-medium text-xs hover:underline">Hapus</button>
+
+                                            <button
+                                                type="submit"
+                                                class="text-red-600 hover:text-red-900 font-medium text-xs hover:underline"
+                                            >
+                                                Hapus
+                                            </button>
                                         </form>
                                     </td>
                                 </tr>

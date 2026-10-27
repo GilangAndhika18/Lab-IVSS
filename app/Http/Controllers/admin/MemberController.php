@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class MemberController extends Controller
 {
@@ -93,6 +94,13 @@ class MemberController extends Controller
             ]);
         });
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message'  => 'Member berhasil ditambahkan.',
+                'redirect' => route('admin.members.index'),
+            ]);
+        }
+
         return redirect()
             ->route('admin.members.index')
             ->with('success', 'Data member berhasil ditambahkan.');
@@ -153,6 +161,13 @@ class MemberController extends Controller
             ]);
         });
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message'  => 'Member berhasil diperbarui.',
+                'redirect' => route('admin.members.index'),
+            ]);
+        }
+
         return redirect()
             ->route('admin.members.index')
             ->with('success', 'Data member berhasil diperbarui.');
@@ -160,9 +175,21 @@ class MemberController extends Controller
 
     public function destroy(Member $member)
     {
-        $this->deleteAvatarFile($member->avatar);
+        $avatarPath = $member->avatar;
 
-        $member->delete();
+        DB::transaction(function () use ($member) {
+            $member->delete();
+        });
+
+        // Hapus avatar setelah penghapusan database berhasil
+        $this->deleteAvatarFile($avatarPath);
+
+        if (request()->expectsJson()) {
+            return response()->json([
+                'message' => 'Data member berhasil dihapus.',
+                'redirect' => route('admin.members.index'),
+            ]);
+        }
 
         return redirect()
             ->route('admin.members.index')
@@ -236,14 +263,12 @@ class MemberController extends Controller
 
     private function handleAvatarUpload(Request $request): ?string
     {
-        // Prioritas 1: Gambar hasil crop (Base64)
         if ($request->filled('cropped_avatar')) {
             return $this->uploadBase64Avatar(
                 $request->input('cropped_avatar')
             );
         }
 
-        // Prioritas 2: Upload file biasa tanpa crop
         if ($request->hasFile('avatar')) {
             return $request->file('avatar')->store('avatars', 'public');
         }
@@ -251,34 +276,86 @@ class MemberController extends Controller
         return null;
     }
 
-    private function uploadBase64Avatar(string $base64Image): ?string
+    private function uploadBase64Avatar(string $base64Image): string
     {
         // Validasi format data URL
-        if (!preg_match('/^data:image\/(\w+);base64,/', $base64Image, $matches)) {
-            return null;
+        if (!preg_match(
+            '/^data:image\/(jpeg|png|webp);base64,/',
+            $base64Image,
+            $matches
+        )) {
+            throw ValidationException::withMessages([
+                'cropped_avatar' => 'Format gambar tidak didukung.',
+            ]);
         }
 
-        $extension = strtolower($matches[1]);
-
-        if ($extension === 'jpeg') {
-            $extension = 'jpg';
-        }
-
-        // Ambil payload base64 setelah tanda koma
+        // Ambil payload Base64
         $imageData = substr(
             $base64Image,
             strpos($base64Image, ',') + 1
         );
 
-        $decodedData = base64_decode($imageData);
+        // Decode Base64 secara ketat
+        $decodedData = base64_decode($imageData, true);
 
         if ($decodedData === false) {
-            return null;
+            throw ValidationException::withMessages([
+                'cropped_avatar' => 'Data gambar tidak valid.',
+            ]);
         }
+
+        // Validasi ukuran maksimal 2 MB
+        if (strlen($decodedData) > 2048 * 1024) {
+            throw ValidationException::withMessages([
+                'cropped_avatar' => 'Ukuran gambar maksimal 2 MB.',
+            ]);
+        }
+
+        // Pastikan data benar-benar berupa gambar
+        $imageInfo = @getimagesizefromstring($decodedData);
+
+        if ($imageInfo === false) {
+            throw ValidationException::withMessages([
+                'cropped_avatar' => 'File gambar tidak valid.',
+            ]);
+        }
+
+        // Pastikan tipe gambar sesuai dengan data URL
+        $allowedMimeTypes = [
+            'image/jpeg' => 'jpeg',
+            'image/png' => 'png',
+            'image/webp' => 'webp',
+        ];
+
+        $mimeType = $imageInfo['mime'] ?? null;
+
+        if (
+            !isset($allowedMimeTypes[$mimeType]) ||
+            $allowedMimeTypes[$mimeType] !== $matches[1]
+        ) {
+            throw ValidationException::withMessages([
+                'cropped_avatar' => 'Format gambar tidak sesuai.',
+            ]);
+        }
+
+        // Tentukan ekstensi
+        $extension = $matches[1] === 'jpeg'
+            ? 'jpg'
+            : $matches[1];
 
         $fileName = 'avatars/' . Str::random(20) . '.' . $extension;
 
-        Storage::disk('public')->put($fileName, $decodedData);
+        // Simpan gambar
+        $stored = Storage::disk('public')->put(
+            $fileName,
+            $decodedData
+        );
+
+        if (!$stored) {
+            throw new \RuntimeException(
+                'Gagal menyimpan file avatar.'
+            );
+        }
 
         return $fileName;
     }

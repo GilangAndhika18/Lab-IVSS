@@ -38,7 +38,13 @@ export function initPageLoader() {
 
     document.addEventListener("submit", function (e) {
         const form = e.target;
+
+        if (!(form instanceof HTMLFormElement)) return;
+
         if (form.querySelector(".btn-logout")) return;
+
+        if (form.matches("[data-ajax]")) return;
+
         showLoader();
     });
 
