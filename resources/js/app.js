@@ -5,6 +5,7 @@ import { initPageLoader } from "./page-loader";
 import { initLogout } from './logout';
 import { initMemberForm } from './member-form';
 import { initMemberDelete } from './member-delete';
+import { initPublication } from './publication';
 
 window.Alpine = Alpine;
 Alpine.start();
@@ -16,4 +17,5 @@ document.addEventListener("DOMContentLoaded", () => {
     initLogout();
     initMemberForm();
     initMemberDelete();
+    initPublication();
 });

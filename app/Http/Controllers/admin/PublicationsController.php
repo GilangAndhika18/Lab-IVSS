@@ -25,6 +25,13 @@ class PublicationsController extends Controller
             ->paginate(10)
             ->withQueryString();
 
+        if ($request->ajax()) {
+            return response()->view(
+                'admin.publications.index',
+                compact('publications')
+            );
+        }
+
         return view('admin.publications.index', compact('publications'));
     }
 
@@ -51,6 +58,13 @@ class PublicationsController extends Controller
 
             $this->syncAuthors($publication, $validated['authors']);
         });
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message'  => 'Publikasi berhasil ditambahkan.',
+                'redirect' => route('admin.publications.index'),
+            ]);
+        }
 
         return redirect()
             ->route('admin.publications.index')
@@ -89,14 +103,25 @@ public function show(Publication $publication)
             $this->syncAuthors($publication, $validated['authors']);
         });
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message'  => 'Publikasi berhasil diperbarui.',
+                'redirect' => route('admin.publications.index'),
+            ]);
+        }
+
         return redirect()
             ->route('admin.publications.index')
             ->with('success', 'Publikasi berhasil diperbarui.');
     }
 
-    public function destroy(Publication $publication)
+    public function destroy(Request $request, Publication $publication)
     {
         $publication->delete();
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'Publikasi berhasil dihapus.']);
+        }
 
         return redirect()
             ->route('admin.publications.index')

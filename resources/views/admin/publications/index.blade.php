@@ -28,9 +28,14 @@
                     <form method="GET" action="{{ route('admin.publications.index') }}" class="flex flex-wrap md:flex-nowrap flex-1 gap-2">
 
                         <div class="relative w-full md:w-80">
-                            <input type="text" name="search" value="{{ request('search') }}"
+                            <input
+                                type="text"
+                                id="publication-search"
+                                name="search"
+                                value="{{ request('search') }}"
                                 placeholder="Cari judul publikasi atau jurnal..."
-                                class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm pl-9">
+                                class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm pl-9"
+                            >
 
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -44,7 +49,10 @@
                         </button>
 
                         @if(request('search'))
-                            <a href="{{ route('admin.publications.index') }}" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-md text-sm font-medium transition-colors">
+                            <a
+                                href="{{ route('admin.publications.index') }}"
+                                class="publication-reset-search px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-md text-sm font-medium transition-colors"
+                            >
                                 Reset
                             </a>
                         @endif
@@ -60,7 +68,7 @@
                 </div>
 
                 {{-- Table Data Publikasi --}}
-                <div class="overflow-x-auto border border-gray-200 rounded-lg">
+                <div id="publication-table" class="overflow-x-auto border border-gray-200 rounded-lg">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b bg-gray-50 text-xs font-semibold text-gray-600 uppercase tracking-wider">
@@ -155,8 +163,12 @@
                                             @csrf
                                             @method('DELETE')
 
-                                            <button type="submit"
-                                                class="text-red-600 hover:text-red-900 font-medium text-xs hover:underline">
+                                            <button
+                                                type="button"
+                                                class="btn-delete-publication text-red-600 hover:text-red-900 font-medium text-xs hover:underline"
+                                                data-url="{{ route('admin.publications.destroy', $publication) }}"
+                                                data-title="{{ $publication->title }}"
+                                            >
                                                 Hapus
                                             </button>
                                         </form>
@@ -174,7 +186,7 @@
                 </div>
 
                 {{-- Pagination --}}
-                <div class="mt-4">
+                <div id="publication-pagination" class="mt-4">
                     {{ $publications->appends(request()->query())->links() }}
                 </div>
 
