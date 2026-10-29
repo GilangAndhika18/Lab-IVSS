@@ -106,7 +106,7 @@ class MemberController extends Controller
             ->with('success', 'Data member berhasil ditambahkan.');
     }
 
-    public function show(Member $member)
+    public function show(Request $request, Member $member)
     {
         $member->load([
             'position',
@@ -116,12 +116,20 @@ class MemberController extends Controller
             },
         ]);
 
+        if ($request->boolean('modal')) {
+            return view('admin.members._detail_modal', compact('member'));
+        }
+
         return view('admin.members.show', compact('member'));
     }
 
-    public function edit(Member $member)
+    public function edit(Request $request, Member $member)
     {
         $positions = Position::orderBy('name')->get();
+
+        if ($request->boolean('modal')) {
+            return view('admin.members._edit_modal', compact('member', 'positions'));
+        }
 
         return view(
             'admin.members.edit',
