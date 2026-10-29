@@ -58,10 +58,10 @@
                 </div>
 
                 {{-- Table Data Aktivitas --}}
-                <div class="overflow-x-auto border border-gray-200 rounded-lg">
-                    <table class="w-full text-left border-collapse">
+                <div class="overflow-x-auto border border-gray-200 rounded-lg shadow-sm">
+                    <table class="admin-list-table w-full text-left">
                         <thead>
-                            <tr class="border-b bg-gray-50 text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                            <tr>
                                 <th class="p-3 w-28 text-center">Banner</th>
                                 <th class="p-3">Aktivitas</th>
                                 <th class="p-3">Tanggal</th>
@@ -69,9 +69,9 @@
                                 <th class="p-3 text-right">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-100 text-sm">
+                        <tbody class="text-sm">
                             @forelse($activities as $activity)
-                                <tr class="hover:bg-gray-50/75 transition-colors">
+                                <tr>
                                     <td class="p-3 text-center">
                                         @if($activity->banner_image)
                                             <img src="{{ asset('storage/' . $activity->banner_image) }}" alt="{{ $activity->title }}" class="w-20 h-12 rounded object-cover border border-gray-200 mx-auto shadow-sm">
@@ -92,14 +92,29 @@
                                     <td class="p-3 text-xs text-gray-600">
                                         {{ $activity->location ?: '-' }}
                                     </td>
-                                    <td class="p-3 text-right space-x-2 whitespace-nowrap">
-                                        <a href="{{ route('admin.activities.show', $activity) }}" class="text-gray-600 hover:text-gray-900 font-medium text-xs hover:underline">Detail</a>
-                                        <a href="{{ route('admin.activities.edit', $activity) }}" class="text-indigo-600 hover:text-indigo-900 font-medium text-xs hover:underline">Edit</a>
-                                        <form action="{{ route('admin.activities.destroy', $activity) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus aktivitas {{ $activity->title }}?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-900 font-medium text-xs hover:underline">Hapus</button>
-                                        </form>
+                                    <td class="text-right whitespace-nowrap">
+                                        <div class="admin-table-actions">
+                                            <a href="{{ route('admin.activities.show', $activity) }}" class="admin-table-action admin-table-action--view" aria-label="Detail" title="Detail">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7c-1.274 4.057-5.065 7-9.542 7s-8.268-2.943-9.542-7z"/>
+                                                </svg>
+                                            </a>
+                                            <a href="{{ route('admin.activities.edit', $activity) }}" class="admin-table-action" aria-label="Edit" title="Edit">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.586-7.414a2 2 0 112.828 2.828L11.828 16H9v-2.828l8.414-8.414z"/>
+                                                </svg>
+                                            </a>
+                                            <form action="{{ route('admin.activities.destroy', $activity) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus aktivitas {{ $activity->title }}?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="admin-table-action admin-table-action--delete" aria-label="Hapus" title="Hapus">
+                                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                                    </svg>
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty
