@@ -68,24 +68,24 @@
                 </div>
 
                 {{-- Table Data Publikasi --}}
-                <div id="publication-table" class="overflow-x-auto border border-gray-200 rounded-lg shadow-sm">
-                    <table class="admin-list-table w-full text-left">
-                        <thead>
+                <div id="publication-table" class="overflow-x-auto border border-gray-200 rounded-lg">
+                    <table class="w-full text-left border-separate border-spacing-0">
+                        <thead class="bg-[#eff5fb]">
                             <tr>
-                                <th class="p-3 w-12 text-center">No</th>
-                                <th class="p-3">Judul Publikasi</th>
-                                <th class="p-3">Tipe Publikasi</th>
-                                <th class="p-3">Penerbit</th>
-                                <th class="p-3">Tahun</th>
-                                <th class="p-3">Penulis</th>
-                                <th class="p-3">Link</th>
-                                <th class="p-3 text-right">Aksi</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155] w-12 text-center">No</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Judul Publikasi</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Tipe Publikasi</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Penerbit</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Tahun</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Penulis</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Link</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155] text-right">Aksi</th>
                             </tr>
                         </thead>
 
-                        <tbody class="text-sm">
+                        <tbody class="divide-y divide-[#e2e8f0] text-sm">
                             @forelse($publications as $publication)
-                                <tr>
+                                <tr class="odd:bg-white even:bg-[#f8fafc] hover:bg-[#f1f5f9] transition-colors">
                                     <td class="p-3 text-center text-gray-500">
                                         {{ $publications->firstItem() + $loop->index }}
                                     </td>
@@ -146,46 +146,37 @@
                                         @endif
                                     </td>
 
-                                    <td class="text-right whitespace-nowrap">
-                                            <div class="admin-table-actions">
-                                                <a href="{{ route('admin.publications.show', $publication) }}"
-                                                    class="admin-table-action admin-table-action--view"
-                                                    aria-label="Detail"
-                                                    title="Detail">
-                                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7c-1.274 4.057-5.065 7-9.542 7s-8.268-2.943-9.542-7z"/>
-                                                    </svg>
-                                                </a>
+                                    <td class="p-3 text-right whitespace-nowrap">
+                                        <div class="inline-flex items-center justify-end gap-3">
+                                        <a href="{{ route('admin.publications.show', $publication) }}"
+                                            class="inline-flex items-center justify-center rounded-md p-1 text-sky-600 transition-colors hover:bg-sky-50 hover:text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+                                            aria-label="Detail" title="Detail">
+                                            <img src="{{ asset('images/eye.svg') }}" alt="Detail" class="h-4 w-4" />
+                                        </a>
 
-                                                <a href="{{ route('admin.publications.edit', $publication) }}"
-                                                    class="admin-table-action"
-                                                    aria-label="Edit"
-                                                    title="Edit">
-                                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.586-7.414a2 2 0 112.828 2.828L11.828 16H9v-2.828l8.414-8.414z"/>
-                                                    </svg>
-                                                </a>
+                                        <a href="{{ route('admin.publications.edit', $publication) }}"
+                                            class="inline-flex items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+                                            aria-label="Edit" title="Edit">
+                                            <img src="{{ asset('images/pencil-square.svg') }}" alt="Edit" class="h-4 w-4" />
+                                        </a>
 
-                                                <form action="{{ route('admin.publications.destroy', $publication) }}"
-                                                    method="POST" class="inline"
-                                                    onsubmit="return confirm('Apakah Anda yakin ingin menghapus publikasi ini?')">
-                                                    @csrf
-                                                    @method('DELETE')
+                                        <form action="{{ route('admin.publications.destroy', $publication) }}"
+                                            method="POST" class="inline"
+                                            onsubmit="return confirm('Apakah Anda yakin ingin menghapus publikasi ini?')">
+                                            @csrf
+                                            @method('DELETE')
 
-                                                    <button
-                                                        type="button"
-                                                        class="btn-delete-publication admin-table-action admin-table-action--delete"
-                                                        data-url="{{ route('admin.publications.destroy', $publication) }}"
-                                                        data-title="{{ $publication->title }}"
-                                                        aria-label="Hapus"
-                                                        title="Hapus"
-                                                    >
-                                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                                        </svg>
-                                                    </button>
-                                                </form>
+                                            <button
+                                                type="button"
+                                                class="btn-delete-publication inline-flex items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                                                data-url="{{ route('admin.publications.destroy', $publication) }}"
+                                                data-title="{{ $publication->title }}"
+                                                aria-label="Hapus"
+                                                title="Hapus"
+                                            >
+                                                <img src="{{ asset('images/trash.svg') }}" alt="Hapus" class="h-4 w-4" />
+                                            </button>
+                                        </form>
                                         </div>
                                     </td>
                                 </tr>
