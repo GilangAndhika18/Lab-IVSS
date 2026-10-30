@@ -73,13 +73,13 @@
 
                 {{-- Table Data Member --}}
                 <div class="overflow-x-auto border border-gray-200 rounded-lg">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b bg-gray-50 text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                <th class="p-3 w-14 text-center">Avatar</th>
+                    <table class="w-full text-left border-separate border-spacing-0">
+                        <thead class="bg-[#eff5fb]">
+                            <tr>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155] w-14 text-center">Avatar</th>
                                 
                                 {{-- Header Nama dengan Sorting ASC / DESC --}}
-                                <th class="p-3">
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">
                                     @php
                                         $currentSort = request('sort_by', 'name');
                                         $currentOrder = request('sort_order', 'asc');
@@ -95,15 +95,15 @@
                                     </a>
                                 </th>
 
-                                <th class="p-3">Jabatan</th>
-                                <th class="p-3">Tautan Akademik</th>
-                                <th class="p-3">Status</th>
-                                <th class="p-3 text-right">Aksi</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Jabatan</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Tautan Akademik</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Status</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155] text-right">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-100 text-sm">
+                        <tbody class="divide-y divide-[#e2e8f0] text-sm">
                             @forelse($members as $member)
-                                <tr class="hover:bg-gray-50/75 transition-colors">
+                                <tr class="odd:bg-white even:bg-[#f8fafc] hover:bg-[#f1f5f9] transition-colors">
                                     <td class="p-3 text-center">
                                         @if($member->avatar)
                                             <img src="{{ asset('storage/' . $member->avatar) }}" alt="{{ $member->name }}" class="w-10 h-10 rounded-full object-cover border border-gray-200 mx-auto shadow-sm">
@@ -145,26 +145,34 @@
                                             </span>
                                         @endif
                                     </td>
-                                    <td class="p-3 text-right space-x-2">
-                                        <a href="{{ route('admin.members.show', $member) }}" class="text-gray-600 hover:text-gray-900 font-medium text-xs hover:underline">Detail</a>
-                                        <a href="{{ route('admin.members.edit', $member) }}" class="text-indigo-600 hover:text-indigo-900 font-medium text-xs hover:underline">Edit</a>
-                                        <form
-                                            action="{{ route('admin.members.destroy', $member) }}"
-                                            method="POST"
-                                            class="inline"
-                                            data-member-delete
-                                            data-ajax
-                                        >
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button
-                                                type="submit"
-                                                class="text-red-600 hover:text-red-900 font-medium text-xs hover:underline"
+                                    <td class="p-3 text-right whitespace-nowrap">
+                                        <div class="inline-flex items-center justify-end gap-3">
+                                            <a href="{{ route('admin.members.show', $member) }}" class="inline-flex items-center justify-center rounded-md p-1 text-sky-600 transition-colors hover:bg-sky-50 hover:text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600" aria-label="Detail" title="Detail">
+                                                <img src="{{ asset('images/eye.svg') }}" alt="Detail" class="w-4 h-4" />
+                                            </a>
+                                            <a href="{{ route('admin.members.edit', $member) }}" class="inline-flex items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600" aria-label="Edit" title="Edit">
+                                                <img src="{{ asset('images/pencil-square.svg') }}" alt="Edit" class="w-4 h-4" />
+                                            </a>
+                                            <form
+                                                action="{{ route('admin.members.destroy', $member) }}"
+                                                method="POST"
+                                                class="inline"
+                                                data-member-delete
+                                                data-ajax
                                             >
-                                                Hapus
-                                            </button>
-                                        </form>
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button
+                                                    type="submit"
+                                                    class="inline-flex items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                                                    aria-label="Hapus"
+                                                    title="Hapus"
+                                                >
+                                                    <img src="{{ asset('images/trash.svg') }}" alt="Hapus" class="w-4 h-4" />
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty

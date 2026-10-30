@@ -55,19 +55,19 @@
 
                 {{-- Table Data Galeri --}}
                 <div class="overflow-x-auto border border-gray-200 rounded-lg">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b bg-gray-50 text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                <th class="p-3 w-20 text-center">Gambar</th>
-                                <th class="p-3">Judul Foto</th>
-                                <th class="p-3">Kegiatan</th>
-                                <th class="p-3">Caption</th>
-                                <th class="p-3 text-right">Aksi</th>
+                    <table class="w-full text-left border-separate border-spacing-0">
+                        <thead class="bg-[#eff5fb]">
+                            <tr>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155] w-20 text-center">Gambar</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Judul Foto</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Kegiatan</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Caption</th>
+                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155] text-right">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-100 text-sm">
+                        <tbody class="divide-y divide-[#e2e8f0] text-sm">
                             @forelse ($galleries as $gallery)
-                                <tr class="hover:bg-gray-50/75 transition-colors">
+                                <tr class="odd:bg-white even:bg-[#f8fafc] hover:bg-[#f1f5f9] transition-colors">
                                     <td class="p-3 text-center">
                                         <img src="{{ Storage::url($gallery->image_path) }}" alt="{{ $gallery->title }}" class="w-12 h-12 object-cover rounded-md border border-gray-200 mx-auto shadow-sm">
                                     </td>
@@ -82,14 +82,22 @@
                                     <td class="p-3 text-gray-500 max-w-xs truncate">
                                         {{ $gallery->caption ?? '-' }}
                                     </td>
-                                    <td class="p-3 text-right space-x-2">
-                                        <a href="{{ route('admin.galleries.show', $gallery) }}" class="text-gray-600 hover:text-gray-900 font-medium text-xs hover:underline">Detail</a>
-                                        <a href="{{ route('admin.galleries.edit', $gallery) }}" class="text-indigo-600 hover:text-indigo-900 font-medium text-xs hover:underline">Edit</a>
+                                    <td class="p-3 text-right whitespace-nowrap">
+                                        <div class="inline-flex items-center justify-end gap-3">
+                                        <a href="{{ route('admin.galleries.show', $gallery) }}" class="inline-flex items-center justify-center rounded-md p-1 text-sky-600 transition-colors hover:bg-sky-50 hover:text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600" aria-label="Detail" title="Detail">
+                                            <img src="{{ asset('images/eye.svg') }}" alt="Detail" class="h-4 w-4" />
+                                        </a>
+                                        <a href="{{ route('admin.galleries.edit', $gallery) }}" class="inline-flex items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600" aria-label="Edit" title="Edit">
+                                            <img src="{{ asset('images/pencil-square.svg') }}" alt="Edit" class="h-4 w-4" />
+                                        </a>
                                         <form action="{{ route('admin.galleries.destroy', $gallery) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus foto ini?');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-900 font-medium text-xs hover:underline">Hapus</button>
+                                            <button type="submit" class="inline-flex items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600" aria-label="Hapus" title="Hapus">
+                                                <img src="{{ asset('images/trash.svg') }}" alt="Hapus" class="h-4 w-4" />
+                                            </button>
                                         </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty
