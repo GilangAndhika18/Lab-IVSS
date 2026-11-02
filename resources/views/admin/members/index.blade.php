@@ -98,7 +98,7 @@
                                 <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Jabatan</th>
                                 <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Tautan Akademik</th>
                                 <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Status</th>
-                                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155] text-right">Aksi</th>
+                                <th class="border-b border-[#dce4ed] p-3 w-28 text-xs font-semibold normal-case tracking-normal text-[#334155] text-right whitespace-nowrap">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-[#e2e8f0] text-sm">
@@ -145,13 +145,13 @@
                                             </span>
                                         @endif
                                     </td>
-                                    <td class="p-3 text-right whitespace-nowrap">
-                                        <div class="inline-flex items-center justify-end gap-3">
-                                            <a href="{{ route('admin.members.show', $member) }}" class="inline-flex items-center justify-center rounded-md p-1 text-sky-600 transition-colors hover:bg-sky-50 hover:text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600" aria-label="Detail" title="Detail">
-                                                <img src="{{ asset('images/eye.svg') }}" alt="Detail" class="w-4 h-4" />
+                                    <td class="p-3 w-28 text-right whitespace-nowrap">
+                                        <div class="inline-flex shrink-0 items-center justify-end gap-3">
+                                            <a href="{{ route('admin.members.show', $member) }}" class="inline-flex shrink-0 items-center justify-center rounded-md p-1 text-sky-600 transition-colors hover:bg-sky-50 hover:text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600" aria-label="Detail" title="Detail">
+                                                <img src="{{ asset('images/eye.svg') }}" alt="Detail" class="w-4 h-4 shrink-0" />
                                             </a>
-                                            <a href="{{ route('admin.members.edit', $member) }}" class="inline-flex items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600" aria-label="Edit" title="Edit">
-                                                <img src="{{ asset('images/pencil-square.svg') }}" alt="Edit" class="w-4 h-4" />
+                                            <a href="{{ route('admin.members.edit', $member) }}" class="inline-flex shrink-0 items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600" aria-label="Edit" title="Edit">
+                                                <img src="{{ asset('images/pencil-square.svg') }}" alt="Edit" class="w-4 h-4 shrink-0" />
                                             </a>
                                             <form
                                                 action="{{ route('admin.members.destroy', $member) }}"
@@ -165,11 +165,11 @@
 
                                                 <button
                                                     type="submit"
-                                                    class="inline-flex items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                                                    class="inline-flex shrink-0 items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
                                                     aria-label="Hapus"
                                                     title="Hapus"
                                                 >
-                                                    <img src="{{ asset('images/trash.svg') }}" alt="Hapus" class="w-4 h-4" />
+                                                    <img src="{{ asset('images/trash.svg') }}" alt="Hapus" class="w-4 h-4 shrink-0" />
                                                 </button>
                                             </form>
                                         </div>
