@@ -18,8 +18,8 @@ class MemberController extends Controller
     {
         $search = $request->query('search');
         $positionId = $request->query('position_id');
-        $sortBy = $request->query('sort_by', 'created_at');
-        $sortOrder = $request->query('sort_order', 'desc');
+        $sortBy = $request->query('sort_by', 'name');
+        $sortOrder = $request->query('sort_order', 'asc');  
 
         $members = Member::query()
             ->with('position')
