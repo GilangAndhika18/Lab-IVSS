@@ -43,7 +43,7 @@ export function initPageLoader() {
 
         if (form.querySelector(".btn-logout")) return;
 
-        if (form.matches("[data-ajax]")) return;
+        if (form.matches("[data-ajax], [data-member-delete]")) return;
 
         showLoader();
     });

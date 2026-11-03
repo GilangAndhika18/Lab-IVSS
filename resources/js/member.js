@@ -1,160 +1,227 @@
 import Swal from "sweetalert2";
 
 export function initMember() {
-    initMemberForm();
-    initMemberDelete();
-}
-
-function initMemberForm() {
+    const searchInput = document.getElementById("member-search");
+    const searchForm = searchInput?.closest("form");
+    const positionFilter = document.getElementById("position-filter");
+    const tableBox = document.getElementById("member-table");
+    const paginationBox = document.getElementById("member-pagination");
     const form = document.getElementById("member-form");
-    if (!form) return;
 
-    const submitButton = form.querySelector('button[type="submit"]');
-    const csrfToken = form.querySelector('input[name="_token"]')?.value;
+    const csrfToken = document.querySelector(
+        'meta[name="csrf-token"]'
+    )?.content;
 
-    if (!submitButton || !csrfToken) return;
+    if (!csrfToken) return;
 
-    let isSubmitting = false;
+    const headers = {
+        "X-CSRF-TOKEN": csrfToken,
+        "X-Requested-With": "XMLHttpRequest",
+        Accept: "application/json",
+    };
 
-    function clearErrors() {
-        form.querySelectorAll(".ajax-error").forEach((el) => el.remove());
+    // Memuat ulang tabel dan pagination melalui AJAX
+    let latestRequest = 0;
+    async function loadMembers(url) {
+        if (!tableBox || !paginationBox) return;
 
-        form.querySelectorAll(".border-red-500").forEach((el) => {
-            el.classList.remove("border-red-500");
+        const requestId = ++latestRequest;
+
+        try {
+            const response = await fetch(url, {
+                credentials: "same-origin",
+                headers,
+            });
+
+            if (!response.ok) {
+                throw new Error("Gagal memuat data member.");
+            }
+
+            const html = await response.text();
+
+            // Abaikan respons dari request sebelumnya
+            if (requestId !== latestRequest) return;
+
+            const documentHTML = new DOMParser().parseFromString(
+                html,
+                "text/html"
+            );
+
+            const newTable = documentHTML.getElementById("member-table");
+            const newPagination = documentHTML.getElementById(
+                "member-pagination"
+            );
+
+            if (!newTable || !newPagination) {
+                throw new Error("Struktur HTML member tidak ditemukan.");
+            }
+
+            tableBox.innerHTML = newTable.innerHTML;
+            paginationBox.innerHTML = newPagination.innerHTML;
+
+            history.replaceState(null, "", url);
+
+        } catch (error) {
+            if (requestId !== latestRequest) return;
+
+            await Swal.fire({
+                title: "Gagal!",
+                text: error.message,
+                icon: "error",
+            });
+        }
+    }
+
+    // Membentuk URL pencarian dan filter
+    function getSearchUrl() {
+        const url = new URL(window.location.href);
+
+        const keyword = searchInput?.value.trim();
+        const positionId = positionFilter?.value;
+
+        if (keyword) {
+            url.searchParams.set("search", keyword);
+        } else {
+            url.searchParams.delete("search");
+        }
+
+        if (positionId) {
+            url.searchParams.set("position_id", positionId);
+        } else {
+            url.searchParams.delete("position_id");
+        }
+
+        url.searchParams.delete("page");
+
+        return url.toString();
+    }
+
+    // Pencarian member
+    if (searchInput && tableBox && paginationBox) {
+        let searchTimer;
+
+        searchInput.addEventListener("input", () => {
+            clearTimeout(searchTimer);
+
+            searchTimer = setTimeout(() => {
+                loadMembers(getSearchUrl());
+            }, 400);
+        });
+
+        // Tombol Filter dan Enter menggunakan AJAX
+        searchForm?.addEventListener("submit", (event) => {
+            event.preventDefault();
+            clearTimeout(searchTimer);
+
+            loadMembers(getSearchUrl());
+        });
+
+        // Filter jabatan menggunakan AJAX
+        positionFilter?.addEventListener("change", () => {
+            clearTimeout(searchTimer);
+
+            loadMembers(getSearchUrl());
+        });
+
+        // Reset pencarian dan filter menggunakan AJAX
+        searchForm?.addEventListener("click", (event) => {
+            const resetLink = event.target.closest(
+                ".member-reset-search"
+            );
+
+            if (!resetLink) return;
+
+            event.preventDefault();
+
+            searchInput.value = "";
+
+            if (positionFilter) {
+                positionFilter.value = "";
+            }
+
+            clearTimeout(searchTimer);
+
+            loadMembers(resetLink.href);
+        });
+
+        // Pagination AJAX
+        paginationBox.addEventListener("click", (event) => {
+            const link = event.target.closest("a");
+
+            if (!link) return;
+
+            event.preventDefault();
+
+            loadMembers(link.href);
+        });
+
+        // Sorting AJAX
+        tableBox.addEventListener("click", (event) => {
+            const sortLink = event.target.closest("a");
+
+            if (!sortLink) return;
+
+            const url = new URL(sortLink.href);
+
+            if (!url.searchParams.has("sort_by")) return;
+
+            event.preventDefault();
+
+            loadMembers(sortLink.href);
         });
     }
 
-    function showErrors(errors) {
-        Object.entries(errors).forEach(([field, messages]) => {
-            const input = field === "cropped_avatar"
-                ? form.querySelector("#avatar-input")
-                : Array.from(form.elements).find(
-                    (el) => el.name === field
-                );
-
-            if (!input) return;
-
-            input.classList.add("border-red-500");
-
-            const span = document.createElement("span");
-            span.className =
-                "ajax-error text-xs text-red-500 mt-1 block font-medium";
-            span.textContent = messages[0];
-
-            input.insertAdjacentElement("afterend", span);
-        });
-    }
-
-    async function handleSubmit() {
-        if (isSubmitting) return;
-
-        isSubmitting = true;
-        clearErrors();
-
-        const originalLabel = submitButton.textContent;
-
-        submitButton.disabled = true;
-        submitButton.textContent = "Menyimpan...";
-
+    // Menghapus member
+    async function handleDelete(form) {
         try {
             const response = await fetch(form.action, {
                 method: "POST",
                 credentials: "same-origin",
-                headers: {
-                    "X-CSRF-TOKEN": csrfToken,
-                    "X-Requested-With": "XMLHttpRequest",
-                    "Accept": "application/json",
-                },
+                headers,
                 body: new FormData(form),
             });
 
             const data = await response.json();
 
-            if (response.status === 422) {
-                if (data.errors) {
-                    showErrors(data.errors);
-                    return;
-                }
-
-                throw new Error(data.message || "Validasi gagal.");
-            }
-
             if (!response.ok) {
                 throw new Error(
-                    data.message || "Terjadi kesalahan pada server."
+                    data.message || "Gagal menghapus member."
                 );
             }
 
             await Swal.fire({
                 title: "Berhasil!",
-                text: data.message || "Data member berhasil disimpan.",
+                text: data.message,
                 icon: "success",
-                timer: 1500,
+                timer: 1200,
                 showConfirmButton: false,
             });
 
-            if (data.redirect) {
-                window.location.href = data.redirect;
+            if (tableBox && paginationBox) {
+                await loadMembers(window.location.href);
             } else {
-                window.location.reload();
+                window.location.href = data.redirect;
             }
         } catch (error) {
             await Swal.fire({
                 title: "Gagal!",
-                text: error.message ||
-                    "Terjadi kesalahan saat menyimpan data.",
+                text: error.message === "Failed to fetch"
+                    ? "Tidak dapat terhubung ke server."
+                    : "Terjadi kesalahan saat menghapus member.",
                 icon: "error",
             });
-        } finally {
-            isSubmitting = false;
-            submitButton.disabled = false;
-            submitButton.textContent = originalLabel;
         }
     }
 
-    form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        await handleSubmit();
-    });
-}
-
-// ==========================================
-// DELETE MEMBER
-// ==========================================
-function initMemberDelete() {
-    const deleteForms = document.querySelectorAll(
-        "form[data-member-delete]"
-    );
-
-    if (!deleteForms.length) return;
-
-    let isDeleting = false;
-
+    // Konfirmasi penghapusan member
     document.addEventListener("submit", async (event) => {
-        const form = event.target;
+        const deleteForm = event.target.closest(
+            "form[data-member-delete]"
+        );
 
-        if (!(form instanceof HTMLFormElement)) return;
-        if (!form.matches("form[data-member-delete]")) return;
+        if (!deleteForm) return;
 
         event.preventDefault();
-
-        if (isDeleting) return;
-
-        const button = form.querySelector('button[type="submit"]');
-        if (!button) return;
-
-        const csrfToken =
-            form.querySelector('input[name="_token"]')?.value ||
-            document.querySelector('meta[name="csrf-token"]')?.content;
-
-        if (!csrfToken) {
-            await Swal.fire({
-                title: "Gagal!",
-                text: "Token keamanan tidak ditemukan. Silakan muat ulang halaman.",
-                icon: "error",
-            });
-            return;
-        }
 
         const result = await Swal.fire({
             title: "Yakin ingin menghapus member?",
@@ -168,56 +235,97 @@ function initMemberDelete() {
             reverseButtons: true,
         });
 
-        if (!result.isConfirmed) return;
+        if (result.isConfirmed) {
+            await handleDelete(deleteForm);
+        }
+    });
 
-        const originalText = button.textContent;
 
-        isDeleting = true;
-        button.disabled = true;
-        button.textContent = "Menghapus...";
+    // Menampilkan error validasi
+    function showValidationErrors(errors) {
+        Object.entries(errors).forEach(([field, messages]) => {
+            const input = field === "cropped_avatar"
+                ? form.querySelector("#avatar-input")
+                : Array.from(form.elements).find(
+                    (element) => element.name === field
+                );
+
+            if (!input) return;
+
+            input.classList.add("border-red-500");
+
+            const errorText = document.createElement("p");
+
+            errorText.className =
+                "error-text text-red-600 text-sm mt-1";
+
+            errorText.textContent = messages[0];
+
+            input.insertAdjacentElement("afterend", errorText);
+        });
+    }
+
+    // Menyimpan atau memperbarui member
+    async function handleSubmit() {
+        const submitButton = form.querySelector('[type="submit"]');
+
+        form.querySelectorAll(".error-text").forEach((element) => {
+            element.remove();
+        });
+
+        form.querySelectorAll(".border-red-500").forEach((element) => {
+            element.classList.remove("border-red-500");
+        });
+
+        if (submitButton) submitButton.disabled = true;
 
         try {
             const response = await fetch(form.action, {
                 method: "POST",
                 credentials: "same-origin",
-                headers: {
-                    "X-CSRF-TOKEN": csrfToken,
-                    "X-Requested-With": "XMLHttpRequest",
-                    "Accept": "application/json",
-                },
+                headers,
                 body: new FormData(form),
             });
 
-            const data = await response.json().catch(() => ({}));
+            const data = await response.json();
+
+            if (response.status === 422) {
+                showValidationErrors(data.errors || {});
+                return;
+            }
 
             if (!response.ok) {
                 throw new Error(
-                    data.message ||
-                    "Terjadi kesalahan saat menghapus member."
+                    data.message || "Gagal menyimpan data member."
                 );
             }
 
             await Swal.fire({
                 title: "Berhasil!",
-                text: data.message || "Data member berhasil dihapus.",
+                text: data.message,
                 icon: "success",
-                timer: 1500,
+                timer: 1200,
                 showConfirmButton: false,
             });
 
-            window.location.href =
-                data.redirect || "/admin/members";
+            window.location.href = data.redirect;
         } catch (error) {
             await Swal.fire({
                 title: "Gagal!",
-                text: error.message ||
-                    "Terjadi kesalahan saat menghapus member.",
+                text: error.message === "Failed to fetch"
+                    ? "Tidak dapat terhubung ke server."
+                    : "Terjadi kesalahan saat menyimpan data member.",
                 icon: "error",
             });
         } finally {
-            isDeleting = false;
-            button.disabled = false;
-            button.textContent = originalText;
+            if (submitButton) submitButton.disabled = false;
         }
-    });
+    }
+
+    if (form) {
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            await handleSubmit();
+        });
+    }
 }

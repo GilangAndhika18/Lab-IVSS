@@ -122,7 +122,7 @@
                     <form
                         action="{{ route('admin.members.destroy', $member) }}"
                         method="POST"
-                        data-ajax
+                        data-member-delete
                     >
                         @csrf
                         @method('DELETE')
