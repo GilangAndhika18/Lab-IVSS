@@ -36,17 +36,17 @@ export function initPageLoader() {
         }
     });
 
-    document.addEventListener("submit", function (e) {
-        const form = e.target;
+    // document.addEventListener("submit", function (e) {
+    //     const form = e.target;
 
-        if (!(form instanceof HTMLFormElement)) return;
+    //     if (!(form instanceof HTMLFormElement)) return;
 
-        if (form.querySelector(".btn-logout")) return;
+    //     if (form.querySelector(".btn-logout")) return;
 
-        if (form.matches("[data-ajax], [data-member-delete]")) return;
+    //     if (form.matches("[data-ajax], [data-member-delete]")) return;
 
-        showLoader();
-    });
+    //     showLoader();
+    // });
 
     window.addEventListener("pageshow", function () {
         hideLoader();
