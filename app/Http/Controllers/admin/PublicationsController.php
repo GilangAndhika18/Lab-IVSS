@@ -79,12 +79,12 @@ class PublicationsController extends Controller
         return view('admin.publications.edit', compact('publication', 'members'));
     }
 
-public function show(Publication $publication)
-{
-    $publication->load('authors');
+    public function show(Publication $publication)
+    {
+        $publication->load('authors');
 
-    return view('admin.publications.show', compact('publication'));
-}
+        return view('admin.publications.show', compact('publication'));
+    }
 
     public function update(Request $request, Publication $publication)
     {

@@ -147,17 +147,6 @@
             </div>
 
         </div>
-        {{-- LOADING OVERLAY --}}
-        <div id="page-loader" class="fixed inset-0 bg-white/80 backdrop-blur-sm z-[9999] flex flex-col items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-none">
-            <div class="relative flex items-center justify-center">
-                {{-- Spinner Outer Ring --}}
-                <div class="w-16 h-16 border-4 border-gray-200 border-t-[#E5B800] rounded-full animate-spin"></div>
-                
-                {{-- Logo / Icon di tengah spinner (Opsional) --}}
-                <img src="{{ asset('images/owl_student.webp') }}" class="w-8 h-8 object-contain absolute" alt="Loading...">
-            </div>
-            <p class="mt-4 text-xs font-bold text-gray-700 tracking-wider uppercase animate-pulse">Memuat...</p>
-        </div>
         @stack('scripts')
     </body>
 </html>
