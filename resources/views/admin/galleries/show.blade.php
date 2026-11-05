@@ -51,10 +51,20 @@
                         <a href="{{ route('admin.galleries.edit', $gallery) }}" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-md text-sm shadow-sm transition-colors">
                             Edit
                         </a>
-                        <form action="{{ route('admin.galleries.destroy', $gallery) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus foto ini?');">
+                        <form
+                            action="{{ route('admin.galleries.destroy', $gallery) }}"
+                            method="POST"
+                            class="gallery-delete-form"
+                        >
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-md text-sm shadow-sm transition-colors">
+
+                            <button
+                                type="button"
+                                class="btn-delete-gallery px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-md text-sm shadow-sm transition-colors"
+                                data-url="{{ route('admin.galleries.destroy', $gallery) }}"
+                                data-title="{{ $gallery->title }}"
+                            >
                                 Hapus
                             </button>
                         </form>

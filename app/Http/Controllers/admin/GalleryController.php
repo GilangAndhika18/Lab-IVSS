@@ -6,14 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Models\Activity;
 use App\Models\Gallery;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class GalleryController extends Controller
 {
+    
     public function index(Request $request)
     {
         $galleries = Gallery::query()
             ->with('activity')
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $query->where('title', 'like', '%' . $request->search . '%');
+            })
             ->when($request->filled('activity_id'), function ($query) use ($request) {
                 $query->where('activity_id', $request->activity_id);
             })
@@ -37,14 +42,23 @@ class GalleryController extends Controller
     {
         $validated = $this->validateGallery($request);
 
-        $imagePath = $request->file('image')->store('galleries', 'public');
+        DB::transaction(function () use ($request, $validated) {
+            $imagePath = $request->file('image')->store('galleries', 'public');
 
-        Gallery::create([
-            'activity_id' => $validated['activity_id'],
-            'title' => $validated['title'],
-            'image_path' => $imagePath,
-            'caption' => $validated['caption'] ?? null,
-        ]);
+            Gallery::create([
+                'activity_id' => $validated['activity_id'],
+                'title' => $validated['title'],
+                'image_path' => $imagePath,
+                'caption' => $validated['caption'] ?? null,
+            ]);
+        });
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message'  => 'Foto gallery berhasil ditambahkan.',
+                'redirect' => route('admin.galleries.index'),
+            ]);
+        }
 
         return redirect()
             ->route('admin.galleries.index')
@@ -69,34 +83,56 @@ class GalleryController extends Controller
     {
         $validated = $this->validateGallery($request, false);
 
-        $data = [
-            'activity_id' => $validated['activity_id'],
-            'title' => $validated['title'],
-            'caption' => $validated['caption'] ?? null,
-        ];
+        $oldImagePath = $gallery->image_path;
+        $newImagePath = null;
 
-        if ($request->hasFile('image')) {
-            if ($gallery->image_path) {
-                Storage::disk('public')->delete($gallery->image_path);
+        DB::transaction(function () use ($request, $gallery, $validated, &$newImagePath) {
+            $data = [
+                'activity_id' => $validated['activity_id'],
+                'title' => $validated['title'],
+                'caption' => $validated['caption'] ?? null,
+            ];
+
+            if ($request->hasFile('image')) {
+                $newImagePath = $request->file('image')->store('galleries', 'public');
+                $data['image_path'] = $newImagePath;
             }
 
-            $data['image_path'] = $request->file('image')->store('galleries', 'public');
+            $gallery->update($data);
+        });
+
+        if ($newImagePath && $oldImagePath) {
+            Storage::disk('public')->delete($oldImagePath);
         }
 
-        $gallery->update($data);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message'  => 'Foto gallery berhasil diperbarui.',
+                'redirect' => route('admin.galleries.index'),
+            ]);
+        }
 
         return redirect()
             ->route('admin.galleries.index')
             ->with('success', 'Foto galeri berhasil diperbarui.');
     }
 
-    public function destroy(Gallery $gallery)
+    public function destroy(Request $request, Gallery $gallery)
     {
-        if ($gallery->image_path) {
-            Storage::disk('public')->delete($gallery->image_path);
-        }
+        $imagePath = $gallery->image_path;
 
         $gallery->delete();
+
+        if ($imagePath) {
+            Storage::disk('public')->delete($imagePath);
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Foto galeri berhasil dihapus.',
+                'redirect' => route('admin.galleries.index'),
+            ]);
+        }
 
         return redirect()
             ->route('admin.galleries.index')

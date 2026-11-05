@@ -1,11 +1,12 @@
 import Alpine from 'alpinejs';
 import { initHeroCarousel } from './hero-carousel';
-import { initGalleryMarquee } from './gallery';
+import { initGalleryMarquee } from './gallery-marquee';
 import { initPageLoader } from "./page-loader";
 import { initLogout } from './logout';
 import { initPublication } from './publication';
 import { initMember } from './member';
 import { initActivity } from './activity';
+import { initGallery } from './gallery';
 
 window.Alpine = Alpine;
 Alpine.start();
@@ -18,4 +19,5 @@ document.addEventListener("DOMContentLoaded", () => {
     initPublication();
     initMember();
     initActivity();
+    initGallery();
 });
