@@ -42,26 +42,26 @@
                         <div class="inline-flex items-center justify-end gap-3">
                             <a
                                 href="{{ route('admin.galleries.show', $gallery) }}"
-                                class="inline-flex items-center justify-center rounded-md p-1 text-sky-600 transition-colors hover:bg-sky-50 hover:text-sky-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+                                class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#17E2E9] bg-[#17E2E9] text-gray-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17E2E9]"
                                 aria-label="Detail"
                                 title="Detail"
                             >
-                                <img src="{{ asset('images/eye.svg') }}" alt="Detail" class="h-4 w-4" />
+                                <img src="{{ asset('images/eye.svg') }}" alt="Detail" class="h-4 w-4 shrink-0" />
                             </a>
 
                             <a
                                 href="{{ route('admin.galleries.edit', $gallery) }}"
-                                class="inline-flex items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+                                class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#FFA703] bg-[#FFA703] text-gray-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFA703]"
                                 aria-label="Edit"
                                 title="Edit"
                             >
-                                <img src="{{ asset('images/pencil-square.svg') }}" alt="Edit" class="h-4 w-4" />
+                                <img src="{{ asset('images/pencil-square.svg') }}" alt="Edit" class="h-4 w-4 shrink-0" />
                             </a>
 
                             <form
                                 action="{{ route('admin.galleries.destroy', $gallery) }}"
                                 method="POST"
-                                class="inline"
+                                class="inline-flex shrink-0"
                                 onsubmit="return confirm('Apakah Anda yakin ingin menghapus foto ini?');"
                             >
                                 @csrf
@@ -69,13 +69,13 @@
 
                                 <button
                                     type="button"
-                                    class="btn-delete-gallery inline-flex items-center justify-center rounded-md p-1 text-slate-600 transition-colors hover:bg-red-50 hover:text-red-600"
+                                    class="btn-delete-gallery inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#F92929] bg-[#F92929] text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A11414]"
                                     data-url="{{ route('admin.galleries.destroy', $gallery) }}"
                                     data-title="{{ $gallery->title }}"
                                     aria-label="Hapus"
                                     title="Hapus"
                                 >
-                                    <img src="{{ asset('images/trash.svg') }}" alt="Hapus" class="h-4 w-4" />
+                                    <img src="{{ asset('images/trash.svg') }}" alt="Hapus" class="h-4 w-4 shrink-0" />
                                 </button>
                             </form>
                         </div>
