@@ -177,6 +177,7 @@ export function initPublication() {
             text: button.dataset.title,
             icon: "warning",
             showCancelButton: true,
+            reverseButtons: true,
             confirmButtonColor: "#d33",
             cancelButtonColor: "#6b7280",
             confirmButtonText: "Ya, Hapus",

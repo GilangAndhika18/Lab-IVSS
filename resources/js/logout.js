@@ -58,6 +58,7 @@ export function initLogout() {
             text: "Sesi Anda akan diakhiri.",
             icon: "warning",
             showCancelButton: true,
+            reverseButtons: true,
             confirmButtonColor: "#d33",
             cancelButtonColor: "#6b7280",
             confirmButtonText: "Ya, Logout",

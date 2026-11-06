@@ -5,7 +5,12 @@
 
     <div class="max-w-3xl mx-auto">
         <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
-            <form action="{{ route('admin.galleries.store') }}" method="POST" enctype="multipart/form-data">
+            <form
+                id="gallery-form"
+                action="{{ route('admin.galleries.store') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
                 @include('admin.galleries._form')
             </form>
         </div>
