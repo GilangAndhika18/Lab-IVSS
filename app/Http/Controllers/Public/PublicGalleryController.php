@@ -9,16 +9,6 @@ use Illuminate\Http\Request;
 
 class PublicGalleryController extends Controller
 {
-    public function profile()
-    {
-        $galleries = Gallery::query()
-            ->latest()
-            ->take(8)
-            ->get();
-
-        return view('profile_lab.index', compact('galleries'));
-    }
-
     public function index(Request $request)
     {
         $galleries = Gallery::query()
@@ -40,6 +30,12 @@ class PublicGalleryController extends Controller
         $activities = Activity::has('galleries')
             ->orderBy('title')
             ->get(['id', 'title']);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'html' => view('gallery.partials.grid', compact('galleries'))->render(),
+            ]);
+        }
 
         return view('gallery.index', compact('galleries', 'activities'));
     }

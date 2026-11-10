@@ -11,6 +11,7 @@ use App\Http\Controllers\Public\PublicMemberController;
 use App\Http\Controllers\Public\PublicPublicationController;
 use App\Http\Controllers\Public\PublicGalleryController;
 use App\Http\Controllers\Public\HomePageController;
+use App\Http\Controllers\Public\ProfileLabController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -32,7 +33,7 @@ Route::get('/publikasi/{publication}', [PublicPublicationController::class, 'sho
     ->name('publikasi.show');
 
 Route::get('/galleries', [PublicGalleryController::class, 'index'])->name('gallery');
-Route::get('/profileLab', [PublicGalleryController::class, 'profile'])->name('profileLab');
+Route::get('/profileLab', [ProfileLabController::class, 'index'])->name('profileLab');
 
 // 2. Group Route Khusus Admin
 Route::middleware(['auth'])
