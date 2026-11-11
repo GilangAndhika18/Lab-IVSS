@@ -8,6 +8,7 @@ import { initMember } from './member';
 import { initActivity } from './activity';
 import { initGallery } from './gallery';
 import { initPublicPublication } from './public_publication';
+import { initPublicGallery } from './public_gallery';
 
 window.Alpine = Alpine;
 Alpine.start();
@@ -22,4 +23,5 @@ document.addEventListener("DOMContentLoaded", () => {
     initActivity();
     initGallery();
     initPublicPublication();
+    initPublicGallery();
 });
