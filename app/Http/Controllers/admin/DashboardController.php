@@ -17,16 +17,21 @@ class DashboardController extends Controller
         $totalGalleries    = Gallery::count();
 
         $latestPublications = Publication::with('authors')
-            ->orderByDesc('publication_year')
-            ->orderByDesc('created_at')
+            ->latest()
             ->take(3)
             ->get();
 
-        return view('admin.dashboard', compact(
+        $latestMembers = Member::with('position')
+            ->latest()
+            ->take(4)
+            ->get();
+
+        return view('admin.dashboard.index', compact(
             'totalMembers',
             'totalPublications',
             'totalGalleries',
-            'latestPublications'
+            'latestPublications',
+            'latestMembers'
         ));
     }
 }
