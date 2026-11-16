@@ -6,8 +6,14 @@
     {{-- Statistik Dashboard --}}
     @include('admin.dashboard.partials.statistic')
 
-    {{-- Publikasi Terbaru --}}
-    @include('admin.dashboard.partials.latest_publications')
+    {{-- Publikasi dan Anggota Terbaru --}}
+    <div class="grid grid-cols-1 lg:grid-cols-10 gap-6">
+        <div class="lg:col-span-7 min-w-0">
+            @include('admin.dashboard.partials.latest_publications')
+        </div>
 
-    @include('admin.dashboard.partials.latest_members')
+        <div class="lg:col-span-3 min-w-0">
+            @include('admin.dashboard.partials.latest_members')
+        </div>
+    </div>
 </x-admin-layout>
