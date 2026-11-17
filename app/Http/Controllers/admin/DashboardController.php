@@ -16,6 +16,29 @@ class DashboardController extends Controller
         $totalPublications = Publication::count();
         $totalGalleries    = Gallery::count();
 
+        $publicationTypeColors = [
+            '#2563eb',
+            '#0d9488',
+            '#f59e0b',
+            '#8b5cf6',
+            '#e11d48',
+            '#0891b2',
+        ];
+
+        $publicationTypeCounts = Publication::query()
+            ->selectRaw("COALESCE(NULLIF(TRIM(publication_type), ''), 'Lainnya') as publication_type, COUNT(*) as total")
+            ->groupByRaw("COALESCE(NULLIF(TRIM(publication_type), ''), 'Lainnya')")
+            ->orderBy('publication_type')
+            ->get()
+            ->map(function (Publication $publication, int $index) use ($publicationTypeColors): array {
+                return [
+                    'label' => $publication->publication_type,
+                    'value' => (int) $publication->total,
+                    'color' => $publicationTypeColors[$index % count($publicationTypeColors)],
+                ];
+            })
+            ->values();
+
         $latestPublications = Publication::with('authors')
             ->latest()
             ->take(3)
@@ -30,6 +53,7 @@ class DashboardController extends Controller
             'totalMembers',
             'totalPublications',
             'totalGalleries',
+            'publicationTypeCounts',
             'latestPublications',
             'latestMembers'
         ));
