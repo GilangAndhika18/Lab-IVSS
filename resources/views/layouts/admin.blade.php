@@ -18,7 +18,7 @@
         <div class="min-h-screen flex">
             
             <!-- Sidebar Admin -->
-            <aside class="w-64 bg-slate-900 text-slate-300 flex-shrink-0 border-r border-slate-800 flex flex-col justify-between">
+            <aside class="fixed top-0 left-0 z-40 w-64 h-screen bg-slate-900 text-slate-300 border-r border-slate-800 flex flex-col justify-between">
                 <div>
                     <!-- Brand Header -->
                     <div class="h-16 flex items-center px-6 bg-slate-950 border-b border-slate-800">
@@ -90,10 +90,10 @@
             </aside>
 
             <!-- Konten Utama -->
-            <div class="flex-1 flex flex-col">
+            <div class="flex-1 flex flex-col ml-64">
                 
                 <!-- Top Header Admin -->
-                <header class="bg-white dark:bg-gray-800 shadow p-4 flex justify-between items-center h-16">
+                <header class="sticky top-0 z-30 bg-white dark:bg-gray-800 shadow p-4 flex justify-between items-center h-16">
                     <div>
                         @if (isset($header))
                             <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">

@@ -41,7 +41,7 @@ class DashboardController extends Controller
 
         $latestPublications = Publication::with('authors')
             ->latest()
-            ->take(3)
+            ->take(4)
             ->get();
 
         $latestMembers = Member::with('position')
