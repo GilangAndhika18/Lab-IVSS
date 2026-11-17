@@ -54,11 +54,11 @@
                         @if($member->avatar)
                             <img src="{{ asset('storage/' . $member->avatar) }}"
                                 alt="{{ $member->name }}"
-                                class="w-10 h-10 rounded-full object-cover border border-gray-200 mx-auto shadow-sm">
+                                class="w-14 h-14 min-w-14 min-h-14 aspect-square rounded-full object-cover border border-gray-200 mx-auto shadow-sm shrink-0">
                         @else
                             <img src="https://ui-avatars.com/api/?name={{ urlencode($member->name) }}&background=E0E7FF&color=4F46E5"
                                 alt="{{ $member->name }}"
-                                class="w-10 h-10 rounded-full object-cover border border-gray-200 mx-auto">
+                                class="w-14 h-14 min-w-14 min-h-14 aspect-square rounded-full object-cover border border-gray-200 mx-auto shrink-0">
                         @endif
                     </td>
 
