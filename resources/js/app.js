@@ -9,8 +9,10 @@ import { initActivity } from './activity';
 import { initGallery } from './gallery';
 import { initPublicPublication } from './public_publication';
 import { initPublicGallery } from './public_gallery';
+import { initPublicationChart } from './publication-chart';
 
 window.Alpine = Alpine;
+initPublicationChart(Alpine);
 Alpine.start();
 
 document.addEventListener("DOMContentLoaded", () => {

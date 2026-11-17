@@ -6,6 +6,9 @@
     {{-- Statistik Dashboard --}}
     @include('admin.dashboard.partials.statistic')
 
+    {{-- Publikasi berdasarkan jenis --}}
+    @include('admin.dashboard.partials.publication_chart')
+
     {{-- Publikasi dan Anggota Terbaru --}}
     <div class="grid grid-cols-1 lg:grid-cols-10 gap-6">
         <div class="lg:col-span-7 min-w-0">
