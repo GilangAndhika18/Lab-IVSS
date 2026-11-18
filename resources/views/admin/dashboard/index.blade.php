@@ -9,6 +9,9 @@
     {{-- Publikasi berdasarkan jenis --}}
     @include('admin.dashboard.partials.publication_chart')
 
+    {{-- Jumlah publikasi setiap member --}}
+    @include('admin.dashboard.partials.member_publication_chart')
+
     {{-- Publikasi dan Anggota Terbaru --}}
     <div class="grid grid-cols-1 lg:grid-cols-10 gap-6">
         <div class="lg:col-span-7 min-w-0">

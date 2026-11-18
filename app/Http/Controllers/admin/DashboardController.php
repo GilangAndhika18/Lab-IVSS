@@ -38,6 +38,18 @@ class DashboardController extends Controller
                 ];
             })
             ->values();
+        
+        $memberPublicationCounts = Member::query()
+            ->withCount('publications')
+            ->orderByDesc('publications_count')
+            ->get()
+            ->map(function (Member $member): array {
+                return [
+                    'label' => $member->name,
+                    'value' => (int) $member->publications_count,
+                ];
+            })
+            ->values();
 
         $latestPublications = Publication::with('authors')
             ->latest()
@@ -54,6 +66,7 @@ class DashboardController extends Controller
             'totalPublications',
             'totalGalleries',
             'publicationTypeCounts',
+            'memberPublicationCounts',
             'latestPublications',
             'latestMembers'
         ));
