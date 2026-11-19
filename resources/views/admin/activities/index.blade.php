@@ -37,11 +37,13 @@
                                 value="{{ request('search') }}"
                                 placeholder="Cari judul aktivitas atau lokasi..."
                                 class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm pl-9">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                                <img 
+                                    src="{{ asset('images/search.svg') }}" 
+                                    alt="Search" 
+                                    class="w-4 h-4">
+                            </div>
                         </div>
-
-                        <button type="submit">
-                            Cari
-                        </button>
 
                         @if(request('search'))
                             <a href="{{ route('admin.activities.index') }}"

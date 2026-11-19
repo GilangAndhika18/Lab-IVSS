@@ -40,6 +40,12 @@
                             placeholder="Cari judul foto..."
                             class="w-full md:max-w-xs rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm"
                         >
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                            <img 
+                                src="{{ asset('images/search.svg') }}" 
+                                alt="Search" 
+                                class="w-4 h-4">
+                        </div>
 
                         {{-- Dropdown Filter Kegiatan --}}
                         <select
