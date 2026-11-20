@@ -3,7 +3,7 @@
     <table class="w-full text-left border-separate border-spacing-0">
         <thead class="bg-[#eff5fb]">
             <tr>
-                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155] w-28 text-center">Banner</th>
+                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155] w-36 text-center">Banner</th>
                 <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Aktivitas</th>
                 <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Tanggal</th>
                 <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Lokasi</th>
@@ -19,12 +19,13 @@
                             <img
                                 src="{{ asset('storage/' . $activity->banner_image) }}"
                                 alt="{{ $activity->title }}"
-                                class="w-20 h-12 rounded object-cover border border-gray-200 mx-auto shadow-sm">
+                                class="w-[120px] h-[72px] rounded object-cover border border-gray-200 mx-auto shadow-sm">
                         @else
-                            <div class="w-20 h-12 rounded bg-gray-100 border border-gray-200 flex items-center justify-center mx-auto text-gray-400">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                </svg>
+                            <div class="w-[120px] h-[72px] rounded bg-gray-100 border border-gray-200 flex items-center justify-center mx-auto">
+                                <img
+                                    src="{{ asset('images/images.svg') }}"
+                                    alt="Tidak ada gambar"
+                                    class="w-8 h-8 opacity-50">
                             </div>
                         @endif
                     </td>

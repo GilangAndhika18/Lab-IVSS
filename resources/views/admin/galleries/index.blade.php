@@ -32,14 +32,22 @@
                           class="flex flex-wrap md:flex-nowrap flex-1 gap-2">
 
                         {{-- Search Gallery --}}
-                        <input
+                        <div class="relative w-full md:w-64">
+                            <input
                             type="text"
                             id="gallery-search"
                             name="search"
                             value="{{ request('search') }}"
                             placeholder="Cari judul foto..."
-                            class="w-full md:max-w-xs rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm"
-                        >
+                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm pl-9"
+                            >
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                                <img 
+                                    src="{{ asset('images/search.svg') }}" 
+                                    alt="Search" 
+                                    class="w-4 h-4">
+                            </div>
+                        </div>
 
                         {{-- Dropdown Filter Kegiatan --}}
                         <select

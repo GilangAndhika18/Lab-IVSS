@@ -3,7 +3,7 @@
     <table class="w-full text-left border-separate border-spacing-0">
         <thead class="bg-[#eff5fb]">
             <tr>
-                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155] w-20 text-center">Gambar</th>
+                <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155] w-36 text-center">Gambar</th>
                 <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Judul Foto</th>
                 <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Kegiatan</th>
                 <th class="border-b border-[#dce4ed] p-3 text-xs font-semibold normal-case tracking-normal text-[#334155]">Caption</th>
@@ -18,7 +18,7 @@
                         <img
                             src="{{ Storage::url($gallery->image_path) }}"
                             alt="{{ $gallery->title }}"
-                            class="w-12 h-12 object-cover rounded-md border border-gray-200 mx-auto shadow-sm"
+                            class="w-[120px] h-[72px] object-cover rounded-md border border-gray-200 mx-auto shadow-sm"
                         >
                     </td>
 
