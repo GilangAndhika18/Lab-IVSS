@@ -6,11 +6,17 @@
     {{-- Statistik Dashboard --}}
     @include('admin.dashboard.partials.statistic')
 
-    {{-- Publikasi berdasarkan jenis --}}
-    @include('admin.dashboard.partials.publication_chart')
+    <div class="mt-8 grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
+        {{-- Publikasi berdasarkan jenis (Pie Chart) --}}
+        <div class="min-w-0">
+            @include('admin.dashboard.partials.publication_chart')
+        </div>
 
-    {{-- Jumlah publikasi setiap member --}}
-    @include('admin.dashboard.partials.member_publication_chart')
+        {{-- Jumlah publikasi setiap member (Bar Chart) --}}
+        <div class="min-w-0">
+            @include('admin.dashboard.partials.member_publication_chart')
+        </div>
+    </div>
 
     {{-- Publikasi dan Anggota Terbaru --}}
     <div class="grid grid-cols-1 lg:grid-cols-10 gap-6">

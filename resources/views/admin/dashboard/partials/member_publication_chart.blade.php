@@ -1,5 +1,5 @@
 <section
-    class="mt-8 rounded-xl bg-white shadow-sm"
+    class="h-full rounded-xl bg-white shadow-sm"
     x-data="memberPublicationChart(@js($memberPublicationCounts))"
 >
     <div class="border-b border-gray-100 px-5 py-4">
