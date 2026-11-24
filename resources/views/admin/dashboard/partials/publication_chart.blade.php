@@ -1,5 +1,5 @@
 <section
-    class="mt-8 rounded-xl bg-white shadow-sm"
+    class="h-full rounded-xl bg-white shadow-sm"
     x-data="publicationChart(@js($publicationTypeCounts))"
 >
     <div class="border-b border-gray-100 px-5 py-4">
@@ -28,7 +28,7 @@
             </template>
         </div>
 
-        <div class="w-full min-w-0">
+        <div class="w-full min-w-0 max-w-md">
             <p class="mb-3 text-sm font-medium text-slate-700">
                 Total publikasi:
                 <span class="font-semibold" x-text="total"></span>
