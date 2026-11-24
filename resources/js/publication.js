@@ -216,11 +216,16 @@ export function initPublication() {
     async function handleSubmit() {
         const submitButton = form.querySelector('[type="submit"]');
 
+        if (submitButton?.disabled) return;
+
         form.querySelectorAll(".error-text").forEach((element) => {
             element.remove();
         });
 
-        if (submitButton) submitButton.disabled = true;
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = submitButton.dataset.loadingText;
+        }
 
         try {
             const response = await fetch(form.action, {
@@ -252,14 +257,21 @@ export function initPublication() {
             });
 
             window.location.href = data.redirect;
+
         } catch (error) {
             await Swal.fire({
                 title: "Gagal!",
-                text: "Terjadi kesalahan saat menyimpan publikasi.",
+                text: error.message === "Failed to fetch"
+                    ? "Tidak dapat terhubung ke server."
+                    : "Terjadi kesalahan saat menyimpan publikasi.",
                 icon: "error",
             });
+
         } finally {
-            if (submitButton) submitButton.disabled = false;
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = submitButton.dataset.defaultText;
+            }
         }
     }
 

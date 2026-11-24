@@ -269,6 +269,8 @@ export function initMember() {
     async function handleSubmit() {
         const submitButton = form.querySelector('[type="submit"]');
 
+        if (submitButton?.disabled) return;
+
         form.querySelectorAll(".error-text").forEach((element) => {
             element.remove();
         });
@@ -277,7 +279,10 @@ export function initMember() {
             element.classList.remove("border-red-500");
         });
 
-        if (submitButton) submitButton.disabled = true;
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = submitButton.dataset.loadingText;
+        }
 
         try {
             const response = await fetch(form.action, {
@@ -309,6 +314,7 @@ export function initMember() {
             });
 
             window.location.href = data.redirect;
+
         } catch (error) {
             await Swal.fire({
                 title: "Gagal!",
@@ -317,8 +323,12 @@ export function initMember() {
                     : "Terjadi kesalahan saat menyimpan data member.",
                 icon: "error",
             });
+
         } finally {
-            if (submitButton) submitButton.disabled = false;
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = submitButton.dataset.defaultText;
+            }
         }
     }
 
