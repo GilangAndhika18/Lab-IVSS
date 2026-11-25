@@ -243,9 +243,18 @@ export function initActivity() {
     async function handleSubmit() {
         const submitButton = form.querySelector('[type="submit"]');
 
+        const defaultText = submitButton?.dataset.defaultText;
+        const loadingText = submitButton?.dataset.loadingText;
+
         clearValidationErrors();
 
-        if (submitButton) submitButton.disabled = true;
+        if (submitButton) {
+            submitButton.disabled = true;
+
+            if (loadingText) {
+                submitButton.textContent = loadingText;
+            }
+        }
 
         try {
             const response = await fetch(form.action, {
@@ -287,7 +296,13 @@ export function initActivity() {
                 icon: "error",
             });
         } finally {
-            if (submitButton) submitButton.disabled = false;
+            if (submitButton) {
+                submitButton.disabled = false;
+
+                if (defaultText) {
+                    submitButton.textContent = defaultText;
+                }
+            }
         }
     }
 

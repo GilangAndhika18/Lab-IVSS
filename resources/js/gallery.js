@@ -257,42 +257,51 @@ export function initGallery() {
 
     // Menyimpan atau memperbarui galeri
     async function handleSubmit() {
-        const submitButton = form.querySelector('[type="submit"]');
+    const submitButton = form.querySelector('[type="submit"]');
 
-        clearValidationErrors();
+    const defaultText = submitButton?.dataset.defaultText;
+    const loadingText = submitButton?.dataset.loadingText;
 
-        if (submitButton) submitButton.disabled = true;
+    clearValidationErrors();
 
-        try {
-            const response = await fetch(form.action, {
-                method: "POST",
-                credentials: "same-origin",
-                headers,
-                body: new FormData(form),
-            });
+    if (submitButton) {
+        submitButton.disabled = true;
 
-            const data = await response.json();
+        if (loadingText) {
+            submitButton.textContent = loadingText;
+        }
+    }
 
-            if (response.status === 422) {
-                showValidationErrors(data.errors || {});
-                return;
-            }
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            credentials: "same-origin",
+            headers,
+            body: new FormData(form),
+        });
 
-            if (!response.ok) {
-                throw new Error(
-                    data.message || "Gagal menyimpan foto galeri."
-                );
-            }
+        const data = await response.json();
 
-            await Swal.fire({
-                title: "Berhasil!",
-                text: data.message,
-                icon: "success",
-                timer: 1200,
-                showConfirmButton: false,
-            });
+        if (response.status === 422) {
+            showValidationErrors(data.errors || {});
+            return;
+        }
 
-            window.location.href = data.redirect;
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Gagal menyimpan foto galeri."
+            );
+        }
+
+        await Swal.fire({
+            title: "Berhasil!",
+            text: data.message,
+            icon: "success",
+            timer: 1200,
+            showConfirmButton: false,
+        });
+
+        window.location.href = data.redirect;
         } catch (error) {
             await Swal.fire({
                 title: "Gagal!",
@@ -303,7 +312,13 @@ export function initGallery() {
                 icon: "error",
             });
         } finally {
-            if (submitButton) submitButton.disabled = false;
+            if (submitButton) {
+                submitButton.disabled = false;
+
+                if (defaultText) {
+                    submitButton.textContent = defaultText;
+                }
+            }
         }
     }
 

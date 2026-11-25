@@ -79,14 +79,18 @@
 </div>
 
 <div class="mt-6 flex items-center justify-end gap-3">
-    <a href="{{ route('admin.galleries.index') }}" 
-       class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+    <a href="{{ route('admin.galleries.index') }}"
+        class="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition">
         Batal
     </a>
-    <button 
+
+    <button
         type="submit"
-        id="gallery-submit" 
-        class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition shadow-sm">
-        {{ isset($gallery) ? 'Simpan Perubahan' : 'Tambah Foto' }}
+        id="gallery-submit"
+        class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+        data-default-text="{{ isset($gallery) ? 'Perbarui' : 'Simpan' }}"
+        data-loading-text="{{ isset($gallery) ? 'Memperbarui...' : 'Menyimpan...' }}">
+
+        {{ isset($gallery) ? 'Perbarui' : 'Simpan' }}
     </button>
 </div>
