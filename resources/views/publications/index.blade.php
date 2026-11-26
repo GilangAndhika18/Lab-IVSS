@@ -14,7 +14,7 @@
             @include('publications.partials.header')
 
             {{-- PUBLICATION LIST --}}
-            <div id="publication-list">
+            <div id="publication-list" data-page-loader="ignore">
                 @include('publications.partials.list')
             </div>
 
