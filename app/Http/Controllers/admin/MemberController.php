@@ -116,8 +116,11 @@ class MemberController extends Controller
             },
         ]);
 
-        if ($request->boolean('modal')) {
-            return view('admin.members._detail_modal', compact('member'));
+        if ($request->ajax() || $request->boolean('modal')) {
+            return response()->view(
+                'admin.members._detail',
+                compact('member')
+            );
         }
 
         return view('admin.members.show', compact('member'));
