@@ -11,7 +11,6 @@
                     action="{{ route('admin.activities.update', $activity) }}"
                     method="POST"
                     enctype="multipart/form-data">
-                    @csrf
                     @method('PUT')
 
                     @include('admin.activities._form')

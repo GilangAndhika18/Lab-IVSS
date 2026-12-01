@@ -65,8 +65,12 @@ class ActivityController extends Controller
             ->with('success', 'Aktivitas berhasil ditambahkan.');
     }
 
-    public function show(Activity $activity)
+    public function show(Request $request, Activity $activity)
     {
+        if ($request->ajax()) {
+            return view('admin.activities._detail', compact('activity'));
+        }
+
         return view('admin.activities.show', compact('activity'));
     }
 

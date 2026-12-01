@@ -47,18 +47,18 @@
                     <td class="p-3 text-right whitespace-nowrap">
                         <div class="inline-flex items-center justify-end gap-3">
                             {{-- Detail --}}
-                            <a href="{{ route('admin.activities.show', $activity) }}"
+                            <button type="button" data-detail-activity data-url="{{ route('admin.activities.show', $activity) }}"
                                 class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#17E2E9] bg-[#17E2E9] text-gray-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17E2E9]"
                                 aria-label="Detail" title="Detail">
                                 <img src="{{ asset('images/eye.svg') }}" alt="Detail" class="h-4 w-4 shrink-0" />
-                            </a>
+                            </button>
 
                             {{-- Edit --}}
-                            <a href="{{ route('admin.activities.edit', $activity) }}"
+                            <button type="button" data-edit-activity data-url="{{ route('admin.activities.edit', $activity) }}"
                                 class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#FFA703] bg-[#FFA703] text-gray-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFA703]"
                                 aria-label="Edit" title="Edit">
                                 <img src="{{ asset('images/pencil-square.svg') }}" alt="Edit" class="h-4 w-4 shrink-0" />
-                            </a>
+                            </button>
 
                             {{-- Delete --}}
                             <form action="{{ route('admin.activities.destroy', $activity) }}"
