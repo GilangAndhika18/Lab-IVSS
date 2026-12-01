@@ -54,12 +54,12 @@
                     </form>
 
                     {{-- Tombol Tambah Aktivitas --}}
-                    <a href="{{ route('admin.activities.create') }}" class="inline-flex items-center justify-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-md text-sm font-medium shadow-sm transition-colors shrink-0">
+                    <button type="button" id="btn-create-activity" data-url="{{ route('admin.activities.create') }}" class="inline-flex items-center justify-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-md text-sm font-medium shadow-sm transition-colors shrink-0">
                         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                         </svg>
                         Tambah Aktivitas
-                    </a>
+                    </button>
                 </div>
 
                 <div id="activity-table">
@@ -71,6 +71,18 @@
                 </div>
 
             </div>
+        </div>
+    </div>
+
+    <div id="activity-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+        <div class="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-white shadow-xl">
+            <div class="flex shrink-0 items-center justify-between border-b border-gray-200 px-6 py-4">
+                <h2 id="activity-modal-title" class="text-lg font-semibold text-gray-800">Aktivitas</h2>
+                <button type="button" id="btn-close-activity-modal" class="text-gray-500 transition hover:text-gray-800" aria-label="Tutup modal">
+                    <span class="text-2xl leading-none">&times;</span>
+                </button>
+            </div>
+            <div id="activity-modal-content" class="min-h-0 flex-1 overflow-y-auto px-6 py-5"></div>
         </div>
     </div>
 </x-admin-layout>
