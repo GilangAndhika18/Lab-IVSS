@@ -11,7 +11,7 @@ class PublicMemberController extends Controller
     {
         $members = Member::with('position')
             ->where('is_active', true)
-            ->latest()
+            ->orderBy('name', 'asc')
             ->paginate(12);
 
         return view('member.index', compact('members'));
