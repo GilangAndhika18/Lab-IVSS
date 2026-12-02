@@ -46,13 +46,16 @@
                         </div>
                     </form>
 
-                    <a href="{{ route('admin.publications.create') }}"
-                        class="inline-flex items-center justify-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-md text-sm font-medium shadow-sm transition-colors shrink-0">
+                    <button
+                        type="button"
+                        id="btn-create-publication"
+                        class="inline-flex items-center justify-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-md text-sm font-medium shadow-sm transition-colors shrink-0"
+                    >
                         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                         </svg>
                         Tambah Publikasi
-                    </a>
+                    </button>
                 </div>
 
                 {{-- Table Data Publikasi --}}
@@ -63,6 +66,52 @@
                     {{ $publications->appends(request()->query())->links() }}
                 </div>
 
+            </div>
+        </div>
+    </div>
+
+    {{-- Modal Form Publikasi --}}
+    <div
+        id="publication-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4"
+    >
+        <div
+            class="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-xl"
+        >
+            {{-- Modal Header --}}
+            <div class="flex shrink-0 items-center justify-between border-b border-gray-200 px-6 py-4">
+                <h3
+                    id="publication-modal-title"
+                    class="text-lg font-semibold text-gray-800"
+                >
+                    Tambah Publikasi
+                </h3>
+
+                <button
+                    type="button"
+                    id="btn-close-publication-modal"
+                    class="text-gray-400 hover:text-gray-600 transition-colors"
+                    aria-label="Tutup modal"
+                >
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12"
+                        />
+                    </svg>
+                </button>
+            </div>
+
+            {{-- Modal Content --}}
+            <div
+                id="publication-modal-content"
+                class="overflow-y-auto px-6 py-6"
+            >
+                <div class="py-10 text-center text-sm text-gray-500">
+                    Memuat form publikasi...
+                </div>
             </div>
         </div>
     </div>
