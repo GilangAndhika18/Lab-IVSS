@@ -79,9 +79,16 @@ class PublicationsController extends Controller
         return view('admin.publications.edit', compact('publication', 'members'));
     }
 
-    public function show(Publication $publication)
+    public function show(Request $request, Publication $publication)
     {
         $publication->load('authors');
+
+        if ($request->ajax() || $request->boolean('modal')) {
+            return response()->view(
+                'admin.publications._detail',
+                compact('publication')
+            );
+        }
 
         return view('admin.publications.show', compact('publication'));
     }
