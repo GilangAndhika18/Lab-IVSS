@@ -36,28 +36,29 @@
                                 name="search"
                                 value="{{ request('search') }}"
                                 placeholder="Cari judul aktivitas atau lokasi..."
-                                class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm pl-9">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                                <img 
-                                    src="{{ asset('images/search.svg') }}" 
-                                    alt="Search" 
-                                    class="w-4 h-4">
-                            </div>
-                        </div>
+                                class="w-full rounded-lg border-gray-300 pl-10"
+                            >
 
-                        @if(request('search'))
-                            <a href="{{ route('admin.activities.index') }}"
-                            class="activity-reset-search">
-                                Reset
-                            </a>
-                        @endif
+                            <img
+                                src="{{ asset('images/search.svg') }}"
+                                alt="Search"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4"
+                            >
+                        </div>
                     </form>
 
                     {{-- Tombol Tambah Aktivitas --}}
-                    <button type="button" id="btn-create-activity" data-url="{{ route('admin.activities.create') }}" class="inline-flex items-center justify-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-md text-sm font-medium shadow-sm transition-colors shrink-0">
-                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                        </svg>
+                    <button
+                        type="button"
+                        id="btn-create-activity"
+                        data-url="{{ route('admin.activities.create') }}"
+                        class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                    >
+                        <img
+                            src="{{ asset('images/plus.svg') }}"
+                            alt="add"
+                            class="w-5 h-5 brightness-0 invert"
+                        >
                         Tambah Aktivitas
                     </button>
                 </div>

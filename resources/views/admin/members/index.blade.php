@@ -69,6 +69,10 @@
                         data-url="{{ route('admin.members.create') }}"
                         class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                     >
+                        <img 
+                            src="{{ asset('images/plus.svg') }}" 
+                            alt="add"
+                            class="w-5 h-5 brightness-0 invert">
                         Tambah Member
                     </button>
 
