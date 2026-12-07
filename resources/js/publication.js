@@ -445,7 +445,7 @@ export function initPublication() {
         });
     }
 
-    // Simpan atau perbarui publikasi
+    // Simpan atau perbarui publikasi    
     async function handleSubmit(form) {
         const submitButton = form.querySelector('[type="submit"]');
 
@@ -481,8 +481,6 @@ export function initPublication() {
                 );
             }
 
-            closePublicationModal();
-
             await Swal.fire({
                 title: "Berhasil!",
                 text: data.message,
@@ -490,6 +488,8 @@ export function initPublication() {
                 timer: 1200,
                 showConfirmButton: false,
             });
+
+            closePublicationModal();
 
             await loadPublications(
                 data.redirect || window.location.href
