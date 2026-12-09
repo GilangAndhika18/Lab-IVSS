@@ -79,8 +79,15 @@
         <div class="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-white shadow-xl">
             <div class="flex shrink-0 items-center justify-between border-b border-gray-200 px-6 py-4">
                 <h2 id="activity-modal-title" class="text-lg font-semibold text-gray-800">Aktivitas</h2>
-                <button type="button" id="btn-close-activity-modal" class="text-gray-500 transition hover:text-gray-800" aria-label="Tutup modal">
-                    <span class="text-2xl leading-none">&times;</span>
+                <button
+                    type="button"
+                    id="btn-close-activity-modal"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    aria-label="Tutup modal"
+                >
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
                 </button>
             </div>
             <div id="activity-modal-content" class="min-h-0 flex-1 overflow-y-auto px-6 py-5"></div>

@@ -90,10 +90,10 @@
                 <button
                     type="button"
                     id="btn-close-publication-modal"
-                    class="text-gray-400 hover:text-gray-600 transition-colors"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                     aria-label="Tutup modal"
                 >
-                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"

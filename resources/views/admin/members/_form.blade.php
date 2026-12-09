@@ -139,7 +139,16 @@
     <div class="bg-white rounded-lg shadow-xl max-w-lg w-full p-6 space-y-4">
         <div class="flex justify-between items-center border-b pb-2">
             <h3 class="text-lg font-semibold text-gray-900">Potong & Sesuaikan Foto</h3>
-            <button type="button" id="btn-close-modal" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+            <button
+                type="button"
+                id="btn-close-modal"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                aria-label="Tutup modal"
+            >
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
         </div>
         
         <div class="max-h-96 overflow-hidden bg-gray-100 rounded-md">

@@ -1,6 +1,9 @@
 import Swal from "sweetalert2";
+import { initGalleryModal } from "./gallery-modal";
 
 export function initGallery() {
+    const { closeGalleryModal } = initGalleryModal();
+
     const searchInput = document.getElementById("gallery-search");
     const searchForm = searchInput?.closest("form");
     const activityFilter = document.getElementById(
@@ -9,7 +12,6 @@ export function initGallery() {
 
     const tableBox = document.getElementById("gallery-table");
     const paginationBox = document.getElementById("gallery-pagination");
-    const form = document.getElementById("gallery-form");
 
     const csrfToken = document.querySelector(
         'meta[name="csrf-token"]'
@@ -223,7 +225,7 @@ export function initGallery() {
     });
 
     // Menampilkan error validasi
-    function showValidationErrors(errors) {
+    function showValidationErrors(form, errors) {
         Object.entries(errors).forEach(([field, messages]) => {
             const input = Array.from(form.elements).find(
                 (element) => element.name === field
@@ -245,7 +247,7 @@ export function initGallery() {
     }
 
     // Menghapus error validasi sebelumnya
-    function clearValidationErrors() {
+    function clearValidationErrors(form) {
         form.querySelectorAll(".error-text").forEach((element) => {
             element.remove();
         });
@@ -256,52 +258,57 @@ export function initGallery() {
     }
 
     // Menyimpan atau memperbarui galeri
-    async function handleSubmit() {
-    const submitButton = form.querySelector('[type="submit"]');
+    async function handleSubmit(form) {
+        const submitButton = form.querySelector('[type="submit"]');
 
-    const defaultText = submitButton?.dataset.defaultText;
-    const loadingText = submitButton?.dataset.loadingText;
+        if (submitButton?.disabled) return;
 
-    clearValidationErrors();
+        clearValidationErrors(form);
 
-    if (submitButton) {
-        submitButton.disabled = true;
+        if (submitButton) {
+            submitButton.disabled = true;
 
-        if (loadingText) {
-            submitButton.textContent = loadingText;
-        }
-    }
-
-    try {
-        const response = await fetch(form.action, {
-            method: "POST",
-            credentials: "same-origin",
-            headers,
-            body: new FormData(form),
-        });
-
-        const data = await response.json();
-
-        if (response.status === 422) {
-            showValidationErrors(data.errors || {});
-            return;
+            if (submitButton.dataset.loadingText) {
+                submitButton.textContent = submitButton.dataset.loadingText;
+            }
         }
 
-        if (!response.ok) {
-            throw new Error(
-                data.message || "Gagal menyimpan foto galeri."
-            );
-        }
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                credentials: "same-origin",
+                headers,
+                body: new FormData(form),
+            });
 
-        await Swal.fire({
-            title: "Berhasil!",
-            text: data.message,
-            icon: "success",
-            timer: 1200,
-            showConfirmButton: false,
-        });
+            const data = await response.json();
 
-        window.location.href = data.redirect;
+            if (response.status === 422) {
+                showValidationErrors(form, data.errors || {});
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Gagal menyimpan foto galeri."
+                );
+            }
+
+            await Swal.fire({
+                title: "Berhasil!",
+                text: data.message,
+                icon: "success",
+                timer: 1200,
+                showConfirmButton: false,
+            });
+
+            if (!tableBox) {
+                window.location.href = data.redirect;
+                return;
+            }
+
+            closeGalleryModal();
+            await loadGalleries(data.redirect || window.location.href);
         } catch (error) {
             await Swal.fire({
                 title: "Gagal!",
@@ -315,19 +322,21 @@ export function initGallery() {
             if (submitButton) {
                 submitButton.disabled = false;
 
-                if (defaultText) {
-                    submitButton.textContent = defaultText;
+                if (submitButton.dataset.defaultText) {
+                    submitButton.textContent =
+                        submitButton.dataset.defaultText;
                 }
             }
         }
     }
 
-    // Event submit form Create dan Edit
-    if (form) {
-        form.addEventListener("submit", async (event) => {
-            event.preventDefault();
+    // Submit form create/edit menggunakan event delegation
+    document.addEventListener("submit", async (event) => {
+        const form = event.target.closest("#gallery-form");
 
-            await handleSubmit();
-        });
-    }
+        if (!form) return;
+
+        event.preventDefault();
+        await handleSubmit(form);
+    });
 }

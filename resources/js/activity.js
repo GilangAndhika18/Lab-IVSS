@@ -221,10 +221,6 @@ export function initActivity() {
 
     activityModal?.addEventListener("click", (event) => {
         if (event.target === activityModal) closeModal();
-
-        if (event.target.closest("#btn-cancel-activity-modal")) {
-            closeModal();
-        }
     });
 
     document.addEventListener("keydown", (event) => {

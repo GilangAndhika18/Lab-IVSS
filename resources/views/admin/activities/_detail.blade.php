@@ -14,13 +14,8 @@
         <h3 class="mt-2 text-2xl font-bold text-gray-900">{{ $activity->title }}</h3>
         <div class="prose max-w-none whitespace-pre-line leading-relaxed text-gray-700">{{ $activity->description }}</div>
 
-        <div class="flex justify-end gap-3 border-t border-gray-100 pt-4">
-            @if(request()->ajax())
-                <button type="button" id="btn-cancel-activity-modal"
-                    class="rounded-md bg-gray-200 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-300">
-                    Tutup
-                </button>
-            @else
+        @unless (request()->ajax())
+            <div class="flex justify-end gap-3 border-t border-gray-100 pt-4">
                 <a href="{{ route('admin.activities.edit', $activity) }}"
                     class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700">
                     Edit
@@ -34,7 +29,7 @@
                         Hapus
                     </button>
                 </form>
-            @endif
-        </div>
+            </div>
+        @endunless
     </div>
 </div>
