@@ -1,14 +1,13 @@
 import Swal from "sweetalert2";
+import { initActivityModal } from "./activity-modal";
 
 export function initActivity() {
+    const { closeActivityModal } = initActivityModal();
+
     const searchInput = document.getElementById("activity-search");
     const searchForm = searchInput?.closest("form");
     const tableBox = document.getElementById("activity-table");
     const paginationBox = document.getElementById("activity-pagination");
-    const activityModal = document.getElementById("activity-modal");
-    const modalContent = document.getElementById("activity-modal-content");
-    const modalTitle = document.getElementById("activity-modal-title");
-    const createButton = document.getElementById("btn-create-activity");
 
     const csrfToken = document.querySelector(
         'meta[name="csrf-token"]'
@@ -111,124 +110,6 @@ export function initActivity() {
         });
     }
 
-    function openModal(title) {
-        if (!activityModal) return;
-
-        modalTitle.textContent = title;
-        activityModal.classList.remove("hidden");
-        activityModal.classList.add("flex");
-        document.body.classList.add("overflow-hidden");
-    }
-
-    function closeModal() {
-        activityModal?.classList.add("hidden");
-        activityModal?.classList.remove("flex");
-        document.body.classList.remove("overflow-hidden");
-
-        if (modalContent) {
-            modalContent.innerHTML = "";
-        }
-    }
-
-    async function loadActivityForm(url, title) {
-        openModal(title);
-        modalContent.innerHTML = `
-            <div class="py-10 text-center text-gray-500">Memuat form...</div>
-        `;
-
-        try {
-            const response = await fetch(url, {
-                credentials: "same-origin",
-                headers: {
-                    "X-Requested-With": "XMLHttpRequest",
-                    Accept: "text/html",
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error("Gagal memuat form aktivitas.");
-            }
-
-            const html = await response.text();
-            const documentHTML = new DOMParser().parseFromString(
-                html,
-                "text/html"
-            );
-            const form = documentHTML.getElementById("activity-form");
-
-            if (!form) {
-                throw new Error("Form aktivitas tidak ditemukan.");
-            }
-
-            modalContent.innerHTML = form.outerHTML;
-        } catch (error) {
-            closeModal();
-            await Swal.fire({
-                title: "Gagal!",
-                text: error.message || "Terjadi kesalahan saat memuat form.",
-                icon: "error",
-            });
-        }
-    }
-
-    async function loadActivityDetail(url) {
-        openModal("Detail Aktivitas");
-        modalContent.innerHTML = `
-            <div class="py-10 text-center text-gray-500">Memuat detail aktivitas...</div>
-        `;
-
-        try {
-            const response = await fetch(url, {
-                credentials: "same-origin",
-                headers: {
-                    "X-Requested-With": "XMLHttpRequest",
-                    Accept: "text/html",
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error("Gagal memuat detail aktivitas.");
-            }
-
-            modalContent.innerHTML = await response.text();
-        } catch (error) {
-            modalContent.innerHTML = `
-                <div class="py-10 text-center text-red-500">${error.message}</div>
-            `;
-        }
-    }
-
-    createButton?.addEventListener("click", () => {
-        loadActivityForm(createButton.dataset.url, "Tambah Aktivitas");
-    });
-
-    document.addEventListener("click", (event) => {
-        const detailButton = event.target.closest("[data-detail-activity]");
-        if (detailButton) {
-            loadActivityDetail(detailButton.dataset.url);
-            return;
-        }
-
-        const editButton = event.target.closest("[data-edit-activity]");
-        if (editButton) {
-            loadActivityForm(editButton.dataset.url, "Edit Aktivitas");
-        }
-    });
-
-    document
-        .getElementById("btn-close-activity-modal")
-        ?.addEventListener("click", closeModal);
-
-    activityModal?.addEventListener("click", (event) => {
-        if (event.target === activityModal) closeModal();
-    });
-
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && activityModal?.classList.contains("flex")) {
-            closeModal();
-        }
-    });
-
     async function handleDelete(button) {
         try {
             const response = await fetch(button.dataset.url, {
@@ -252,7 +133,7 @@ export function initActivity() {
 
             if (tableBox) {
                 if (tableBox) {
-                    closeModal();
+                    closeActivityModal();
                     await loadActivities(window.location.href);
                 } else {
                     window.location.href = data.redirect;
@@ -351,7 +232,7 @@ export function initActivity() {
                 showConfirmButton: false,
             });
 
-            closeModal();
+            closeActivityModal();
             await loadActivities(window.location.href);
         } catch (error) {
             await Swal.fire({
