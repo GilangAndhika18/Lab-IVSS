@@ -31,9 +31,13 @@ class GalleryController extends Controller
         return view('admin.galleries.index', compact('galleries', 'activities'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
         $activities = Activity::orderBy('title')->get(['id', 'title']);
+
+        if ($request->ajax()) {
+            return view('admin.galleries._modal_form', compact('activities'));
+        }
 
         return view('admin.galleries.create', compact('activities'));
     }
@@ -55,7 +59,7 @@ class GalleryController extends Controller
 
         if ($request->expectsJson()) {
             return response()->json([
-                'message'  => 'Foto gallery berhasil ditambahkan.',
+                'message'  => 'Foto galeri berhasil ditambahkan.',
                 'redirect' => route('admin.galleries.index'),
             ]);
         }
@@ -65,16 +69,30 @@ class GalleryController extends Controller
             ->with('success', 'Foto galeri berhasil ditambahkan.');
     }
 
-    public function show(Gallery $gallery)
+    public function show(Request $request, Gallery $gallery)
     {
         $gallery->load('activity');
+
+        if ($request->ajax() || $request->boolean('modal')) {
+            return response()->view(
+                'admin.galleries._detail',
+                compact('gallery')
+            );
+        }
 
         return view('admin.galleries.show', compact('gallery'));
     }
 
-    public function edit(Gallery $gallery)
+    public function edit(Request $request, Gallery $gallery)
     {
         $activities = Activity::orderBy('title')->get(['id', 'title']);
+
+        if ($request->ajax()) {
+            return view(
+                'admin.galleries._modal_form',
+                compact('gallery', 'activities')
+            );
+        }
 
         return view('admin.galleries.edit', compact('gallery', 'activities'));
     }
@@ -107,7 +125,7 @@ class GalleryController extends Controller
 
         if ($request->expectsJson()) {
             return response()->json([
-                'message'  => 'Foto gallery berhasil diperbarui.',
+                'message'  => 'Foto galeri berhasil diperbarui.',
                 'redirect' => route('admin.galleries.index'),
             ]);
         }

@@ -176,10 +176,7 @@ export function initMember() {
     }
 
     document.addEventListener("click", (event) => {
-        if (
-            event.target.closest("#btn-cancel-member-modal") ||
-            event.target.closest("[data-close-member-detail]")
-        ) {
+        if (event.target.closest("#btn-cancel-member-modal")) {
             closeMemberModal();
         }
     });

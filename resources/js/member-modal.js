@@ -116,21 +116,7 @@ export function initMemberModal() {
 
             const html = await response.text();
 
-            modalContent.innerHTML = `
-                <div class="space-y-6">
-                    ${html}
-
-                    <div class="flex justify-end pt-2">
-                        <button
-                            type="button"
-                            data-close-member-detail
-                            class="px-4 py-2 rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300 transition"
-                        >
-                            Tutup
-                        </button>
-                    </div>
-                </div>
-            `;
+            modalContent.innerHTML = html;
 
         } catch (error) {
             modalContent.innerHTML = `
@@ -173,10 +159,7 @@ export function initMemberModal() {
             return;
         }
 
-        if (
-            event.target.closest("#btn-cancel-member-modal") ||
-            event.target.closest("[data-close-member-detail]")
-        ) {
+        if (event.target.closest("#btn-cancel-member-modal")) {
             closeMemberModal();
         }
     });
