@@ -21,6 +21,44 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Running with Docker
+
+Make sure Docker Desktop is running. After cloning or pulling the repository, run this from PowerShell in the repository:
+
+```powershell
+.\scripts\docker-up.ps1
+```
+
+The script creates `.env` from `.env.example` if needed, then builds the app and starts the services while pulling the latest base images. App startup generates an application key only when it is missing, repairs Laravel's `public/storage` link, installs Composer dependencies, and runs pending migrations. Database seeders are not run automatically, so restarts do not recreate or alter seeded data.
+
+Open the application at <http://localhost:8000>. Vite runs at <http://localhost:5173> and provides hot reload for frontend changes. MySQL is exposed to the host at port `3307` and remains available to Laravel internally at `mysql:3306`. The app health status is available in `docker compose ps`.
+
+Useful commands:
+
+```powershell
+# Update base images, rebuild, and run in the background
+docker compose up -d --build --pull always
+
+# View application logs
+docker compose logs -f app
+
+# Run an Artisan command
+docker compose exec app php artisan migrate:status
+
+# Seed initial/demo data manually when needed
+docker compose exec app php artisan db:seed --force
+
+# Stop the services
+docker compose down
+
+# Stop the services and delete the MySQL data volume
+docker compose down -v
+```
+
+The `.env`, Composer dependencies, frontend dependencies, Laravel storage, and MySQL data are local or Docker-managed state and are not replaced by a Git pull. If you need to reset the database, `docker compose down -v` deletes the MySQL data volume.
+
+The default Docker database credentials are configured in `docker-compose.yml`. Do not use those credentials in production.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.

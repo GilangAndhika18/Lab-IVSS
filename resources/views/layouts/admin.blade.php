@@ -18,70 +18,68 @@
         <div class="min-h-screen flex">
             
             <!-- Sidebar Admin -->
-            <aside class="w-64 bg-slate-900 text-slate-300 flex-shrink-0 border-r border-slate-800 flex flex-col justify-between">
+            <aside class="fixed top-0 left-0 z-40 w-64 h-screen bg-slate-900 text-slate-300 border-r border-slate-800 flex flex-col justify-between">
                 <div>
                     <!-- Brand Header -->
                     <div class="h-16 flex items-center px-6 bg-slate-950 border-b border-slate-800">
                         <div class="flex items-center gap-3">
-                            <div class="p-2 bg-indigo-600 rounded-lg text-white">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                </svg>
-                            </div>
-                            <span class="font-bold text-white text-lg tracking-wide">Admin Panel</span>
+                            <span class="font-bold text-white text-lg tracking-wide">Admin IVSS</span>
                         </div>
                     </div>
 
                     <!-- Navigation Menu -->
                     <nav class="p-4 space-y-6">
-                        
                         <!-- Group 1: Main -->
                         <div>
                             <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Main Menu</p>
                             <div class="space-y-1">
-                                <a href="{{ route('admin.dashboard') }}" 
-                                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 {{ request()->routeIs('admin.dashboard') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'hover:bg-slate-800 hover:text-white' }}">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                                    </svg>
+                                <a href="{{ route('admin.dashboard') }}"
+                                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 {{ request()->routeIs('admin.dashboard') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'hover:bg-slate-800 hover:text-white' }}">
+                                    <img src="{{ asset('images/window.svg') }}"
+                                        alt=""
+                                        class="w-5 h-5 object-contain brightness-0 invert">
                                     Dashboard
                                 </a>
                             </div>
                         </div>
-
                         <!-- Group 2: Management -->
                         <div>
                             <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Management</p>
                             <div class="space-y-1">
                                 {{-- Menu Members --}}
-                                <a href="{{ route('admin.members.index') }}" 
-                                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 {{ request()->routeIs('admin.members.*') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'hover:bg-slate-800 hover:text-white' }}">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                                    </svg>
+                                <a href="{{ route('admin.members.index') }}"
+                                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 {{ request()->routeIs('admin.members.*') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'hover:bg-slate-800 hover:text-white' }}">
+                                    <img src="{{ asset('images/people.svg') }}"
+                                        alt=""
+                                        class="w-5 h-5 object-contain brightness-0 invert">
                                     Members
                                 </a>
-
                                 {{-- Menu Activity --}}
-                                <a href="#" 
-                                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 {{ request()->routeIs('admin.activities.*') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'hover:bg-slate-800 hover:text-white' }}">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                    </svg>
+                                <a href="{{ route('admin.activities.index') }}"
+                                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 {{ request()->routeIs('admin.activities.*') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'hover:bg-slate-800 hover:text-white' }}">
+                                    <img src="{{ asset('images/calendar-event.svg') }}"
+                                        alt=""
+                                        class="w-5 h-5 object-contain brightness-0 invert">
                                     Activities
                                 </a>
-
                                 {{-- Menu Publikasi --}}
-                                <a href="#" 
-                                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 {{ request()->routeIs('admin.publications.*') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'hover:bg-slate-800 hover:text-white' }}">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                                    </svg>
+                                <a href="{{ route('admin.publications.index') }}"
+                                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 {{ request()->routeIs('admin.publications.*') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'hover:bg-slate-800 hover:text-white' }}">
+                                    <img src="{{ asset('images/journals.svg') }}"
+                                        alt=""
+                                        class="w-5 h-5 object-contain brightness-0 invert">
                                     Publications
+                                </a>
+                                {{-- Menu Galleries --}}
+                                <a href="{{ route('admin.galleries.index') }}"
+                                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 {{ request()->routeIs('admin.galleries.*') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'hover:bg-slate-800 hover:text-white' }}">
+                                    <img src="{{ asset('images/images.svg') }}"
+                                        alt=""
+                                        class="w-5 h-5 object-contain brightness-0 invert">
+                                    Galleries
                                 </a>
                             </div>
                         </div>
-
                     </nav>
                 </div>
 
@@ -92,10 +90,10 @@
             </aside>
 
             <!-- Konten Utama -->
-            <div class="flex-1 flex flex-col">
+            <div class="flex-1 flex flex-col ml-64">
                 
                 <!-- Top Header Admin -->
-                <header class="bg-white dark:bg-gray-800 shadow p-4 flex justify-between items-center h-16">
+                <header class="sticky top-0 z-30 bg-white dark:bg-gray-800 shadow p-4 flex justify-between items-center h-16">
                     <div>
                         @if (isset($header))
                             <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
@@ -126,12 +124,14 @@
                                 </x-dropdown-link>
 
                                 <!-- Authentication / Logout -->
-                                <form method="POST" action="{{ route('logout') }}">
+                                <form method="POST" 
+                                    action="{{ route('logout') }}"
+                                    data-redirect="{{ route('home') }}">
                                     @csrf
 
-                                    <x-dropdown-link :href="route('logout')"
-                                            onclick="event.preventDefault();
-                                                        this.closest('form').submit();">
+                                    <x-dropdown-link 
+                                        :href="route('logout')"
+                                        class="btn-logout">
                                         {{ __('Log Out') }}
                                     </x-dropdown-link>
                                 </form>
@@ -147,5 +147,6 @@
             </div>
 
         </div>
+        @stack('scripts')
     </body>
 </html>

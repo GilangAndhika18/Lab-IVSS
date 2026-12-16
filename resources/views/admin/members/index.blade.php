@@ -7,174 +7,127 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            
-            {{-- Flash Alert Notification --}}
+
             @if(session('success'))
-                <div class="mb-4 p-4 bg-green-50 border-l-4 border-green-500 text-green-700 rounded-r-md shadow-sm flex items-center justify-between">
-                    <div class="flex items-center">
-                        <svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                        <span class="text-sm font-medium">{{ session('success') }}</span>
-                    </div>
-                    <button onclick="this.parentElement.remove()" class="text-green-500 hover:text-green-700 font-bold text-lg leading-none">&times;</button>
+                <div class="mb-4 rounded-lg bg-green-100 p-4 text-green-700">
+                    {{ session('success') }}
                 </div>
             @endif
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                
-                {{-- Toolbar Utama: Form Search, Filter Jabatan, & Tombol Tambah --}}
-                <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                    <form method="GET" action="{{ route('admin.members.index') }}" class="flex flex-wrap md:flex-nowrap flex-1 gap-2">
-                        
-                        {{-- Keep Current Sorting state when Submitting Filter --}}
-                        <input type="hidden" name="sort_by" value="{{ request('sort_by', 'name') }}">
-                        <input type="hidden" name="sort_order" value="{{ request('sort_order', 'asc') }}">
 
-                        {{-- Form Search --}}
+                <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+                    <form method="GET"
+                        action="{{ route('admin.members.index') }}"
+                        class="flex flex-wrap md:flex-nowrap flex-1 gap-2">
+
+                        <input type="hidden" name="sort_by"
+                            value="{{ request('sort_by', 'name') }}">
+
+                        <input type="hidden" name="sort_order"
+                            value="{{ request('sort_order', 'asc') }}">
+
                         <div class="relative w-full md:w-64">
-                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, NIP/NIM, email..." class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm pl-9">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                                </svg>
-                            </div>
+                            <input
+                                type="text"
+                                id="member-search"
+                                name="search"
+                                value="{{ request('search') }}"
+                                placeholder="Cari member..."
+                                class="w-full rounded-lg border-gray-300 pl-10"
+                            >
+
+                            <img
+                                src="{{ asset('images/search.svg') }}"
+                                alt="Search"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4"
+                            >
                         </div>
 
-                        {{-- Dropdown Filter Jabatan --}}
-                        <select name="position_id" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm">
-                            <option value="">-- Semua Jabatan --</option>
-                            @foreach($positions as $pos)
-                                <option value="{{ $pos->id }}" {{ request('position_id') == $pos->id ? 'selected' : '' }}>
-                                    {{ $pos->name }}
+                        <select
+                            id="position-filter"
+                            name="position_id"
+                            class="rounded-lg border-gray-300"
+                        >
+                            <option value="">Semua Posisi</option>
+
+                            @foreach($positions as $position)
+                                <option
+                                    value="{{ $position->id }}"
+                                    @selected(request('position_id') == $position->id)
+                                >
+                                    {{ $position->name }}
                                 </option>
                             @endforeach
                         </select>
-
-                        <button type="submit" class="px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-md text-sm font-medium transition-colors">
-                            Filter
-                        </button>
-
-                        @if(request('search') || request('position_id') || request('sort_by'))
-                            <a href="{{ route('admin.members.index') }}" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-md text-sm font-medium transition-colors">
-                                Reset
-                            </a>
-                        @endif
                     </form>
 
-                    {{-- Tombol Tambah Member --}}
-                    <a href="{{ route('admin.members.create') }}" class="inline-flex items-center justify-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-md text-sm font-medium shadow-sm transition-colors shrink-0">
-                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                        </svg>
+                    <button
+                        type="button"
+                        id="btn-create-member"
+                        data-url="{{ route('admin.members.create') }}"
+                        class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                    >
+                        <img 
+                            src="{{ asset('images/plus.svg') }}" 
+                            alt="add"
+                            class="w-5 h-5 brightness-0 invert">
                         Tambah Member
-                    </a>
+                    </button>
+
                 </div>
 
-                {{-- Table Data Member --}}
-                <div class="overflow-x-auto border border-gray-200 rounded-lg">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b bg-gray-50 text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                                <th class="p-3 w-14 text-center">Avatar</th>
-                                
-                                {{-- Header Nama dengan Sorting ASC / DESC --}}
-                                <th class="p-3">
-                                    @php
-                                        $currentSort = request('sort_by', 'name');
-                                        $currentOrder = request('sort_order', 'asc');
-                                        $nextOrder = ($currentSort === 'name' && $currentOrder === 'asc') ? 'desc' : 'asc';
-                                    @endphp
-                                    <a href="{{ route('admin.members.index', array_merge(request()->query(), ['sort_by' => 'name', 'sort_order' => $nextOrder])) }}" class="flex items-center gap-1 hover:text-gray-900 group">
-                                        Member / NIP NIM
-                                        @if($currentSort === 'name')
-                                            <span class="text-indigo-600 font-bold">{{ $currentOrder === 'desc' ? '↓' : '↑' }}</span>
-                                        @else
-                                            <span class="text-gray-300 group-hover:text-gray-500">↕</span>
-                                        @endif
-                                    </a>
-                                </th>
-
-                                <th class="p-3">Jabatan</th>
-                                <th class="p-3">Tautan Akademik</th>
-                                <th class="p-3">Status</th>
-                                <th class="p-3 text-right">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-100 text-sm">
-                            @forelse($members as $member)
-                                <tr class="hover:bg-gray-50/75 transition-colors">
-                                    <td class="p-3 text-center">
-                                        @if($member->avatar)
-                                            <img src="{{ asset('storage/' . $member->avatar) }}" alt="{{ $member->name }}" class="w-10 h-10 rounded-full object-cover border border-gray-200 mx-auto shadow-sm">
-                                        @else
-                                            <img src="https://ui-avatars.com/api/?name={{ urlencode($member->name) }}&background=E0E7FF&color=4F46E5" alt="{{ $member->name }}" class="w-10 h-10 rounded-full object-cover border border-gray-200 mx-auto">
-                                        @endif
-                                    </td>
-                                    <td class="p-3">
-                                        <div class="font-medium text-gray-900">{{ $member->name }}</div>
-                                        <div class="text-xs font-mono text-gray-500">{{ $member->identifier ?? '-' }}</div>
-                                        <div class="text-xs text-gray-400">{{ $member->email ?? '-' }}</div>
-                                    </td>
-                                    <td class="p-3">
-                                        <span class="px-2.5 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs rounded-full font-medium inline-block">
-                                            {{ $member->position->name ?? 'Belum Diatur' }}
-                                        </span>
-                                    </td>
-                                    <td class="p-3 text-xs space-x-2">
-                                        @if ($member->google_scholar_url)
-                                            <a href="{{ $member->google_scholar_url }}" target="_blank" class="text-blue-600 hover:underline font-medium">Scholar</a>
-                                        @endif
-                                        @if ($member->sinta_url)
-                                            <a href="{{ $member->sinta_url }}" target="_blank" class="text-emerald-600 hover:underline font-medium">SINTA</a>
-                                        @endif
-                                        @if (!$member->google_scholar_url && !$member->sinta_url)
-                                            <span class="text-gray-400">-</span>
-                                        @endif
-                                    </td>
-                                    <td class="p-3">
-                                        @if($member->is_active)
-                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                                <span class="w-1.5 h-1.5 mr-1.5 bg-green-400 rounded-full"></span>
-                                                Aktif
-                                            </span>
-                                        @else
-                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-                                                <span class="w-1.5 h-1.5 mr-1.5 bg-gray-400 rounded-full"></span>
-                                                Nonaktif
-                                            </span>
-                                        @endif
-                                    </td>
-                                    <td class="p-3 text-right space-x-2">
-                                        <a href="{{ route('admin.members.show', $member) }}" class="text-gray-600 hover:text-gray-900 font-medium text-xs hover:underline">Detail</a>
-                                        <a href="{{ route('admin.members.edit', $member) }}" class="text-indigo-600 hover:text-indigo-900 font-medium text-xs hover:underline">Edit</a>
-                                        <form action="{{ route('admin.members.destroy', $member) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus member {{ $member->name }}?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-900 font-medium text-xs hover:underline">Hapus</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="6" class="p-8 text-center text-gray-500 bg-gray-50/50">
-                                        <svg class="mx-auto h-8 w-8 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                        </svg>
-                                        Belum ada data member yang ditemukan.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                <div id="member-table">
+                    @include('admin.members._table')
                 </div>
 
-                {{-- Pagination dengan Query String Persistence --}}
-                <div class="mt-4">
+                <div id="member-pagination" class="mt-4">
                     {{ $members->appends(request()->query())->links() }}
                 </div>
 
             </div>
         </div>
     </div>
+
+    {{-- Modal Form Member --}}
+    <div
+        id="member-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4"
+    >
+        <div class="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-xl">
+
+            {{-- Header Modal: Tetap terlihat --}}
+            <div class="flex shrink-0 items-center justify-between border-b border-gray-200 px-6 py-4">
+                <h2
+                    id="member-modal-title"
+                    class="text-lg font-semibold text-gray-800"
+                >
+                    Detail Member
+                </h2>
+
+                <button
+                    type="button"
+                    id="btn-close-member-modal"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    aria-label="Tutup modal"
+                >
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div
+                id="member-modal-content"
+                class="min-h-0 flex-1 overflow-y-auto px-6 py-5"
+            >
+            </div>
+
+        </div>
+    </div>
+
+    @push('scripts')
+        @include('admin.members._cropper_script')
+    @endpush
+
 </x-admin-layout>

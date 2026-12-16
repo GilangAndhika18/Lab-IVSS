@@ -14,6 +14,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('identifier')->nullable(); // NIP/NIDN untuk dosen, NIM untuk mahasiswa
             $table->string('email')->unique();
+            $table->string('skills')->nullable();
             $table->string('avatar')->nullable();
             $table->string('google_scholar_url')->nullable();
             $table->string('sinta_url')->nullable();
